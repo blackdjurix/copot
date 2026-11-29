@@ -158,6 +158,21 @@ Each failure scenario uses seven elements: Failure condition; Transition boundar
 **Next review:** Failure Matrix Coverage Reconciliation against all critical lifecycle transitions, four accepted P2.4 architectural criteria, Protected Trust Transition, Terminal Disposition and unresolved P2.3 authority boundaries. Populate missing per-scenario prerequisites/evidence and identify uncovered failure windows before final acceptance/closure. P2.5 ACTIVE, technical qualification NOT ESTABLISHED, P2/C3-B OPEN, implementation HOLD, NRP NOT CONFIRMED. Existing P0–P2.4 qualifications, portability boundaries and P3–P6 dependencies retained.
 
 
+**P2.5 accepted coverage refinement (2026-11-29 WIB):** USER ACCEPTED / NON-NORMATIVE PLANNING / AUTHORIZED DURABLE PERSISTENCE. User accepted the coverage reconciliation recommendations after preliminary baseline commit db0e94ed7b18ba05b93df3ceca32a63a71ed3ea6 and journal commit 41d0af518dba65cc55660f5d767e48b9a1819b82. Retain FM-01–FM-07 identities and original baseline provenance; the following expanded scope and names supersede the narrower preliminary classification where applicable:
+
+- **FM-01 — Interrupted Takeover:** include concurrent takeover, stale predecessor mutation, interrupted actual mutation interval, and exclusion throughout the interval rather than credential precheck alone.
+- **FM-02 — Partial Apply:** explicitly reconcile actual mutation and durable progress mismatch.
+- **FM-03 — Guard Protection Failure:** expands Corrupted Guard State to include protection establishment, incomplete drain/protection, continuity, corruption, and reopening.
+- **FM-04 — Trusted Execution Failure:** expands Failed New-Version Bootstrap to include Protected Trust Transition, trusted entry replacement, loss or failed rediscovery of alternate trusted route, bootstrap and trusted re-entry. No permanent immutable bootstrap or concrete Temporary Execution Environment selected.
+- **FM-05 — Recovery Continuity Failure:** expands Missing BnR Evidence to include incomplete capture, published but unverified evidence, recovery dependency replacement/loss, partial or interrupted restore, failed recovery execution and verification.
+- **FM-06 — Repeated Retries:** duplicate, stale, interrupted, and historical replay; preserve original operation identity and terminal result.
+- **FM-07 — Terminal Interruption:** outcome reconciliation, finalization, authority disposition and retirement; include actual verified resulting state without terminal publication and terminal marker contradictory to actual state.
+
+Accepted conceptual coverage mapping: Trusted Bootstrap → FM-04; Protected Replacement → FM-01/FM-02/FM-03/FM-05; Trusted Re-entry → FM-01/FM-04/FM-06; Independent Recovery → FM-04/FM-05/FM-07; Protected Trust Transition → FM-01/FM-04/FM-05; Terminal Disposition → FM-06/FM-07. This is coverage classification, not evidence of technical qualification or exhaustive transition mapping. Original cross-scenario invariant, seven scenario elements and four conceptual dispositions remain accepted.
+
+Next: Critical Transition Mapping, with failure condition, transition boundary, authority prerequisite, durable evidence, failure disposition, required postcondition and qualification dependency for each relevant critical transition. P2.5 remains ACTIVE / OPEN, technical qualification NOT ESTABLISHED, parent P2/C3-B OPEN, implementation HOLD, NRP NOT CONFIRMED. No concrete implementation choice or downstream execution authorization.
+
+
 **Deliverables:** responsibility/interface matrix, continuity state and handoff protocol, critical-replacement strategy and failure/recovery matrix. **Exit:** every critical transition has verified authority prerequisite, durable evidence, postcondition, and safe failure disposition; do not mistake proposed sequence for implemented behavior.
 
 ### P3 — Ownership & Fencing Readiness (existing I1 continuation)
