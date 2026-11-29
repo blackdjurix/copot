@@ -1,5 +1,5 @@
 # RULE PROJECT COPOT
-Date version: 2026-11-10 18:20:32 WIB
+Date version: 2026-11-29 11:57:40 WIB
 
 ## 1. Variabel
 
@@ -46,6 +46,9 @@ Variabel adalah pointer project yang statis. Setiap Variable memiliki scope arti
 - `Workplan`
   Description: Planning dan provenance registry utama project COPOT.
   Value: **workplan.md**
+- `Activity Journal`
+  Description: Canonical working journal untuk meaningful events dan significant activities project COPOT.
+  Value: **docs/devlog.csv**
 - `Concept Sources`
   Description: Sumber Concept project COPOT yang digunakan bila planning atau technical continuity material.
   Value: **concepts/ dan root Concept artifacts bila material**
@@ -251,7 +254,7 @@ Jangan mengganti route yang locked dengan preferensi model secara diam-diam.
 - Integration ke `main` menggunakan fast-forward-only bila applicable.
 - Commit, push, merge, branch deletion, release, tag, publication, dan deployment adalah action yang terpisah.
 - Mutasi `Repository` membutuhkan authorization yang sesuai, kecuali mutasi
-  `docs/devlog.md` yang tercakup dalam `Activity Journal Mutation Gate`.
+  `Activity Journal` yang tercakup dalam `Activity Journal Mutation Gate`.
 - Jangan reset, clean, stash, discard, overwrite, force-update, atau menormalkan state yang tidak terduga secara otomatis.
 
 `Main Runtime`, `Separated Disposable Runtime (SDR)`, dan `Isolated Disposable Runtime (IDR)` dalam `Rule` ini merujuk pada definisi, layout, dan konvensi runtime pada bagian terkait di `Registry`.
@@ -429,26 +432,52 @@ Jika artifact tidak ditemukan, berubah, atau memiliki lebih dari satu candidate 
 
 ### Activity Journal dan Rollover
 
-Activity Journal adalah historical index ringkas untuk meaningful events dan significant activities COPOT. Journal menggunakan `docs/devlog.md` sebagai working journal dan Git history sebagai historical recall. Journal tidak menggantikan `Workplan`, Concept, Contract, Authoritative Documentation, `Repository` state, atau evidence detail.
+Activity Journal adalah historical index ringkas untuk meaningful events dan significant activities COPOT. Working journal menggunakan canonical path dari Variable `Activity Journal` dan Git history sebagai historical recall. Journal tidak menggantikan `Workplan`, Concept, Contract, Authoritative Documentation, `Repository` state, atau evidence detail.
 
 Activity Journal wajib dicatat dan dipersist pada Git `main` sebagai canonical journal state. Entry yang hanya berada pada working branch belum dianggap logged secara durable sampai sudah masuk ke `main` dan state tersebut terverifikasi.
 
 Activity Journal dapat mencatat aktivitas lintas domain, termasuk Project, `Workplan`, Concept, Pre-contract, Contract, Implementation, Documentation, Governance, validation, acceptance, negative findings, dan perubahan pemahaman yang material. Isi journal tidak menciptakan project authority, acceptance, closure, NRP, promotion, atau implementation permission. Standing authorization untuk physical journal write berasal dari `Activity Journal Mutation Gate`, bukan dari isi journal atau event yang dicatat. Aktivitas yang sudah cukup tercatat pada artifact authoritative tidak perlu diduplikasi kecuali journal entry menambah nilai recall yang material.
 
+### Struktur dan format Activity Journal
+
+Activity Journal menggunakan format CSV dengan header dan urutan kolom:
+
+`Date,Time,EventType,Title,Description`
+
+Seluruh kolom bersifat mandatory.
+
+- `Date`: tanggal pencatatan dalam format `YYYY-MM-DD`.
+- `Time`: waktu pencatatan dalam format `HH:mm:ss`, sistem 24 jam.
+- `EventType`: klasifikasi aktivitas.
+- `Title`: identifikasi singkat aktivitas.
+- `Description`: deskripsi aktivitas dan informasi material terkait.
+
+Timestamp menggunakan WIB (UTC+07:00).
+Exact time merupakan hard preference.
+Jika resolusi waktu hanya tersedia sampai menit, gunakan `00` untuk detik.
+Jangan mengestimasi jam atau menit, menggunakan timestamp yang tidak terverifikasi, atau mengosongkan field timestamp.
+
+Jika waktu kejadian tidak dapat diverifikasi, gunakan waktu pencatatan yang terverifikasi.
+Historical event time dan recording time tidak boleh disamakan secara implisit.
+
+CSV menggunakan UTF-8, comma delimiter, double-quote escaping, dan satu logical record untuk setiap journal entry.
+Header hanya dicatat satu kali pada awal working journal.
+Setiap append wajib mempertahankan validitas schema dan seluruh historical entries dalam working journal.
+
 ### Authority dan bahasa Activity Journal
 
-GPT adalah satu-satunya pihak yang menilai meaningfulness, menyusun, dan melakukan logging Activity Journal ke `docs/devlog.md`.
+GPT adalah satu-satunya pihak yang menilai meaningfulness, menyusun, dan melakukan logging ke canonical `Activity Journal`.
 
 `Technical Executor` tidak boleh membuat, menulis, mengubah, atau menghapus journal entry. `Technical Executor` hanya dapat menjalankan operasi `Repository` atau rollover terpisah bila didelegasikan secara explicit; delegation tersebut tidak memberi authority untuk menyusun isi journal.
 
-Activity Journal wajib menggunakan Bahasa Indonesia untuk `EVENT_TYPE` dan Description. Path, SHA, command, filename, status token, API name, dan istilah teknis tetap literal bila terjemahan mengurangi precision.
+Activity Journal wajib menggunakan Bahasa Indonesia untuk `EventType`, `Title`, dan `Description`. Path, SHA, command, filename, status token, API name, dan istilah teknis tetap literal bila terjemahan mengurangi precision.
 
 ### Activity Journal Mutation Gate
 
 `Rule` ini memberikan GPT standing authorization untuk:
 
-- menambahkan meaningful journal entry ke exact canonical path `docs/devlog.md`;
-- melakukan commit yang hanya memuat `docs/devlog.md`;
+- menambahkan meaningful journal entry ke exact canonical path dari Variable `Activity Journal`;
+- melakukan commit yang hanya memuat canonical `Activity Journal`;
 - melakukan non-force push langsung ke canonical `main`;
 - melakukan verifikasi remote tip dan memastikan perubahan hanya mencakup journal.
 
@@ -456,7 +485,7 @@ Standing authorization ini:
 
 - tidak membutuhkan fresh user authorization untuk setiap journal entry;
 - hanya berlaku untuk persistence Activity Journal;
-- tidak berlaku untuk file lain, implementation, documentation selain `docs/devlog.md`, `Workplan`, Concept, Contract, runtime, external service, release, tag, publication, deployment, atau project-flow transition;
+- tidak berlaku untuk file lain, implementation, documentation selain canonical `Activity Journal`, `Workplan`, Concept, Contract, runtime, external service, release, tag, publication, deployment, atau project-flow transition;
 - tidak mengizinkan delete, reset, rewrite history, force-push, merge, atau cleanup terhadap journal history;
 - tetap membutuhkan verifikasi current `main`, tidak adanya concurrent modification yang tidak terselesaikan, exact diff, dan remote result setelah push.
 
@@ -468,10 +497,16 @@ Rollover hanya boleh melanjutkan reset working journal setelah:
 
 1. journal lama committed dan current `Repository` state diverifikasi;
 2. annotated Git tag unik dibuat pada exact pre-cleanup commit;
-3. tag identity, target, dan historical retrieval `docs/devlog.md` diverifikasi;
+3. tag identity, target, dan historical retrieval journal berdasarkan exact path dan format pada pre-cleanup commit diverifikasi;
 4. tidak ada concurrent modification atau uncommitted journal content yang hilang.
 
 Jika tag creation atau historical retrieval gagal, hentikan proses sebelum working journal di-reset. Historical tag tidak boleh dipindahkan, dihapus, atau ditimpa. Tag creation, journal cleanup, publication, dan release tetap mengikuti authorization serta gate masing-masing. Commit dan push untuk append journal biasa dapat menggunakan `Activity Journal Mutation Gate`; commit atau push untuk rollover tetap membutuhkan gate rollover yang relevan.
+
+Historical journal wajib dipertahankan dalam original path, format, dan content pada historical commit atau annotated Git tag yang relevan.
+
+Historical retrieval tidak boleh mengasumsikan bahwa historical journal menggunakan current canonical path atau current schema.
+
+Perubahan canonical journal path atau format merupakan migration action yang memerlukan explicit authorization dan governance reconciliation. Perubahan tersebut tidak mengotorisasi historical conversion atau rewrite.
 
 Checkpoint dan Activity Journal adalah dua object Project Logging yang independen. Keduanya dapat berbagi Git timeline, tetapi memiliki tujuan, evidence, timing, retention, dan lifecycle yang berbeda.
 

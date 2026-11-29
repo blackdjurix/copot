@@ -1,5 +1,5 @@
 # copot <Batas Continuity> — <Judul>
-Date version: 2026-11-10 18:20:32 WIB
+Date version: 2026-11-29 11:57:40 WIB
 
 ## Batas penggunaan
 
@@ -90,7 +90,7 @@ Receiving GPT/session wajib memverifikasi nilai canonical Variable tersebut dari
 
 Selalu resolve, buka, baca, dan apply `Governance` dimulai dari `Rule` pada canonical paths yang dapat diverifikasi, bukan dari konteks thread, sebelum memberikan feedback substantif.
 
-Nilai setiap event sesuai policy Activity Journal pada `Rule`. Lakukan logging ke `devlog.md` bila event tersebut meaningful atau material terhadap project.
+Nilai setiap event sesuai policy Activity Journal pada `Rule`. Lakukan logging ke `Rule::Activity Journal` bila event tersebut meaningful atau material terhadap project.
 
 Gunakan bahasa yang ditetapkan oleh routing bahasa pada `Rule` untuk prosa Handoff. Pertahankan identifier, path, command, filename, dan technical token secara literal bila precision memerlukannya.
 
