@@ -92,3 +92,19 @@ Disposition terhadap Rule baseline (blob `bc19f9cab109619b28fef2486e25cf42534c06
 Eliminasi ketentuan khusus manual execution dan Platform tidak menghapus kemampuan User melakukan tindakan yang diotorisasi, tidak mengubah pembagian tanggung jawab atau authority, dan tidak menciptakan mekanisme routing pengganti, variable baru, maupun pembatasan baru terhadap tindakan User. GPT tetap dapat mempertimbangkan capability dan konteks aktual; minimalisasi agent-hop tetap berlaku.
 
 Scope paket ini hanya dua field tersebut dan dependency yang teridentifikasi. Rekonsiliasi field `Technical Executor` dan `Executor confirmation` tetap pending. Exact final wording, pemeriksaan dependency terhadap candidate lengkap, serta formal evaluation dan scenario validation Section 15 tetap pending. Tidak ada perubahan canonical governance, Activity Journal, maupun promotion.
+
+### Governance Report — corrective delta Technical Executor dan Executor confirmation (accepted 10 Desember 2026; persistence 11 Desember 2026 WIB)
+
+Status keputusan: CONCEPTUALLY ACCEPTED — PENDING FORMAL VALIDATION. User mengotorisasi persistence ke draft terpisah saja. Bagian ini menyelesaikan pending reconciliation kedua field pelaporan yang disebut pada continuity note sebelumnya, bukan evaluasi atau penghapusan mekanisme switching/confirmation operasional.
+
+Disposition terhadap Rule baseline (blob `bc19f9cab109619b28fef2486e25cf42534c0621`):
+
+- Section 3, Report interaction wajib: REMOVE field `Technical Executor` dan `Executor confirmation` beserta format dan inventaris nilai pelaporannya.
+- Section 3, Feedback GPT: REMOVE ketentuan khusus resolution nilai field `Technical Executor`. RETAIN substansi bahwa explicit bounded override tidak mengubah Variable canonical `Technical Executor`, selama mekanisme override masih berlaku; exact placement/wording direkonsiliasi pada candidate final.
+- Section 6, Executor routing, switching, dan confirmation: REMOVE definisi dan inventaris status pelaporan `Executor confirmation` (`CONFIRMED`, `REUSED`, `REQUIRED`, `NOT REQUIRED`). RETAIN mekanisme operasional default executor, explicit bounded override, switching, dan reuse route yang masih valid, sampai ada keputusan terpisah. Penghapusan status pelaporan tidak menghapus authorization atau confirmation yang diperlukan secara operasional.
+- Section 1 dan Section 6: RETAIN Variable `Technical Executor` (Codex), role, tanggung jawab, dan authority boundary. Section 7, 8, 9, serta ketentuan reporting material pada Section 16 tetap berlaku independen; perubahan route atau blocker yang material tetap dilaporkan sesuai ketentuan existing.
+- Registry, Handoff, dan Agent Instruction: NO IMPACT dari penghapusan kedua field Governance Report. Referensi `Rule::Technical Executor` dan field `Technical Executor` dalam Delivery Agent Instruction bukan dependency terhadap field Governance Report; pertahankan keduanya sesuai fungsi masing-masing.
+
+Dependency audit terhadap empat canonical governance artifacts tidak menemukan proses operasional yang mensyaratkan keberadaan atau nilai kedua field Governance Report tersebut. Penghapusan terbatas pada presentation contract dan ketentuan khusus pelaporannya; tidak menghapus Variable, role, authority, authorization, atau mekanisme executor routing. Tidak ada mekanisme pengganti yang ditetapkan. Evaluasi kebutuhan switching/confirmation operasional merupakan scope terpisah dan belum diputuskan.
+
+Exact final wording, consolidated dependency reconciliation, formal evaluation dan scenario validation Section 15 tetap pending. Tidak ada authorization untuk promotion, canonical governance mutation, atau Activity Journal migration.
