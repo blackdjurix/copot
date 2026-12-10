@@ -76,3 +76,19 @@ Bagian continuity notes ini mencatat keputusan konseptual GPT/user mengenai avai
 Kegagalan akses repository atau direktori governance menghasilkan `UNKNOWN` pada masing-masing file yang kondisinya belum dapat diverifikasi. Jika direktori dapat diperiksa dan file dipastikan tidak ada, gunakan `NOT FOUND`; jika file ditemukan tetapi isinya tidak terbaca, gunakan `UNREADABLE`; jika hanya terbaca sebagian, gunakan `PARTIAL`. `UNKNOWN` merupakan fallback ketika status spesifik belum dapat ditentukan, bukan pengganti status yang sudah didukung evidence. Penyebab dan keterbatasan material dijelaskan dalam Feedback GPT.
 
 Seluruh status merupakan self-reporting GPT berdasarkan evidence yang diperoleh, bukan sertifikasi independen atau jaminan mutlak akurasi maupun compliance. Inventaris dan batas pembeda disepakati secara konseptual. Exact wording, konsekuensi terhadap Governance Gate, conditional reporting, reconciliation terhadap ketentuan existing, dan formal evaluation Section 15 tetap pending. Tidak ada perubahan terhadap canonical governance atau Activity Journal dalam persistence draft ini.
+
+### Governance Report — corrective delta Platform dan Manual-operation executor (10 Desember 2026)
+
+Status keputusan: CONCEPTUALLY ACCEPTED — PENDING FORMAL VALIDATION. User secara eksplisit mengotorisasi persistence paket ini ke draft terpisah; bukan authorization untuk perubahan canonical governance atau promotion.
+
+Disposition terhadap Rule baseline (blob `bc19f9cab109619b28fef2486e25cf42534c0621`):
+
+- Section 3, Report interaction wajib: REMOVE field `Platform` dan `Manual-operation executor` beserta inventaris nilai masing-masing.
+- Section 3, Feedback GPT: REMOVE seluruh ketentuan resolution khusus `Manual-operation executor`, termasuk dependensi terhadap platform, actual execution route, dan actor operasi manual.
+- Section 6, Executor routing, switching, dan confirmation: REMOVE kalimat khusus Platform ("Platform membatasi feasible route, tetapi tidak dengan sendirinya menentukan executor.") dan kalimat contoh split execution yang menetapkan nilai `Manual-operation executor`. RETAIN prinsip bahwa actor yang melakukan action tertentu tidak otomatis mengambil alih role `Technical Executor`, serta ketentuan bahwa commit, push, dan merge merupakan action terpisah dengan authorization masing-masing.
+- Section 5 (Workflow Repository dan runtime), Section 7 (Authorization), Section 9 (Minimalisasi agent-hop): RETAIN; ketentuan tersebut berdiri secara independen dan tidak bergantung pada kedua field yang dihapus.
+- Section 14 (Gateway): NO IMPACT; penyebutan local PC dan Mobile/device lain menjelaskan fungsi Gateway, bukan dependency terhadap field Platform. Tidak ada perubahan.
+
+Eliminasi ketentuan khusus manual execution dan Platform tidak menghapus kemampuan User melakukan tindakan yang diotorisasi, tidak mengubah pembagian tanggung jawab atau authority, dan tidak menciptakan mekanisme routing pengganti, variable baru, maupun pembatasan baru terhadap tindakan User. GPT tetap dapat mempertimbangkan capability dan konteks aktual; minimalisasi agent-hop tetap berlaku.
+
+Scope paket ini hanya dua field tersebut dan dependency yang teridentifikasi. Rekonsiliasi field `Technical Executor` dan `Executor confirmation` tetap pending. Exact final wording, pemeriksaan dependency terhadap candidate lengkap, serta formal evaluation dan scenario validation Section 15 tetap pending. Tidak ada perubahan canonical governance, Activity Journal, maupun promotion.
