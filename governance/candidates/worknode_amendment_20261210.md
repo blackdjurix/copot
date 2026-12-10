@@ -55,3 +55,24 @@ WorkNode dan Next WorkNode dalam Handoff merupakan continuity context, bukan aut
 ## Continuity notes — bukan wording final
 
 Penulisan WorkNode telah ditetapkan user; tidak perlu pasal ejaan tersendiri. Slice mempertahankan makna formalnya. Continuity Boundary tetap dipertahankan. Usulan field Governance Report dan Activity Journal serta migrasi schema masih pending formal evaluation; schema aktif tidak berubah. Usulan header candidate: `Date,Time,WorkNode,EventType,Title,Description`. Exact placement, semantic firewall reconciliation, multi-scope handling, migration procedure, dan scenario validation belum final. Lanjutkan dengan resolve canonical governance dan evaluasi Section 15; jangan menganggap persistence ini sebagai acceptance atau promotion.
+
+### Governance Report — inventaris status yang disepakati secara konseptual (10 Desember 2026)
+
+Bagian continuity notes ini mencatat keputusan konseptual GPT/user mengenai availability dan readability canonical governance. Ini bukan wording final, amendment aktif, atau authorization untuk promotion.
+
+**Governance Source** — dua status:
+- `AVAILABLE`: canonical path `governance/` berhasil diakses.
+- `UNAVAILABLE`: canonical path `governance/` tidak dapat diakses.
+
+**Status individual governance file** — tujuh status, berlaku secara individual terhadap Project Rule, Project Registry, Handoff Template, dan Instruction Template:
+- `READ AND APPLIED`: file dibaca lengkap dan ketentuan yang relevan diterapkan.
+- `NOT REQUIRED`: file dibaca lengkap dan dievaluasi, tetapi tidak menghasilkan requirement material terhadap interaction; bukan izin untuk melewati pembacaan.
+- `NOT COMPLIED`: terdeteksi adanya ketentuan yang tidak dipatuhi.
+- `PARTIAL`: isi file hanya berhasil dibaca sebagian.
+- `UNREADABLE`: keberadaan file terverifikasi, tetapi isinya tidak dapat dibaca.
+- `NOT FOUND`: file dipastikan tidak ditemukan pada canonical path berdasarkan evidence yang memadai.
+- `UNKNOWN`: evidence tidak cukup untuk menentukan status file.
+
+Kegagalan akses repository atau direktori governance menghasilkan `UNKNOWN` pada masing-masing file yang kondisinya belum dapat diverifikasi. Jika direktori dapat diperiksa dan file dipastikan tidak ada, gunakan `NOT FOUND`; jika file ditemukan tetapi isinya tidak terbaca, gunakan `UNREADABLE`; jika hanya terbaca sebagian, gunakan `PARTIAL`. `UNKNOWN` merupakan fallback ketika status spesifik belum dapat ditentukan, bukan pengganti status yang sudah didukung evidence. Penyebab dan keterbatasan material dijelaskan dalam Feedback GPT.
+
+Seluruh status merupakan self-reporting GPT berdasarkan evidence yang diperoleh, bukan sertifikasi independen atau jaminan mutlak akurasi maupun compliance. Inventaris dan batas pembeda disepakati secara konseptual. Exact wording, konsekuensi terhadap Governance Gate, conditional reporting, reconciliation terhadap ketentuan existing, dan formal evaluation Section 15 tetap pending. Tidak ada perubahan terhadap canonical governance atau Activity Journal dalam persistence draft ini.
