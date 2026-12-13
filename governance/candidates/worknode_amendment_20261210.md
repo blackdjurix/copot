@@ -127,3 +127,31 @@ Rekonsiliasi provenance: keputusan sebelumnya untuk RETAIN mekanisme executor sw
 Evidence: empat canonical blob pada dependency audit tetap identik dengan baseline (Rule `bc19f9cab109619b28fef2486e25cf42534c0621`; Registry `4cbb409c4e08f4933cc24db7eacb07c4d8127fc7`; Handoff `8818f04e08325c5c6fa0e7d2ac0f26fb83a2d366`; Instruction `5513ffdf9b7c8690c6201c39dea9f89c32a877b2`). Simulasi perubahan teks in-memory berhasil menghapus token mekanisme pemilihan executor yang ditargetkan sambil mempertahankan Variable Codex, Local Workspace/Cloud, actor-role boundary, Git gate, locked route, authorization, direct transfer, minimalisasi agent-hop, material routing reporting, dan same-thread continuation. Verdict: `PASS — BOUNDED DEPENDENCY VALIDATION`; bukan behavioral scenario validation atau formal evaluation Section 15.
 
 Exact final wording dan consolidated candidate reconciliation tetap pending, termasuk verifikasi bahwa penghapusan wording route reuse khusus executor tidak menghapus kebutuhan continuity/route yang independen. Tidak ada authorization untuk promotion, mutation canonical governance, atau Activity Journal migration.
+
+### Thread-Level Governance Context Maintenance dan Dual Control (13 Desember 2026 WIB)
+
+Status: CONCEPTUALLY ACCEPTED BASELINE — PROPOSED WORDING — PENDING REVIEW AND VALIDATION. User memilih menjalankan proposal dual control terlebih dahulu dan melakukan refinement berdasarkan evidence penggunaan aktual. Authorization saat ini hanya persistence ke draft, bukan acceptance final wording atau promotion.
+
+Scope: perubahan utama Rule Section 3 (loading, fail-closed/retry, mandatory report, dan Feedback GPT); Section 15 dan 16 diperiksa untuk rekonsiliasi minimum bila diperlukan. Section lain tidak berubah karena paket ini. Cross-artifact reconciliation terhadap Handoff dan Instruction masih pending. Tidak memasukkan Risk-Based Revalidation, periodic reload, mandatory completeness verification per interaction, atau mekanisme kontrol tambahan.
+
+#### Candidate wording — Governance Loading dan Context Maintenance
+
+Pada awal thread, GPT resolve, retrieve, baca, dan apply canonical Project Rule, Registry, Handoff, dan Instruction sebagai satu logical governance context untuk thread tersebut. Governance context dipertahankan sepanjang thread dan digunakan kembali apabila tidak ditemukan indikasi material ketidaklengkapan atau drift. Governance application tetap wajib pada setiap substantive feedback. Canonical path, version lineage, dan authority hierarchy tetap berlaku tanpa perubahan. Retrieval ulang tidak dilakukan otomatis pada setiap interaction.
+
+#### Candidate wording — Governance Report
+
+Pada setiap interaction yang menghasilkan substantive feedback, GPT wajib menyertakan Governance Report dengan delapan field yang telah ditetapkan. Status individual governance file harus mencerminkan tindakan yang sebenarnya dilakukan, termasuk context reuse, tanpa mengklaim pembacaan yang tidak terjadi.
+
+Struktur yang diterima secara konseptual (11 Desember 2026), dalam urutan: `Governance Source`, `Project Rule`, `Project Registry`, `Handoff Template`, `Instruction Template`, `WorkNode`, `Routing action`, `Repository status`. Kedelapan field mandatory termasuk pada kondisi blocker; nilai mengikuti evidence aktual. Urutan reporting tidak menentukan urutan pemrosesan internal GPT. Detail evidence, discrepancy, blocker, dan konsekuensi material disampaikan pada Feedback GPT. Inventaris status individual perlu direkonsiliasi untuk membedakan fresh reading, context reuse, dan kegagalan secara jujur; belum ada status token baru yang diterima.
+
+#### Candidate wording — Governance Supervision dan Drift Detection
+
+Governance Report berfungsi sebagai indikator proses, sedangkan substantive feedback berfungsi sebagai indikator hasil. Ketidaksesuaian pada salah satu indikator merupakan indikasi potensi drift. Keselarasan dan kebenaran keduanya dapat dianggap on the right track, tanpa mengklaim kelengkapan context secara absolut atau bebas drift. User dapat menggunakan kedua indikator sebagai instrumen pengawasan. GPT dan user dapat mendeteksi indikasi penyimpangan.
+
+#### Candidate wording — Governance Recovery
+
+Apabila GPT atau user mendeteksi indikasi drift atau ketidaklengkapan governance context, GPT wajib melakukan retrieval ulang yang diperlukan. Recovery dapat bersifat targeted atau full sesuai kebutuhan; individual retrieval dan segmented reading dapat digunakan. Selama governance yang diperlukan belum berhasil dipulihkan, fail-closed berlaku terhadap substantive feedback yang terdampak. Safe factual discussion dan retrieval recovery tetap mengikuti boundary existing.
+
+#### Residual limitation dan pending reconciliation
+
+Single logical governance context bukan jaminan single physical copy, retention permanen, deterministic completeness, atau penghapusan token lama. Report dan feedback yang benar tidak membuktikan context lengkap. Discrepancy merupakan sinyal masalah, bukan diagnosis tunggal penyebabnya. Root cause kegagalan retrieval sebelumnya belum terverifikasi. Trigger sinkronisasi versi canonical, inventaris status, exact Governance Gate, consolidated wording, dan formal evaluation Section 15 tetap pending. Tidak ada authorization untuk mengubah canonical governance, Activity Journal, atau melakukan promotion.
