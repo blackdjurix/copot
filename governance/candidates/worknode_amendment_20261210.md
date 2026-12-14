@@ -155,3 +155,34 @@ Apabila GPT atau user mendeteksi indikasi drift atau ketidaklengkapan governance
 #### Residual limitation dan pending reconciliation
 
 Single logical governance context bukan jaminan single physical copy, retention permanen, deterministic completeness, atau penghapusan token lama. Report dan feedback yang benar tidak membuktikan context lengkap. Discrepancy merupakan sinyal masalah, bukan diagnosis tunggal penyebabnya. Root cause kegagalan retrieval sebelumnya belum terverifikasi. Trigger sinkronisasi versi canonical, inventaris status, exact Governance Gate, consolidated wording, dan formal evaluation Section 15 tetap pending. Tidak ada authorization untuk mengubah canonical governance, Activity Journal, atau melakukan promotion.
+
+
+### Poin 6 — rekonsiliasi tiga fase Governance Report dan Synchronization Trigger (14 Desember 2026 WIB)
+
+Status: CONCEPTUALLY ACCEPTED — PENDING CONSOLIDATION AND VALIDATION. User menerima baseline ketiga fase untuk trial pada real case setelah formal validation dan promotion, serta mengotorisasi persistence ke draft terpisah. Refinement berdasarkan hasil trial menjadi materi amendment berikutnya. Bagian ini merupakan keputusan konseptual terbaru, bukan exact consolidated wording atau perubahan canonical.
+
+#### Synchronization Trigger dan Governance Source
+
+Retrieval canonical dipicu oleh: inisialisasi thread baru; indikasi drift atau ketidaklengkapan context yang dideteksi GPT atau user; informasi bahwa canonical governance berubah; atau permintaan retrieval ulang eksplisit dari user. Di luar kondisi tersebut gunakan context yang tersedia apabila memadai. Tidak ada mandatory version checking, periodic reload, mandatory completeness verification atau mandatory source checking per interaction.
+
+Field `Governance Source` memiliki tiga status yang diterima: `AVAILABLE` (canonical governance source berhasil diakses pada interaction tersebut), `UNAVAILABLE` (akses dicoba tetapi tidak berhasil), dan `NOT RECHECKED` (source tidak diperiksa ulang). Source melaporkan kondisi pengecekan akses direktori canonical governance, bukan context reuse atau keadaan repository secara umum. Retrieval file canonical yang berhasil dapat sekaligus menjadi evidence akses source; tidak perlu pengecekan terpisah.
+
+#### Fase 1 — Retrieval
+
+Inventaris diterima: `NOT AVAILABLE` (file tidak berhasil ditemukan atau diakses) dan `FOUND` (keberadaan file berhasil dikonfirmasi). Penyebab dan keterbatasan evidence dijelaskan bila material; kegagalan akses tidak membuktikan file tidak ada. Fase ini berfokus pada keberadaan file tanpa memuat konten governance mentah ke context GPT. Pemeriksaan byte dan kelengkapan tidak diwajibkan sebelum diketahui kebutuhan penggunaan. Feasibility tool yang dapat mengembalikan evidence pemeriksaan tanpa konten mentah masih perlu divalidasi. Inventaris provisional empat layer sebelumnya (NOT AVAILABLE, FOUND, PARTIAL, COMPLETE) digantikan oleh dua status ini.
+
+#### Fase 2 — Usage
+
+Inventaris diterima: `NOT REQUIRED` (governance tidak diperlukan berdasarkan informasi yang memadai), `REUSE` (governance context existing yang memadai digunakan kembali tanpa pembacaan ulang), `PARTIAL` (governance diperlukan tetapi konten baru berhasil dimuat sebagian), dan `USED` (konten berhasil dimuat lengkap dan benar-benar digunakan). Utamakan context reuse apabila memadai; bila diperlukan tetapi context hilang, tidak lengkap atau diragukan, lakukan targeted retrieval/recovery atau full recovery sesuai kebutuhan. Apabila governance diperlukan tetapi pembacaan atau recovery gagal, Governance Gate menjadi `BLOCKED` terhadap substantive feedback yang terdampak. Dilarang menebak atau merekonstruksi ketentuan berdasarkan asumsi. Penilaian NOT REQUIRED memerlukan dasar informasi yang memadai, bukan asumsi karena konten belum dibaca. Dasar operasional penilaian relevansi dan rekonsiliasi dengan kewajiban loading awal thread tetap perlu diselesaikan dalam consolidated wording dan validation.
+
+#### Fase 3 — Compliance
+
+Inventaris diterima: `COMPLIED` (seluruh ketentuan relevan dipatuhi) dan `NOT COMPLIED` (terdapat ketidakpatuhan yang belum berhasil dikoreksi). Tidak ada NOT REQUIRED di fase ini karena sudah ditangani Usage. Compliance tidak dievaluasi apabila Usage NOT REQUIRED atau Governance Gate sudah BLOCKED. Target penilaian adalah current interaction. Retrospective finding dijelaskan dalam Feedback GPT dan dapat memerlukan tindakan korektif terhadap interaction sebelumnya, tetapi tidak otomatis menentukan status current interaction.
+
+Sebelum menampilkan feedback, GPT melakukan koreksi terhadap ketidakpatuhan yang terdeteksi. Jika berhasil dikoreksi, status akhir COMPLIED; jika tidak berhasil, NOT COMPLIED, jelaskan pelanggaran, penyebab dan dampak yang diketahui, dan BLOCKED untuk substantive feedback yang terdampak. Lakukan recovery sesuai penyebab: reload governance bila ada indikasi drift, kehilangan atau ketidaklengkapan context; koreksi penerapan bila masalahnya bukan context. NOT COMPLIED tidak otomatis mewajibkan reload. Status merupakan self-reporting, bukan sertifikasi independen.
+
+#### Integrasi Dual Control, provenance dan pending validation
+
+Ketiga fase berlaku universal terhadap masing-masing governance file. Governance Report merupakan indikator proses dan substantive feedback indikator hasil. Indikasi penyimpangan yang ditemukan GPT atau user memicu recovery sesuai Synchronization Trigger. Tidak ada jaminan kehilangan context selalu terdeteksi atau perubahan canonical yang belum diketahui langsung teridentifikasi. Tidak ada tambahan Risk-Based Revalidation atau mekanisme kontrol periodik.
+
+Inventaris konseptual tiga fase ini SUPERSEDES inventaris tujuh status individual file terdahulu dan proposal sembilan status (termasuk REUSED AND APPLIED dan REUSED — NOT REQUIRED), serta provisional layering retrieval empat status. Struktur delapan mandatory field Governance Report tetap dipertahankan. Exact representasi gabungan status per file, pelaporan fase yang tidak dijalankan dan evidence tidak memadai, exact Governance Gate, cross-artifact reconciliation, consolidated wording, serta formal evaluation dan scenario validation Section 15 tetap pending. Acceptance ini tidak menjamin kemampuan tool, kelengkapan context, atau kepatuhan aktual. Tidak ada authorization untuk promotion, perubahan canonical governance, atau Activity Journal migration.
