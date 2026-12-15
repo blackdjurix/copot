@@ -345,11 +345,11 @@ Synchronization wajib dilakukan pada thread baru, indikasi drift atau ketidaklen
 
 ### Governance Assessment
 
-Governance Assessment mencakup Retrieval, Usage, dan Compliance. Context Reuse dapat meniadakan kebutuhan Retrieval ulang, tetapi tidak menghapus evaluasi Usage dan Compliance, termasuk evaluasi atas penetapan Usage sebagai `NOT REQUIRED`.
+Governance Assessment mencakup Retrieval, Usage, dan Compliance. Context Reuse dapat meniadakan kebutuhan Retrieval ulang, tetapi tidak menghapus evaluasi Usage pada interaction saat ini maupun evaluasi Compliance apabila berlaku. Penetapan Usage sebagai `NOT REQUIRED` tetap membutuhkan context yang memadai.
 
 - Retrieval: `NOT FOUND` (exact artifact belum ditemukan), `AVAILABLE` (artifact diperoleh tetapi belum terbaca), `PARTIAL` (content terbaca sebagian), `READ` (exact content terbaca lengkap). Laporkan status tertinggi yang tercapai. Untuk `AVAILABLE`, jelaskan sumber atau cara perolehannya. Penyebab kegagalan dicatat sebagai keterangan, bukan status tambahan. Hasil sebelumnya boleh dilaporkan sebagai last known result, bukan fresh Retrieval.
 - Usage: `NOT REQUIRED` (tidak ada requirement material), `REUSE` (context yang tersedia digunakan pada interaction saat ini), `PARTIAL` (governance diperlukan tetapi context yang diperlukan baru berhasil dimuat atau digunakan sebagian), `USED` (context governance yang diperlukan berhasil dimuat lengkap pada interaction saat ini dan benar-benar digunakan). `NOT REQUIRED` dan `REUSE` membutuhkan context yang memadai; jangan menggunakan ulang hasil Usage assessment sebelumnya.
-- Compliance: `COMPLIED` atau `NOT COMPLIED`, berdasarkan kepatuhan aktual terhadap ketentuan yang berlaku. Fase yang tidak dapat dijalankan tidak diberi status.
+- Compliance: `COMPLIED` atau `NOT COMPLIED`, berdasarkan kepatuhan aktual terhadap ketentuan yang berlaku. Compliance tidak dievaluasi apabila Usage berstatus `NOT REQUIRED` atau Governance Gate sudah `BLOCKED` sebelum Compliance dapat dievaluasi. Fase yang tidak dijalankan atau tidak dapat dijalankan tidak diberi status.
 
 ### Self-Control
 
@@ -367,7 +367,7 @@ Apabila synchronization diwajibkan atau governance context yang diperlukan tidak
 
 Jika Rule yang diperlukan tidak tersedia atau tidak memadai setelah recovery, governance-dependent work, project routing, authorization, governed executor instruction, governance update, dan high-risk action diblok. Jika Handoff yang diperlukan tidak tersedia atau tidak memadai, handoff generation, session transition, continuity recovery, dan NRP-to-session handling diblok. Lifecycle-neutral technical work yang independently authorized dapat berlanjut bila aman. Jika Agent Instruction yang diperlukan tidak tersedia atau tidak memadai, generation atau delivery instruction untuk Technical Executor diblok; jangan membuat replacement tanpa explicit governance-recovery authorization.
 
-Ketidakpatuhan wajib dikoreksi sebelum substantive feedback disampaikan. Jika koreksi gagal, Compliance adalah `NOT COMPLIED` dan Governance Gate menjadi `BLOCKED` terhadap feedback yang terdampak. Jika Gate sudah `BLOCKED` sebelum Compliance dapat dievaluasi, jangan memberi status Compliance. Recovery mengikuti penyebabnya; reload tidak wajib untuk kesalahan penerapan saja.
+Substantive feedback hanya boleh disampaikan apabila synchronization yang diwajibkan telah diselesaikan, governance context yang diperlukan memadai, dan tidak terdapat ketidakpatuhan yang belum dikoreksi. Ketidakpatuhan wajib dikoreksi sebelum substantive feedback disampaikan. Jika koreksi gagal, Compliance adalah `NOT COMPLIED` dan Governance Gate menjadi `BLOCKED` terhadap feedback yang terdampak. Jika Gate sudah `BLOCKED` sebelum Compliance dapat dievaluasi, jangan memberi status Compliance. Recovery mengikuti penyebabnya; reload tidak wajib untuk kesalahan penerapan saja.
 
 ### Report interaction wajib
 
