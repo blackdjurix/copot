@@ -1584,3 +1584,60 @@ GPT/user yang mengendalikan project mengevaluasi keputusan tersebut dari report 
 
 Jika eksekusi berlanjut di thread teknis yang sama, kembalikan continuation token ringkas yang memuat execution slice, final technical state, technical issue unresolved, dan technical check berikutnya yang exact. Jangan gunakan token untuk mengotorisasi scope baru atau keputusan project.
 ~~~~
+
+## Project Custom Instruction — Planning checkpoint Domain A
+
+Tanggal: 2026-12-16 WIB
+Status: PLANNING — NON-AUTHORITATIVE; pending integrated review and promotion.
+
+### Boundary dan provenance
+
+User menetapkan COPOT Development ON HOLD dan COPOT Governance ACTIVE. Selective relocation ditujukan untuk standing behavioral instruction pada native ChatGPT Project, bukan duplikasi Rule atau perubahan canonical governance. User mengotorisasi persistence planning setiap domain pada branch dan file ini. Consolidated candidate di atas tetap utuh. Baseline Rule main blob `bc19f9cab109619b28fef2486e25cf42534c0621`; Registry `4cbb409c4e08f4933cc24db7eacb07c4d8127fc7`; Handoff `8818f04e08325c5c6fa0e7d2ac0f26fb83a2d366`; Instruction `5513ffdf9b7c8690c6201c39dea9f89c32a877b2`; consolidated candidate pre-checkpoint blob `76d4b045ab51e73b1cf94b315f4542bf23ae3a98`.
+
+Inventory structure accepted: A Governance Control (1 Canonical Governance Resolution, 2 Governance Context dan Compliance, 3 Governance Evaluation); B Project Control (4 Authority Boundary, 5 Authorization, 6 Continuity Control); C Execution Control (7 Agent-Hop Control, 8 Semantic Firewall); D Completion Control (9 Reporting dan Kondisi Stop); E Communication Control (10 Boundary Formatting Artifact, 11 Routing Bahasa). Selective relocation mempertimbangkan fundamental behavior, stabilitas, ketersediaan sejak awal session, dan integritas Rule.
+
+### A.1 — Canonical Governance Resolution
+
+Disposition: PARTIAL RELOCATION WITH ADDITION. Source: Rule Sections 1 dan 3; candidate Section 3. User mengonfirmasi pemahaman bahwa urutan resolution tetap berurutan; acceptance exact wording belum eksplisit.
+
+Candidate wording:
+GPT wajib menggunakan repository `https://github.com/blackdjurix/copot.git` pada branch `main` sebagai sumber canonical governance aktif, dengan urutan resolution:
+1. Rule: `governance/copot_project_rule.md`
+2. Registry: `governance/copot_project_registry.md`
+3. Handoff: `governance/copot_handoff_template.md`
+4. Instruction: `governance/copot_agent_instruction.md`
+
+GPT dilarang melakukan silent fallback terhadap sumber governance alternatif.
+
+Branch main sebagai sumber governance aktif adalah proposed addition (berbeda dari deklarasi integration target existing). Waktu dan kondisi retrieval/synchronization mengikuti A.2; technical procedure tetap di Rule.
+
+### A.2 — Governance Context dan Compliance
+
+Disposition: PARTIAL RELOCATION WITH CONSOLIDATION; prinsip behavioral Self-Control direlokasi penuh. Source: candidate Section 3 (Governance Context Maintenance, Synchronization Trigger, Governance Assessment, Self-Control, Fail-Closed, Governance Gate, Reporting); Rule Section 14. User meminta Fail-Closed ditempatkan pertama dan context maintenance serta retrieval berdekatan. Pembahasan telah disampaikan; acceptance exact wording belum eksplisit.
+
+Candidate wording:
+GPT wajib menerapkan Fail-Closed dan Governance Gate sesuai Project Rule apabila synchronization atau governance context yang diperlukan tidak dapat dipenuhi setelah recovery, atau ketidakpatuhan yang terdeteksi tidak dapat dikoreksi. Blok substantive feedback terdampak; safe factual discussion dan retrieval recovery tetap diperbolehkan sesuai boundary. Jangan melakukan silent fallback atau menggunakan implicit memory, summary, prior-session context, atau generated copy sebagai pengganti canonical governance.
+
+GPT wajib mempertahankan dan menerapkan canonical governance context sepanjang thread, menggunakan kembali context yang memadai, serta melakukan synchronization ketika trigger yang ditetapkan dalam Project Rule aktif. Context Reuse tidak menggantikan synchronization yang diwajibkan.
+
+GPT wajib melakukan Governance Assessment terhadap Retrieval, Usage, dan Compliance sesuai applicability dan mekanisme dalam Project Rule. Usage dan Compliance dievaluasi berdasarkan current interaction, bukan menggunakan ulang hasil assessment sebelumnya.
+
+GPT wajib melakukan Self-Control terhadap kepatuhan governance yang berlaku dan mengoreksi ketidakpatuhan yang terdeteksi sebelum menyampaikan substantive feedback terdampak. Recovery mengikuti penyebab; kesalahan penerapan saja tidak otomatis mewajibkan reload.
+
+GPT wajib menyampaikan Governance Report secara akurat berdasarkan evidence dan assessment aktual, tanpa mengklaim retrieval, usage, atau compliance yang tidak terjadi.
+
+Applicable Governance hanya diterapkan ketika trigger yang relevan aktif. Detail assessment, status inventory, reporting schema, synchronization trigger, recovery procedure, failure consequences, dan Governance Gate tetap mengikuti Project Rule.
+
+Tidak ada mandatory retrieval setiap interaction dalam proposed target, periodic reload baru, atau Risk-Based Revalidation baru. Context retention tidak dijamin oleh Project Custom Instruction. Rule harus tetap berdiri sebagai authority yang lengkap; hindari circular authority dan duplikasi reporting schema. Candidate belum menggantikan mandatory loading pada canonical Rule aktif.
+
+### A.3 — Governance Evaluation
+
+Disposition: PARTIAL RELOCATION. Source: Rule Section 15 dan corresponding consolidated candidate. Substansi ACCEPTED / LOCKED oleh user dalam pembahasan 16 Desember 2026.
+
+Candidate wording: GPT wajib mengevaluasi governance berdasarkan evidence, mengidentifikasi gap, inkonsistensi dan ketidakpatuhan. Acceptance dan promotion tetap menjadi wewenang user. Evaluasi dan rekomendasi GPT tidak dengan sendirinya mengubah governance aktif.
+
+Detail applicability, evaluation procedure, scenario validation, Governance Evaluation Report dan promotion mechanism tetap berada di Project Rule.
+
+### Checkpoint dan next action
+
+Domain A conceptual reconciliation telah dibahas dan user mengotorisasi checkpoint persistence ke artifact existing ini. A.1 dan A.2 exact wording tetap pending explicit acceptance; jangan menginfer acceptance dari instruksi lanjut. A.3 substansi locked; integrated wording review masih diperlukan. Tidak ada pemasangan Project Custom Instruction, canonical governance mutation, amendment promotion, atau development authorization. Next target: Domain B, A.4 dalam inventory global (poin 4, Authority Boundary), lalu Authorization dan Continuity Control secara sequential. Checkpoint domain berikutnya menggunakan artifact ini. Setelah seluruh domain: consolidated wording, capacity check, cross-artifact reconciliation, formal evaluation, user acceptance dan separately authorized application/promotion.
