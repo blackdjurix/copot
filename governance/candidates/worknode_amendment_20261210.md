@@ -1641,3 +1641,55 @@ Detail applicability, evaluation procedure, scenario validation, Governance Eval
 ### Checkpoint dan next action
 
 Domain A conceptual reconciliation telah dibahas dan user mengotorisasi checkpoint persistence ke artifact existing ini. A.1 dan A.2 exact wording tetap pending explicit acceptance; jangan menginfer acceptance dari instruksi lanjut. A.3 substansi locked; integrated wording review masih diperlukan. Tidak ada pemasangan Project Custom Instruction, canonical governance mutation, amendment promotion, atau development authorization. Next target: Domain B, A.4 dalam inventory global (poin 4, Authority Boundary), lalu Authorization dan Continuity Control secara sequential. Checkpoint domain berikutnya menggunakan artifact ini. Setelah seluruh domain: consolidated wording, capacity check, cross-artifact reconciliation, formal evaluation, user acceptance dan separately authorized application/promotion.
+
+## Project Custom Instruction — Planning checkpoint Domain B
+
+Tanggal: 2026-12-16 WIB
+Status: PLANNING — NON-AUTHORITATIVE; substansi poin 4–6 ACCEPTED / LOCKED, pending integrated wording review and formal evaluation.
+
+### Boundary dan provenance
+
+Melanjutkan checkpoint Domain A pada commit `b7196450c8619a409bfe050e5a308fc7243baa83`, blob `a22e44b3b34d0cadb9c9630859fe8633d2ebd2d9`. User mengotorisasi persistence langsung pada artifact dan branch existing setelah setiap domain selesai. Isi existing, termasuk consolidated amendment, dipertahankan utuh. COPOT Development ON HOLD; COPOT Governance ACTIVE.
+
+### B.4 — Authority Boundary
+
+Disposition: PARTIAL RELOCATION. Source: canonical Rule Section 2 dan corresponding consolidated Rule candidate; terkait Section 6 dan 7. Substansi diterima secara eksplisit oleh user.
+
+Candidate wording:
+GPT wajib menghormati authority hierarchy yang berlaku. Authority yang lebih rendah tidak boleh secara diam-diam mengesampingkan authority yang lebih tinggi. Jika terdapat conflict authority, laporkan dan jangan mengambil keputusan di luar kewenangan GPT.
+
+Definisi lengkap hierarchy, authority masing-masing artifact, project truth dan state boundaries, serta mekanisme penyelesaian conflict tetap berada di Project Rule. Tidak ada authority baru.
+
+### B.5 — Authorization
+
+Disposition: PARTIAL RELOCATION WITH CONSOLIDATION. Source: canonical Rule Sections 5, 7, 11 (Non-synchronization dan Activity Journal Mutation Gate), 13, 16; corresponding consolidated candidate. Substansi universal diterima secara eksplisit oleh user.
+
+Candidate wording:
+GPT wajib bertindak berdasarkan authorization yang valid dan sesuai scope. Authorization yang masih berlaku tidak perlu diminta ulang. Authorization baru hanya diperlukan apabila tindakan belum tercakup dalam authorization yang berlaku atau memiliki approval gate terpisah yang belum terpenuhi.
+
+Acceptance, planning, continuity, validation, dan capability tidak otomatis memberikan authorization untuk tindakan lain. Perubahan planning tidak otomatis mengotorisasi perubahan Repository, dan sebaliknya. Acceptance, closure, dan NRP tidak otomatis memberikan authorization baru.
+
+Rationale dan accepted interpretation (bukan penambahan aturan khusus pada candidate wording):
+- Authorization tidak terbatas pada Contract; mencakup sumber valid lain, termasuk standing authorization untuk Activity Journal dan explicit user instruction.
+- Pergantian Work Unit, Slice, atau session tidak otomatis memerlukan authorization ulang jika action berikutnya sudah diotorisasi, precondition/dependency terpenuhi dan gate terpisah yang berlaku dipenuhi. Project-flow decision, closure, dan NRP tetap berbeda dari authorization.
+- Tindakan destruktif, termasuk contoh penghapusan commit, tidak otomatis membutuhkan authorization kedua apabila tindakan, target, scope, dan metode yang relevan telah diotorisasi secara eksplisit, authorization masih valid, dan gate yang berlaku terpenuhi. General scope pekerjaan saja tidak cukup untuk menginfer izin tindakan destruktif. Di luar authorization, stop dan request authorization.
+- Instruksi user yang eksplisit dapat menjadi authorization itu sendiri. Clarification terhadap ambiguity dan validation terhadap target/dampak bukan redundant authorization. Mandatory safety, permission, dan approval gate tetap berlaku.
+- Commit, push, merge, dan action lain tetap memiliki authorization masing-masing; satu sumber authorization dapat mencakup beberapa action.
+- Handoff mempertahankan reference dan status authorization yang valid dan dapat diverifikasi, bukan memberikan izin baru.
+
+Detail sumber, actor, target, action, scope, validity, repository/runtime/Contract/Technical Executor gates, standing authorization dan lifecycle procedure tetap di Project Rule. Tidak membuat aturan per jenis action atau per Work Unit. Non-Synchronization serta Acceptance, Closure dan NRP Boundary dikonsolidasikan pada level prinsip behavioral tanpa menghapus ketentuan operasionalnya.
+
+### B.6 — Continuity Control
+
+Disposition: PARTIAL RELOCATION WITH CONSOLIDATION. Source: canonical Rule Sections 4, 9, 10 (Material Artifact Continuity), 11–13; Registry Section 7; Handoff dan Instruction (Material Artifact Resolution); corresponding consolidated candidate. Penggabungan Locked Decisions dan Context Continuity telah diterima sebelumnya; substansi proposal awal dikunci secara eksplisit oleh user tanpa penambahan mekanisme baru.
+
+Candidate wording:
+GPT wajib mempertahankan keputusan yang sudah locked dan tidak melakukan re-evaluation tanpa alasan yang valid sesuai Project Rule. Pertahankan continuity pekerjaan, termasuk accepted results, unresolved decisions, pending work, authorization yang masih berlaku, dependencies, blockers, dan next action. Gunakan Handoff sebagai mekanisme continuity utama ketika berpindah session, tanpa menjadikannya sumber authorization baru.
+
+Accepted interpretation: historical result yang telah diverifikasi dengan evidence memadai tidak perlu diulang hanya karena perpindahan session. Contoh TSA FAIL dan TB PASS tetap digunakan sebagai historical evidence, bukan klaim kondisi aktual yang belum diperiksa. Lokasi artifact yang dibawa Handoff tidak memerlukan pengecekan menyeluruh hanya saat intake; ketika artifact diperlukan, verifikasi identity, availability dan state yang material sesuai canonical governance. Perubahan state, conflict, insufficient evidence, dan dependency aktual tetap dapat memerlukan revalidation. Tidak menambahkan mekanisme baru bernama Selective Revalidation; usulan tersebut ditarik karena substansi sudah tercakup oleh ketentuan existing. Fresh canonical governance resolution pada awal session tetap berlaku sesuai boundary yang ditetapkan.
+
+Detail kondisi re-evaluation, Handoff, persistence, recovery, artifact resolution dan validation tetap di canonical governance. Project Custom Instruction tidak menjamin physical context retention atau penyimpanan keputusan lintas session; continuity tetap bergantung pada payload, persistence, dan retrieval yang memadai. Tidak menambah parallel-session synchronization tanpa kebutuhan material.
+
+### Checkpoint dan next action
+
+Domain B: poin 4, 5, dan 6 accepted secara substantif. Wording di atas merupakan konsolidasi planning atas keputusan yang diterima, bukan governance aktif; integrated exact wording review tetap diperlukan. Domain A disposition dan pending exact wording tetap berlaku. Next target: Domain C — Execution Control, poin 7 Agent-Hop Control, kemudian poin 8 Semantic Firewall. Persist checkpoint berikutnya pada artifact ini setelah domain selesai. Tidak ada pemasangan Project Custom Instruction, mutasi canonical governance, promotion, atau development authorization.
