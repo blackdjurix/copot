@@ -78,7 +78,7 @@ GPT penerima tidak boleh mengandalkan implicit memory, summary session sebelumny
 
 ## Governance Canonical Paths
 
-Sebelum memulai, resolve, buka, baca, verifikasi, dan apply `Governance` berikut:
+Pada startup, lakukan Governance Context Maintenance dan synchronization sesuai `Rule` terhadap canonical `Governance` berikut:
 
 - Governance Source: `Source Link`
 - Project Rule: `Rule`
@@ -86,9 +86,7 @@ Sebelum memulai, resolve, buka, baca, verifikasi, dan apply `Governance` berikut
 - Handoff Template: `Rule::Handoff`
 - Instruction Template: `Instruction`
 
-Receiving GPT/session wajib memverifikasi nilai canonical Variable tersebut dari `Rule` sebelum menerapkannya. Jika source atau path tidak tersedia, berubah, atau tidak dapat diverifikasi, laporkan secara eksplisit dan terapkan fail-closed behavior.
-
-Selalu resolve, buka, baca, dan apply `Governance` dimulai dari `Rule` pada canonical paths yang dapat diverifikasi, bukan dari konteks thread, sebelum memberikan feedback substantif.
+Receiving GPT/session wajib mengikuti Synchronization Trigger, urutan canonical governance, Context Reuse, Governance Assessment, Governance Gate, dan recovery sebagaimana ditetapkan oleh `Rule`. Handoff bukan pengganti canonical governance atau pengecualian terhadap synchronization yang diwajibkan.
 
 Nilai setiap event sesuai policy Activity Journal pada `Rule`. Lakukan logging ke `Rule::Activity Journal` bila event tersebut meaningful atau material terhadap project.
 
@@ -107,6 +105,7 @@ Untuk `EMERGENCY`, risiko continuity dan kebutuhan recovery/revalidation wajib d
 
 ## Objective dan state saat ini
 
+- WorkNode: `<verified current WorkNode and limitation if any>`
 - Objective: `<objective>`
 - Accepted result: `<verified accepted result / None>`
 - Current state: `<what is true now>`
@@ -159,13 +158,14 @@ Section ini hanya dimasukkan bila material artifact diperlukan untuk continuity,
 
 ## Target berikutnya
 
+- Next WorkNode: `<verified next WorkNode and limitation if any>`
 - Next target: `<smallest safe next target>`
 - Dependency: `<dependency or None>`
 - Authorization status: `<authorized / approval required / blocked>`
 - Required first action: `<bootstrap/check>`
 - Stop condition: `<condition>`
 
-Next target bukan authorization baru. GPT penerima harus memvalidasi ulang authority dan state saat ini.
+Next target bukan authorization baru. GPT penerima harus memvalidasi ulang authority dan state saat ini serta WorkNode dan Next WorkNode berdasarkan canonical project sources dan evidence yang relevan. WorkNode dan Next WorkNode adalah continuity context, bukan authority atau authorization baru. Perbedaan identitas diperbolehkan bila subjek atau scope pekerjaan berbeda; laporkan mismatch dan keterbatasan verifikasi sesuai `Rule`.
 
 ## Continuity Planning dan Concept
 
@@ -262,7 +262,7 @@ Jika user meminta direct transfer, turunkan Agent Instruction terpisah yang hany
 
 GPT penerima harus melaporkan:
 
-- exact governance artifacts yang dibaca;
+- Governance Report sesuai ketentuan `Rule`, berdasarkan assessment aktual;
 - objective/state saat ini yang diverifikasi;
 - state unresolved;
 - status authorization;
