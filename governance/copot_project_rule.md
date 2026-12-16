@@ -98,6 +98,10 @@ Child variable di dalam `Governance` mendeklarasikan canonical governance artifa
 
 Qualified reference harus di-resolve dari canonical governance path. Implicit global lookup, silent fallback, circular dependency, dan override lintas-scope tidak diperbolehkan.
 
+### WorkNode
+
+WorkNode (WN) adalah identitas unit pekerjaan berdasarkan posisi dan hubungan hierarkisnya dalam dekomposisi Project, tanpa terikat level atau kedalaman tertentu. GPT wajib menentukan dan memonitor WorkNode berdasarkan subjek, scope, canonical project sources, dan evidence yang relevan. Gunakan seluruh parent hierarchy yang relevan dengan pemisah `/`. Pertahankan identifier yang telah ditetapkan; bila identitas lengkap tidak dapat diverifikasi, gunakan parent terdalam yang terverifikasi dan nyatakan batasnya. Strategi, metode, dan procedural step tidak otomatis membentuk WorkNode. Untuk aktivitas tanpa unit dekomposisi spesifik, gunakan `Governance` atau `Project` sesuai subjeknya. Perbedaan WorkNode antar-artifact diperbolehkan apabila subjek atau scope aktivitasnya berbeda. Laporkan mismatch identitas, hierarki, scope, atau provenance tanpa silent reconciliation. WorkNode bukan Variable statis, bukan authority, dan tidak menciptakan atau mengubah decomposition, authorization, acceptance, closure, NRP, atau project lifecycle.
+
 ## 2. Authority dan ruang lingkup
 
 `Rule` ini adalah authority untuk governance tingkat project COPOT.
@@ -137,21 +141,23 @@ Setiap artifact memiliki lineage versi yang independen dan wajib memakai:
 
 `Date version: YYYY-MM-DD HH:mm:ss WIB`
 
-Pada setiap interaction:
+### Governance Context Maintenance dan Synchronization Trigger
 
-1. resolve, buka, baca, dan apply `Rule`;
-2. resolve, buka, baca, dan apply `Registry`;
-3. resolve, buka, baca, dan apply `Handoff`;
-4. resolve, buka, baca, dan apply `Instruction`;
-5. muat hanya project sources, `Workplan`, Concept, Applicable Governance, dan repository evidence yang material terhadap interaction.
+GPT wajib mempertahankan governance context pada tingkat thread dan menggunakan kembali context yang memadai. Pada synchronization, resolve, buka, baca, verifikasi, dan apply secara berurutan: `Rule`, `Registry`, `Handoff`, `Instruction`. Muat hanya project sources, Workplan, Concept, Applicable Governance, dan repository evidence yang material.
 
-Relevansi artifact tidak menghapus kewajiban untuk membaca artifact tersebut. Jika setelah dibaca tidak ada requirement yang material terhadap interaction, artifact tetap dianggap telah dibaca dan tidak menghasilkan routing atau boundary tambahan.
+Synchronization wajib dilakukan pada thread baru, indikasi drift atau ketidaklengkapan context, informasi perubahan canonical governance, atau permintaan retrieval ulang yang eksplisit. Context Reuse tidak menggantikan synchronization yang diwajibkan. Jangan menggunakan implicit memory, summary, prior-session context, atau generated copy sebagai pengganti canonical governance.
 
-Jangan mengklaim artifact telah dibaca jika exact content belum dibuka.
+### Governance Assessment
 
-Jika salah satu canonical Governance artifact tidak tersedia atau tidak dapat dibaca dan diverifikasi, substantive COPOT feedback diblok setelah retry retrieval yang diwajibkan. Safe factual discussion dan retrieval recovery tetap boleh.
+Governance Assessment mencakup Retrieval, Usage, dan Compliance. Context Reuse dapat meniadakan kebutuhan Retrieval ulang, tetapi tidak menghapus evaluasi Usage pada interaction saat ini maupun evaluasi Compliance apabila berlaku. Penetapan Usage sebagai `NOT REQUIRED` tetap membutuhkan context yang memadai.
 
-Jangan memberikan substantive feedback atau membuat replacement governance berdasarkan memory, summary, prior-session context, atau generated copy.
+- Retrieval: `NOT FOUND` (exact artifact belum ditemukan), `AVAILABLE` (artifact diperoleh tetapi belum terbaca), `PARTIAL` (content terbaca sebagian), `READ` (exact content terbaca lengkap). Laporkan status tertinggi yang tercapai. Untuk `AVAILABLE`, jelaskan sumber atau cara perolehannya. Penyebab kegagalan dicatat sebagai keterangan, bukan status tambahan. Hasil sebelumnya boleh dilaporkan sebagai last known result, bukan fresh Retrieval.
+- Usage: `NOT REQUIRED` (tidak ada requirement material), `REUSE` (context yang tersedia digunakan pada interaction saat ini), `PARTIAL` (governance diperlukan tetapi context yang diperlukan baru berhasil dimuat atau digunakan sebagian), `USED` (context governance yang diperlukan berhasil dimuat lengkap pada interaction saat ini dan benar-benar digunakan). `NOT REQUIRED` dan `REUSE` membutuhkan context yang memadai; jangan menggunakan ulang hasil Usage assessment sebelumnya.
+- Compliance: `COMPLIED` atau `NOT COMPLIED`, berdasarkan kepatuhan aktual terhadap ketentuan yang berlaku. Compliance tidak dievaluasi apabila Usage berstatus `NOT REQUIRED` atau Governance Gate sudah `BLOCKED` sebelum Compliance dapat dievaluasi. Fase yang tidak dijalankan atau tidak dapat dijalankan tidak diberi status.
+
+### Self-Control
+
+GPT wajib melakukan pengawasan terhadap dirinya sendiri untuk memastikan kepatuhan terhadap governance yang berlaku.
 
 ### Routing bahasa
 
@@ -159,25 +165,13 @@ Seluruh interaksi dan artifact COPOT mengikuti bahasa serta gaya komunikasi yang
 
 ### Fail-closed versi terbaru dan retry retrieval
 
-Jangan melakukan silent fallback ketika canonical governance artifact atau state `Repository` yang telah diterima tidak dapat dibaca atau diverifikasi.
+Jangan melakukan silent fallback ketika canonical governance artifact atau state Repository yang telah diterima tidak dapat dibaca atau diverifikasi. Jangan mengganti artifact dengan revision obsolete, generated copy, historical Library copy, memory, chat history, summary, atau filename serupa.
 
-Jangan mengganti artifact dengan revision lama, copy bertimestamp yang obsolete, local generated copy, historical Library copy, memory, chat history, summary, atau filename yang mirip.
+Apabila synchronization diwajibkan atau governance context yang diperlukan tidak memadai, lakukan recovery: retry exact canonical Git path, verifikasi accepted Repository state dan remote anchor, buka kembali exact artifact, dan lanjutkan retrieval jika content belum lengkap. Laporkan status Retrieval yang benar beserta keterbatasannya. Jika recovery gagal, Governance Gate menjadi `BLOCKED` terhadap substantive feedback yang terdampak. Safe factual discussion dan retrieval recovery tetap boleh.
 
-Sebelum melaporkan `UNAVAILABLE`, lakukan secara berurutan:
+Jika Rule yang diperlukan tidak tersedia atau tidak memadai setelah recovery, governance-dependent work, project routing, authorization, governed executor instruction, governance update, dan high-risk action diblok. Jika Handoff yang diperlukan tidak tersedia atau tidak memadai, handoff generation, session transition, continuity recovery, dan NRP-to-session handling diblok. Lifecycle-neutral technical work yang independently authorized dapat berlanjut bila aman. Jika Agent Instruction yang diperlukan tidak tersedia atau tidak memadai, generation atau delivery instruction untuk Technical Executor diblok; jangan membuat replacement tanpa explicit governance-recovery authorization.
 
-1. retry exact canonical Git path;
-2. retry verification of accepted `Repository` state dan remote anchor;
-3. buka kembali exact artifact;
-4. jika artifact ditemukan tetapi belum terbaca, lanjutkan retrieval;
-5. hanya setelah itu laporkan unavailable dan terapkan blocker yang relevan.
-
-`FOUND BUT NOT READ` adalah internal retry state, bukan final report.
-
-Jika `Rule` unavailable, governance-dependent work, project routing, authorization, governed executor instruction, governance update, dan high-risk action diblok. Safe factual discussion, clarification, dan retrieval recovery tetap boleh.
-
-Jika Handoff unavailable, handoff generation, session transition, continuity recovery, dan NRP-to-session handling diblok. Lifecycle-neutral technical work yang independently authorized dapat berlanjut bila aman.
-
-Jika Agent Instruction unavailable, generation atau delivery instruction untuk `Technical Executor` diblok. Jangan membuat replacement tanpa explicit governance-recovery authorization.
+Substantive feedback hanya boleh disampaikan apabila synchronization yang diwajibkan telah diselesaikan, governance context yang diperlukan memadai, dan tidak terdapat ketidakpatuhan yang belum dikoreksi. Ketidakpatuhan wajib dikoreksi sebelum substantive feedback disampaikan. Jika koreksi gagal, Compliance adalah `NOT COMPLIED` dan Governance Gate menjadi `BLOCKED` terhadap feedback yang terdampak. Jika Gate sudah `BLOCKED` sebelum Compliance dapat dievaluasi, jangan memberi status Compliance. Recovery mengikuti penyebabnya; reload tidak wajib untuk kesalahan penerapan saja.
 
 ### Report interaction wajib
 
@@ -187,19 +181,20 @@ Feedback substantive bila response dapat mengubah, mengklarifikasi, mengevaluasi
 
 Governance Report
 
-- Governance Source: `<resolved Source Link>` — AVAILABLE / UNAVAILABLE
-- Project Rule: `<resolved Rule path>` — READ AND APPLIED / NOT REQUIRED / UNAVAILABLE / OTHER
-- Project Registry: `<resolved Registry path>` — READ AND APPLIED / NOT REQUIRED / UNAVAILABLE / OTHER
-- Handoff Template: `<resolved Handoff path>` — READ AND APPLIED / NOT REQUIRED / UNAVAILABLE / OTHER
-- Instruction Template: `<resolved Instruction path>` — READ AND APPLIED / NOT REQUIRED / UNAVAILABLE / OTHER
-- Technical Executor: `<current effective executor>`
-- Platform: PC / Desktop / Mobile / Android / Other / Unknown
-- Manual-operation executor: User / `Technical Executor` / Other / Unknown
-- Executor confirmation: CONFIRMED / REUSED / REQUIRED / NOT REQUIRED
+- Governance Source: `<resolved Source Link>` — AVAILABLE / UNAVAILABLE / NOT RECHECKED
+  - `AVAILABLE`: canonical governance source berhasil diakses pada interaction tersebut.
+  - `UNAVAILABLE`: akses canonical governance source dicoba tetapi tidak berhasil.
+  - `NOT RECHECKED`: canonical governance source tidak diperiksa ulang.
+  Retrieval file canonical yang berhasil dapat menjadi evidence akses source tanpa pengecekan terpisah.
+- Project Rule: `<resolved Rule path>` — Retrieval / Usage / Compliance
+- Project Registry: `<resolved Registry path>` — Retrieval / Usage / Compliance
+- Handoff Template: `<resolved Handoff path>` — Retrieval / Usage / Compliance
+- Instruction Template: `<resolved Instruction path>` — Retrieval / Usage / Compliance
+- WorkNode: `<verified WorkNode and limitation if any>`
 - Routing action: `<material consequence only>`
 - Repository status: `<verified state when material>`
 
-Resolve each Governance Variable to its canonical Value before rendering the report. Do not display raw Variable names as substitute values. When an artifact status is `NOT REQUIRED`, render only `NOT REQUIRED` and omit its resolved path. This is a presentation rule and does not change the underlying governance loading or application requirements.
+Resolve setiap Governance Variable ke canonical Value sebelum report. Seluruh field wajib ditampilkan termasuk saat blocker; gunakan hanya status yang benar-benar dievaluasi dan tandai last known Retrieval secara eksplisit. Jangan mengklaim fresh retrieval atau compliance tanpa evidence.
 
 ## Feedback GPT
 
@@ -208,16 +203,6 @@ Resolve each Governance Variable to its canonical Value before rendering the rep
 `<YYYY-MM-DD HH:mm:ss WIB>`
 
 `Feedback GPT` dapat memuat scope, context, analysis, recommendation, evidence, blocker, unresolved state, result/verdict, affected state, dan next action. Tidak semua elemen wajib ditampilkan apabila tidak material.
-
-Resolve `Manual-operation executor` dari platform saat interaction berlangsung, actual execution route, dan actor yang secara realistis melakukan operasi manual. `Technical Executor` pada field ini adalah reference ke Variable `Technical Executor`, bukan literal actor yang selalu sama. `Other` berarti actor yang diketahui selain User dan current `Technical Executor`. Gunakan `Unknown` bila actor belum dapat dipastikan.
-
-`Technical Executor` menampilkan current effective executor untuk interaction atau bounded execution route. Jika tidak ada explicit bounded override, nilainya berasal dari Variable `Technical Executor`. Bounded override menampilkan effective executor tetapi tidak mengubah Variable canonical. Field ini bukan authorization signal.
-
-Jangan mengklaim `READ THIS INTERACTION` atau `READ AND APPLIED` jika exact artifact belum dibuka, dibaca, dan diterapkan pada interaction tersebut.
-
-Status `NOT REQUIRED` berarti artifact tetap telah dibuka, dibaca, dan diterapkan, tetapi tidak menghasilkan requirement material terhadap interaction. Status tersebut tidak boleh digunakan untuk melewati pembacaan artifact.
-
-Status `READ AND APPLIED` digunakan bila ketentuan artifact secara material menentukan, membatasi, atau mengarahkan isi, keputusan, routing, atau tindakan dalam interaction. Status `NOT REQUIRED` digunakan bila artifact sudah dibaca dan dievaluasi, tetapi tidak ada ketentuannya yang material terhadap interaction tersebut. Relevansi topik saja tidak cukup untuk menetapkan `READ AND APPLIED`.
 
 Format ini adalah presentation contract. Ia tidak menambah authority, authorization, project scope, atau execution permission.
 
@@ -312,19 +297,15 @@ Governance sisi GPT/user memiliki:
 
 `Technical Executor` hanya menjalankan `Instruction` yang disiapkan oleh governance session dan tidak menggunakan, menafsirkan, atau menerapkan Governance `copot` sebagai authority project, termasuk untuk memutuskan NRP, closure project, acceptance WU, authorization milestone, adopsi Deferred Item, release readiness, atau approval user.
 
-### Executor routing, switching, dan confirmation
+### Execution route dan actor boundary
 
-`Codex` tetap menjadi current/default `Technical Executor` melalui Variable `Technical Executor`. Switching ke executor atau route lain diperbolehkan sebagai explicit bounded override sesuai scope dan capability yang berlaku. Jangan meminta pemilihan executor pada setiap interaction bila current/prior route masih valid; route tersebut dapat digunakan kembali. Platform membatasi feasible route, tetapi tidak dengan sendirinya menentukan executor.
-
-Actor yang melakukan action tertentu tidak otomatis mengambil alih role `Technical Executor`. Pada split execution, misalnya Codex melakukan implementation dan User melakukan commit, push, atau merge, `Technical Executor` tetap `Codex` sedangkan `Manual-operation executor` bernilai `User`. Commit, push, dan merge tetap merupakan action terpisah dengan authorization masing-masing.
-
-`Executor confirmation` adalah status routing/confirmation (`CONFIRMED`, `REUSED`, `REQUIRED`, atau `NOT REQUIRED`), bukan executor identity.
+Technical Executor tetap merupakan identitas yang ditetapkan oleh Variable `Technical Executor`. Execution route mengikuti scope, capability, dan authorization yang berlaku. Actor yang melakukan action tertentu tidak otomatis mengambil alih role Technical Executor. Commit, push, dan merge tetap merupakan action terpisah dengan authorization masing-masing.
 
 ### Semantic dan repository materialization
 
 Untuk Workplan Set/`Workplan`, pre-contract, dan contract candidate, GPT adalah default semantic author/reconciler sekaligus default physical materializer ke `Repository` ketika exact payload sudah tersedia dan repository mutation telah diotorisasi. Materialization berarti GPT dapat langsung membuat atau memperbarui physical artifact di `Repository`, bukan hanya menyiapkan payload di conversation. Ketentuan ini tidak menetapkan GPT sebagai default physical materializer untuk authoritative contract atau artifact lain.
 
-Codex tetap menjadi default `Technical Executor` untuk technical review, technical delta, source audit, implementation, dan technical repository mutation lainnya. Setelah GPT mematerialisasi physical pre-contract file, Codex dapat membaca exact current file tersebut sebagai basis technical review dan proposal penyesuaian menuju contract candidate.
+Codex adalah `Technical Executor` untuk technical review, technical delta, source audit, implementation, dan technical repository mutation lainnya. Setelah GPT mematerialisasi physical pre-contract file, Codex dapat membaca exact current file tersebut sebagai basis technical review dan proposal penyesuaian menuju contract candidate.
 
 Physical materialization oleh Codex adalah alternative route berbasis kebutuhan teknis, bukan route generik karena Codex tersedia. GPT hanya mendelegasikan materialization bila diperlukan technical synthesis yang material, repository-grounded reconciliation, cross-check implementation/source, application of technical delta, atau pencegahan mismatch teknis yang material. Delegation wajib menjelaskan mengapa default direct GPT materialization tidak cukup, serta menetapkan exact payload/source, allowed technical synthesis, bagian yang boleh/tidak boleh berubah, validation, dan stop condition.
 
@@ -354,6 +335,8 @@ Jika exact payload, source exact, atau semantic decision yang diperlukan belum t
 ### Semantic firewall untuk Agent Instruction
 
 Agent Instruction adalah hasil kompilasi execution delta, bukan salinan `Rule`, Handoff, `Workplan`, Concept, atau lifecycle governance. Governance-only terms menjadi filter internal GPT dan tidak boleh diteruskan ke `Technical Executor` kecuali istilah tersebut adalah technical input exact yang diperlukan untuk execution.
+
+WorkNode wajib dicantumkan dalam Agent Instruction sebagai identitas pekerjaan saja. Technical Executor wajib mengenali dan mempertahankan WorkNode persis sebagaimana diberikan, tanpa mengubah, menentukan ulang, berpindah, atau menurunkannya sendiri. Mismatch wajib dilaporkan kepada GPT, bukan dikoreksi sendiri. WorkNode bukan execution control; execution scope, authorization, dependency, validation, dan stop condition tetap mengatur eksekusi.
 
 Sebelum delivery, GPT wajib melakukan leakage preflight: hapus governance wording yang tidak mengubah execution, gunakan execution boundary generik sebagai pengganti daftar larangan governance, dan pertahankan hanya target, payload, authorization, dependency, validation, serta stop condition yang material.
 
@@ -442,12 +425,15 @@ Activity Journal dapat mencatat aktivitas lintas domain, termasuk Project, `Work
 
 Activity Journal menggunakan format CSV dengan header dan urutan kolom:
 
-`Date,Time,EventType,Title,Description`
+`Date,Time,WorkNode,EventType,Title,Description`
 
-Seluruh kolom bersifat mandatory.
+Schema ini berlaku hanya setelah migration action yang diotorisasi secara eksplisit dan governance reconciliation; sampai saat itu, schema aktif `Date,Time,EventType,Title,Description` tetap berlaku. Promotion candidate tidak dengan sendirinya mengotorisasi migrasi.
+
+Seluruh kolom pada schema yang berlaku bersifat mandatory.
 
 - `Date`: tanggal pencatatan dalam format `YYYY-MM-DD`.
 - `Time`: waktu pencatatan dalam format `HH:mm:ss`, sistem 24 jam.
+- `WorkNode`: identitas pekerjaan berdasarkan subjek dan scope aktivitas journal, mengikuti ketentuan WorkNode pada Section 1; berlaku setelah migrasi schema.
 - `EventType`: klasifikasi aktivitas.
 - `Title`: identifikasi singkat aktivitas.
 - `Description`: deskripsi aktivitas dan informasi material terkait.
@@ -661,3 +647,4 @@ Pembaruan governance harus mempertahankan:
 - Handoff sebagai artifact continuity;
 - Agent Instruction sebagai boundary eksekusi teknis;
 - `Technical Executor` sebagai producer evidence.
+
