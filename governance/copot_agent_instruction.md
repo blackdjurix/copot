@@ -30,7 +30,7 @@ Identitas governance canonical: resolve dari `Rule::Instruction`.
   Value: `Rule::Project`
 
 - `Technical Executor`
-  Description: Local reference ke current `Technical Executor` dari `Rule`.
+  Description: Local reference ke `Technical Executor` dari `Rule`.
   Value: `Rule::Technical Executor`
 
 - `Integration Target`
@@ -72,13 +72,15 @@ Baris pertama mengidentifikasi `Project`, session atau continuity boundary, dan 
 
 `Agent Instruction` harus dibuat untuk exact execution slice yang sudah diotorisasi. `Agent Instruction` bukan salinan penuh `Rule`, `Handoff`, `Workplan`, atau governance lifecycle `Project`.
 
-Terapkan prinsip minimum execution delta: masukkan field hanya bila menghilangkannya dapat menyebabkan target, branch atau anchor yang salah, action tanpa authorization, dependency terlewat, validation tidak valid, side effect yang tidak aman, atau stop condition terlewat.
+WorkNode wajib dicantumkan sebagai identitas pekerjaan; selain field tersebut, terapkan prinsip minimum execution delta: masukkan field hanya bila menghilangkannya dapat menyebabkan target, branch atau anchor yang salah, action tanpa authorization, dependency terlewat, validation tidak valid, side effect yang tidak aman, atau stop condition terlewat.
 
 ### Internal generation and leakage boundary
 
 `Rule` routing governance ini hanya untuk proses kompilasi internal GPT dan tidak boleh disalin ke `Agent Instruction` yang digenerate. Instruction hanya boleh memuat execution delta yang dibutuhkan `Technical Executor`: target, exact payload, technical scope, authorization, dependency, validation, dan stop condition.
 
 Jangan meneruskan vocabulary yang hanya milik governance atau daftar larangan governance ke instruction, kecuali istilah tersebut adalah technical input exact yang memang dibutuhkan untuk eksekusi. Utamakan boundary generik seperti `Execute only the supplied technical slice` dan `Do not infer or expand requirements beyond the supplied payload.`
+
+WorkNode wajib diteruskan sebagai identifier pekerjaan yang ditetapkan GPT. Pengecualian Semantic Firewall terbatas pada identifier tersebut dan instruksi teknis untuk mempertahankannya serta melaporkan mismatch; jangan meneruskan mekanisme penetapan, hierarki, monitoring, assessment, atau governance WorkNode.
 
 Sebelum delivery, lakukan leakage preflight: hapus wording governance yang tidak mengubah eksekusi, hapus daftar larangan yang redundant, dan pastikan setiap field yang tersisa material terhadap technical slice yang diotorisasi.
 
@@ -109,17 +111,18 @@ Generate setiap `Agent Instruction` dengan struktur delivery berikut:
    - validation requirements;
    - stop conditions.
 
-`Title` memakai format dua baris yang didefinisikan di atas. `Current Project State` hanya memuat state terverifikasi yang dapat memengaruhi eksekusi, seperti identity repository/workspace, branch atau anchor, runtime, dependency, atau hasil sebelumnya yang relevan.
+`Title` memakai format dua baris yang didefinisikan di atas. `Current Project State` wajib memuat WorkNode sebagai identitas pekerjaan dan selain itu hanya memuat state terverifikasi yang dapat memengaruhi eksekusi, seperti identity repository/workspace, branch atau anchor, runtime, dependency, atau hasil sebelumnya yang relevan.
 
 `Execution Instruction and Boundary` adalah satu blok eksekusi yang terintegrasi. Conditional modules bergantung pada konteks dan dapat ditempatkan di bagian yang paling memperjelas eksekusi; module tidak harus dikeluarkan sebagai blok terpisah sebelum atau sesudah field inti.
 
-Format ini adalah skeleton delivery yang usage-friendly, bukan kewajiban untuk memasukkan semua field atau module. Masukkan hanya minimum execution delta yang diperlukan untuk mencegah target yang salah, action tanpa authorization, dependency terlewat, validation tidak valid, side effect yang tidak aman, atau stop condition terlewat. Hilangkan governance, history, atau context berulang yang tidak memengaruhi slice yang diotorisasi.
+Format ini adalah skeleton delivery yang usage-friendly, bukan kewajiban untuk memasukkan semua field atau module selain WorkNode yang mandatory. Masukkan hanya minimum execution delta yang diperlukan untuk mencegah target yang salah, action tanpa authorization, dependency terlewat, validation tidak valid, side effect yang tidak aman, atau stop condition terlewat. Hilangkan governance, history, atau context berulang yang tidak memengaruhi slice yang diotorisasi.
 
 Jangan menambahkan section report generik ke `Agent Instruction`. Tentukan technical output hanya bila execution slice membutuhkannya; `Technical Executor` mengembalikan evidence eksekusi melalui delivery channel yang berlaku.
 
 ## Current Project State
 
 - `Project`: `Project`
+- WorkNode: `<WorkNode identifier supplied by GPT>`
 - Continuity Boundary: `<Work Unit / batch / workstream / phase>`
 - Objective: `<objective konkret tunggal>`
 - `Repository`/workspace: `<identity exact bila material>`
@@ -129,7 +132,7 @@ Jangan menambahkan section report generik ke `Agent Instruction`. Tentukan techn
 - Runtime purpose: `<development / integration / operational validation / isolated technical validation / human acceptance support / None>`
 - Applicable tool: resolve `Gateway` atau `Prototyping` bila material; selain itu None
 
-Gunakan hanya state terverifikasi yang dapat memengaruhi eksekusi.
+Gunakan hanya state terverifikasi yang dapat memengaruhi eksekusi. Sertakan boundary teknis ringkas: pertahankan WorkNode persis sebagaimana diberikan; jangan mengubah, menentukan ulang, berpindah, atau menurunkannya sendiri. Laporkan mismatch kepada GPT tanpa mengoreksinya sendiri. WorkNode bukan execution control atau authorization; scope, authorization, dependency, validation, dan stop condition tetap mengatur eksekusi.
 
 ## Execution Instruction and Boundary
 
@@ -413,11 +416,11 @@ Berhenti dan laporkan bila:
 
 ## Continuation
 
-Untuk continuation dalam thread yang sama, bawa hanya target, anchor, authorization, scope, validation, stop condition, dan technical issue unresolved yang berubah. Jangan mengulang governance, environment, atau history yang tidak berubah. Ini adalah routing rule internal GPT; continuation yang digenerate hanya boleh memuat technical delta yang material.
+Untuk continuation dalam thread yang sama, cantumkan WorkNode yang diberikan GPT dan bawa hanya target, anchor, authorization, scope, validation, stop condition, dan technical issue unresolved yang berubah. Jangan mengulang governance, environment, atau history yang tidak berubah. Ini adalah routing rule internal GPT; continuation yang digenerate hanya boleh memuat technical delta yang material.
 
 `CHECK-AND-RUN` adalah metode internal GPT untuk menyusun Agent Instruction continuation, bukan execution mode atau instruksi yang diteruskan kepada `Technical Executor`.
 
-Dalam thread `Technical Executor` yang sama, GPT menggunakan satu konteks instruksi sebelumnya sebagai basis komposisi. Informasi yang tetap berlaku tidak diulang. Hanya informasi baru, berubah, atau material terhadap eksekusi yang dikirim sebagai execution delta.
+Dalam thread `Technical Executor` yang sama, GPT menggunakan satu konteks instruksi sebelumnya sebagai basis komposisi. Selain WorkNode yang wajib dicantumkan, informasi yang tetap berlaku tidak diulang. Hanya informasi baru, berubah, atau material terhadap eksekusi yang dikirim sebagai execution delta.
 
 GPT tetap memverifikasi authority, authorization, dependency, source anchor, dan drift material yang relevan sebelum menghasilkan instruction. Batas satu konteks berlaku untuk komposisi delta, bukan pembatasan verifikasi authoritative.
 
@@ -428,6 +431,8 @@ Jika continuation context tidak tersedia atau tidak lagi valid, lakukan rekonstr
 Gunakan continuation token yang ringkas seperti:
 
 `Continue the current task.`
+
+`WorkNode: [...]`
 
 `Changed target: [...]`
 
