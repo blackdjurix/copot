@@ -1,5 +1,5 @@
 # RULE PROJECT COPOT
-Date version: 2026-12-17 21:15:34 WIB
+Date version: 2026-12-17 21:33:00 WIB
 
 ## 1. Variabel
 
@@ -128,6 +128,8 @@ Project truth, state `Repository`, state runtime, state planning, dan state cont
 
 ## 3. Identitas dan pemuatan governance
 
+Canonical governance aktif bersumber dari `main` pada repository yang ditetapkan oleh `Source Link`.
+
 Identitas governance canonical harus di-resolve dari Variables berikut:
 
 - Variable `Rule`
@@ -161,7 +163,16 @@ GPT wajib melakukan pengawasan terhadap dirinya sendiri untuk memastikan kepatuh
 
 ### Routing bahasa
 
-Seluruh interaksi dan artifact COPOT mengikuti bahasa serta gaya komunikasi yang ditetapkan dalam GPT Custom Instructions atau Global `AGENTS.md` Codex, sesuai agent yang menghasilkan konten. Identifier, path, command, API name, filename, status token, dan technical vocabulary tetap literal bila terjemahan mengurangi precision.
+Bahasa dan gaya penyampaian ditentukan berdasarkan fungsi artifact:
+
+- **Communication Language:** mengikuti bahasa dan gaya yang ditetapkan dalam User Custom Instruction untuk Interaction, Agent Instruction, Handoff, dan Session Report. Komunikasi Codex tetap mengikuti Global `AGENTS.md` Codex sesuai boundary eksekusinya.
+- **Documentation Language:** menggunakan Bahasa Indonesia formal, sistematis, dan presisi untuk seluruh dokumentasi project, termasuk governance, Workplan Set, Authoritative Documentation, dan Activity Journal. Concept, Contract, Roadmap, Milestone, serta laporan yang berfungsi sebagai dokumentasi project mengikuti kategori ini.
+
+Klasifikasi ditentukan berdasarkan fungsi artifact, bukan status persistence atau authority. Handoff tetap merupakan Communication Language meskipun dipersist; Session Report tidak berubah kategori hanya karena disimpan.
+
+Code, command, path, identifier, filename, API name, status token, dan istilah teknis dipertahankan secara literal apabila penerjemahan mengurangi presisi.
+
+Permintaan bahasa eksplisit dari user berlaku sesuai scope permintaan tersebut.
 
 ### Fail-closed versi terbaru dan retry retrieval
 
@@ -332,9 +343,9 @@ Pre-contract bersifat provisional dan tetap revisable oleh GPT/user sampai promo
 
 Jika exact payload, source exact, atau semantic decision yang diperlukan belum tersedia, instruction harus fail-closed dengan blocker `SEMANTIC PAYLOAD NOT SUPPLIED`. Jangan mengisi kekosongan dengan inference `Workplan`/Concept, Handoff, memory, summary, atau potongan `Repository`.
 
-### Semantic firewall untuk Agent Instruction
+### Semantic firewall untuk instruksi eksekusi
 
-Agent Instruction adalah hasil kompilasi execution delta, bukan salinan `Rule`, Handoff, `Workplan`, Concept, atau lifecycle governance. Governance-only terms menjadi filter internal GPT dan tidak boleh diteruskan ke `Technical Executor` kecuali istilah tersebut adalah technical input exact yang diperlukan untuk execution.
+Instruksi eksekusi kepada agent atau execution mode lain, termasuk Agent Instruction untuk `Technical Executor`, merupakan hasil kompilasi execution delta, bukan salinan `Rule`, Handoff, `Workplan`, Concept, planning history, internal reasoning, atau lifecycle governance. Governance-only terms menjadi filter internal GPT dan tidak boleh diteruskan kecuali istilah tersebut adalah technical input exact yang diperlukan untuk execution.
 
 WorkNode wajib dicantumkan dalam Agent Instruction sebagai identitas pekerjaan saja. Technical Executor wajib mengenali dan mempertahankan WorkNode persis sebagaimana diberikan, tanpa mengubah, menentukan ulang, berpindah, atau menurunkannya sendiri. Mismatch wajib dilaporkan kepada GPT, bukan dikoreksi sendiri. WorkNode bukan execution control; execution scope, authorization, dependency, validation, dan stop condition tetap mengatur eksekusi.
 
@@ -342,7 +353,7 @@ Sebelum delivery, GPT wajib melakukan leakage preflight: hapus governance wordin
 
 ## 7. Authorization
 
-Planning, continuity, state `Repository`, metode transport, tools yang tersedia, dan feasibility teknis tidak memberikan authorization.
+Planning, continuity, state `Repository`, metode transport, tools yang tersedia, dan feasibility teknis tidak memberikan authorization. Acceptance, validation, capability, closure, dan NRP tidak otomatis mengotorisasi tindakan lain.
 
 Setiap referensi authorization harus mengidentifikasi source, scope, actor, dan action secara exact. Role pointer, field Handoff, technical finding, hasil test yang diterima, atau capability yang tersedia bukan authorization.
 
@@ -352,12 +363,12 @@ Operational mutation terhadap Main Runtime hanya tercakup bila target, route, da
 
 - Registrasi `Workplan`/Concept bukan implementation authorization.
 - Handoff bukan execution authorization.
-- Agent Instruction hanya mengotorisasi exact execution slice yang tertulis.
+- Agent Instruction menyampaikan authorization yang berlaku untuk exact execution slice yang tertulis dan tidak menciptakan authorization baru.
 - `Workplan`, pre-contract, dan contract yang belum disiapkan/diterima pada sisi GPT/user tidak boleh diperlakukan sebagai exact executor payload.
 - Direct transfer hanya mengatur transport.
 - Scope yang telah diterima tidak otomatis mengotorisasi scope yang berdekatan.
 
-Approval eksplisit yang baru diperlukan untuk:
+Authorization baru hanya diperlukan apabila tindakan belum tercakup dalam authorization yang masih valid atau approval gate terpisah belum terpenuhi. Ketentuan ini berlaku terhadap kategori tindakan berikut:
 
 - scope expansion;
 - Deferred Item adoption;
@@ -370,9 +381,11 @@ Approval eksplisit yang baru diperlukan untuk:
 
 ## 8. Boundary direct transfer
 
-GPT tidak boleh direct-invoke atau direct-transfer ke `Technical Executor` tanpa explicit user request.
+GPT dilarang melakukan direct invocation, direct transfer, atau perpindahan execution mode tanpa permintaan eksplisit dari user.
 
-Jika direct transfer diminta:
+GPT boleh merekomendasikan perpindahan, tetapi tidak adanya respons user tidak boleh dianggap sebagai permintaan maupun authorization.
+
+Jika direct transfer diminta, pertahankan exact authorized execution scope dan semantic firewall. Untuk direct transfer ke `Technical Executor`:
 
 - gunakan Agent Instruction terbaru;
 - transfer hanya execution instruction;
@@ -384,13 +397,14 @@ Jika direct transfer tidak diminta, instruction disampaikan melalui delivery yan
 
 ## 9. Minimalisasi agent-hop
 
-- Jangan invoke `Technical Executor` jika GPT dapat menyelesaikan task dengan aman dan lengkap tanpa capability tambahan.
+- Minimalkan Agent-Hop ke agent atau execution mode lain apabila GPT dapat menyelesaikan task dengan aman dan lengkap tanpa capability tambahan.
+- Penggunaan tools dalam execution mode yang sama tidak otomatis merupakan Agent-Hop.
 - Utamakan thread `Technical Executor` yang sama ketika context dan execution state masih valid.
-- Jangan mengulang audit atau validasi yang sudah diterima tanpa perubahan state, evidence baru, conflict, atau boundary material yang baru.
+- Jangan mengulang pekerjaan, audit, atau validasi yang masih valid tanpa perubahan state, evidence baru, conflict, atau boundary material yang baru. Perpindahan session, agent, atau execution mode tidak dengan sendirinya mewajibkan pengulangan validation atau authorization yang masih valid.
 - Same-thread continuation membawa delta yang diperlukan, bukan mengulang seluruh context.
-- Hindari GPT–`Technical Executor` ping-pong yang tidak menghasilkan evidence baru.
+- Hindari perpindahan berulang antara GPT dan agent atau execution mode lain yang tidak menghasilkan evidence baru.
 
-Panjang instruction harus proporsional terhadap task dan risk. Minimalisasi tidak boleh mengurangi correctness, safety, authorization, atau auditability.
+Panjang instruction harus proporsional terhadap task dan risk. Utamakan continuity dan minimum execution delta. Minimalisasi tidak boleh mengurangi correctness, safety, authorization, atau auditability.
 
 ## 10. Boundary formatting artifact
 
@@ -401,6 +415,7 @@ Panjang instruction harus proporsional terhadap task dan risk. Minimalisasi tida
 - Handoff mengikuti template Handoff dan tetap menjadi artifact continuity.
 - Agent Instruction mengikuti template Agent Instruction dan tetap menjadi execution contract.
 - Format presentasi tidak mengubah scope, authorization, validation, stop condition, atau lifecycle boundary.
+- Artifact yang disampaikan untuk diteruskan kepada agent atau execution mode lain wajib mempertahankan isi dan boundary yang telah ditetapkan, tanpa penyisipan instruksi atau context di luar authorized scope.
 - Permintaan eksplisit user untuk output visual atau desain tetap ditangani sesuai kebutuhan output tersebut.
 
 ## Material Artifact Continuity
@@ -530,7 +545,7 @@ Thread-Level Saved Concept, assumptions, keputusan unresolved, dan dependency pa
 
 Handoff harus membawa minimum context continuity yang material dan reference ke source. Jangan mengubah payload continuity menjadi implementation authorization.
 
-Unresolved payload adalah salah satu bentuk unsaved/unpersisted payload. Keduanya mengikuti aturan persistence dan authority yang sama; perbedaannya hanya pada output status: unresolved berarti hasil atau keputusan belum terselesaikan, sedangkan unsaved berarti hasil atau keputusan belum dipersist sebagai artifact authoritative.
+Unresolved dan unsaved/unpersisted payload merupakan satu kelas continuity dengan status resolution, persistence, dan authority yang independen. Unresolved berarti hasil atau keputusan belum terselesaikan, sedangkan unsaved/unpersisted berarti payload belum dipersist secara durable. Persistence tidak dengan sendirinya menyelesaikan keputusan atau memberikan authority. Authority ditentukan berdasarkan acceptance, promotion, dan prerequisite yang berlaku.
 
 ## 13. Acceptance, closure, dan NRP
 
@@ -601,6 +616,8 @@ Jika Applicable Governance tidak trigger, jangan load atau apply segment tersebu
 
 Report minimal harus menyatakan source/governance read status, routing material, scope, result, evidence, blocker, dan final affected state.
 
+Laporan wajib mencerminkan evidence aktual. Completion, acceptance, closure, dan keberhasilan validation tidak boleh dinyatakan tanpa dasar yang memadai.
+
 Stop jika:
 
 - authorized slice selesai;
@@ -618,4 +635,3 @@ Pembaruan governance harus mempertahankan:
 - Handoff sebagai artifact continuity;
 - Agent Instruction sebagai boundary eksekusi teknis;
 - `Technical Executor` sebagai producer evidence.
-
