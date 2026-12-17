@@ -5064,3 +5064,15 @@ Pre-write verification: tiga unique exact source match; inverse transformation i
 ### GE6 — Corrective checkpoint: penghapusan Section 15 (17 Desember 2026 WIB)
 
 Keputusan user `LOCKED`: hapus seluruh Section 15 tanpa relokasi wording. Perubahan sudah dipersist langsung ke `governance/copot_project_rule.md` pada branch `governance/worknode-amendment`, commit `d81d512f5ed6deaf798e5ae0b359444208feba47`, dan read-back mengonfirmasi penghapusan; Section 16 tetap bernomor 16. Persistence langsung ke Rule berbeda dari routing planning sebelumnya; user mengotorisasi pencatatan aktual ini tanpa mengulang perubahan. Dependency reconciliation sebelumnya dilaporkan `PASS` terbatas pada static inspection. Disposition GE6 direkomendasikan `NOT APPLICABLE`, bukan `PASS` behavioral validation; tidak ada klaim testing dilakukan. Checkpoint ini supersedes requirement GE6 yang hanya bersumber dari Section 15 dalam historical payload planning. Candidate tetap non-authoritative; `main` tidak diubah.
+
+
+### GE4 dan GE5 — Historical evaluation checkpoint (17 Desember 2026 WIB)
+
+User mengotorisasi persistence status GE4 dan GE5 ke planning setelah consolidated reconciliation GE1–GE6. Berdasarkan hasil evaluasi sebelumnya yang dilaporkan dalam sesi amendment:
+
+- GE4: `PASS` — static review sebelumnya.
+- GE5: `PASS` — static review sebelumnya.
+
+Provenance: laporan hasil evaluasi dan consolidated reconciliation dalam sesi amendment 17 Desember 2026 WIB. Detail subjek, evidence individual, dan exact evaluation report GE4/GE5 belum diretrieval ulang pada checkpoint ini; status dicatat sebagai historical reported verdict, bukan fresh independent validation. Tidak ada behavioral testing baru, amendment wording baru, atau keputusan promotion yang diklaim. Tidak ada corrective amendment GE4/GE5 yang diidentifikasi dalam consolidated reconciliation sebelumnya.
+
+Persistence ini append-only untuk menjaga historical continuity. Scope hanya planning candidate; tidak mengubah keempat governance artifact, `main`, atau Activity Journal. Consolidated Candidate Materialization tetap merupakan tahap terpisah.
