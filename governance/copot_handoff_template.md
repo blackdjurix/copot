@@ -1,5 +1,5 @@
 # copot <Batas Continuity> — <Judul>
-Date version: 2026-11-29 11:57:40 WIB
+Date version: 2026-12-17 21:33:00 WIB
 
 ## Batas penggunaan
 
@@ -128,7 +128,7 @@ Pisahkan state accepted, provisional, rejected, superseded, dan unresolved.
 
 ## Payload unresolved dan unsaved
 
-Perlakukan payload unresolved dan unsaved/unpersisted sebagai satu kelas continuity. Output-nya berbeda, tetapi keduanya tidak authoritative sampai jalur persistence dan verifikasi yang diperlukan selesai.
+Perlakukan payload unresolved dan unsaved/unpersisted sebagai satu kelas continuity. Identifikasi resolution, persistence, dan authority secara independen sesuai ketentuan Rule.
 
 - Payload identity/source: `<artifact, thread state, decision, instruction, change, or runtime state>`
 - Payload kind: `<unresolved / unsaved / both>`
@@ -136,7 +136,7 @@ Perlakukan payload unresolved dan unsaved/unpersisted sebagai satu kelas continu
 - Persistence state: `<not persisted / partially persisted / persisted but unverified / persisted and verified>`
 - Durable disposition: `<carry forward / persist before transition / intentionally discard with authorization / blocked / unknown>`
 - Required next action: `<exact action or None>`
-- Authority status: `<non-authoritative until persisted and verified>`
+- Authority status: `<actual authority status and supporting evidence>`
 
 Cantumkan bila berlaku:
 
@@ -165,7 +165,7 @@ Section ini hanya dimasukkan bila material artifact diperlukan untuk continuity,
 - Required first action: `<bootstrap/check>`
 - Stop condition: `<condition>`
 
-Next target bukan authorization baru. GPT penerima harus memvalidasi ulang authority dan state saat ini serta WorkNode dan Next WorkNode berdasarkan canonical project sources dan evidence yang relevan. WorkNode dan Next WorkNode adalah continuity context, bukan authority atau authorization baru. Perbedaan identitas diperbolehkan bila subjek atau scope pekerjaan berbeda; laporkan mismatch dan keterbatasan verifikasi sesuai `Rule`.
+Next target bukan authorization baru. GPT penerima wajib memastikan validity authority, current state, WorkNode, dan Next WorkNode berdasarkan canonical project sources dan evidence yang relevan. Revalidation dilakukan sesuai ketentuan Rule. WorkNode dan Next WorkNode adalah continuity context, bukan authority atau authorization baru. Perbedaan identitas diperbolehkan bila subjek atau scope pekerjaan berbeda; laporkan mismatch dan keterbatasan verifikasi sesuai `Rule`.
 
 ## Continuity Planning dan Concept
 
@@ -254,9 +254,11 @@ Urutan bootstrap: governance saat ini, Handoff ini, project instructions, state 
 
 ## Boundary direct transfer
 
-Jangan mentransfer full Handoff ke `Rule::Technical Executor`.
+Jangan mentransfer full Handoff sebagai execution payload kepada agent atau execution mode lain.
 
-Jika user meminta direct transfer, turunkan Agent Instruction terpisah yang hanya membawa minimum execution context yang material. Handoff tidak memperluas authorization.
+Apabila user secara eksplisit meminta direct transfer, siapkan instruksi eksekusi terpisah sesuai Semantic Firewall dan authorized execution scope yang ditetapkan oleh Rule. Untuk Technical Executor, gunakan Agent Instruction.
+
+Handoff tidak memperluas authorization.
 
 ## Report startup wajib
 
