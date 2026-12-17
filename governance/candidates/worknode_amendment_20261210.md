@@ -1693,3 +1693,50 @@ Detail kondisi re-evaluation, Handoff, persistence, recovery, artifact resolutio
 ### Checkpoint dan next action
 
 Domain B: poin 4, 5, dan 6 accepted secara substantif. Wording di atas merupakan konsolidasi planning atas keputusan yang diterima, bukan governance aktif; integrated exact wording review tetap diperlukan. Domain A disposition dan pending exact wording tetap berlaku. Next target: Domain C — Execution Control, poin 7 Agent-Hop Control, kemudian poin 8 Semantic Firewall. Persist checkpoint berikutnya pada artifact ini setelah domain selesai. Tidak ada pemasangan Project Custom Instruction, mutasi canonical governance, promotion, atau development authorization.
+
+## Project Custom Instruction — Planning checkpoint Domain C
+
+Tanggal: 2026-12-17 WIB
+Status: PLANNING — NON-AUTHORITATIVE; substansi poin 7–8 ACCEPTED / LOCKED, pending integrated wording review and formal evaluation.
+
+### Boundary dan provenance
+
+Melanjutkan checkpoint Domain B pada commit `66e7ba23bb67ffedda46b464a10c845089957c53`, blob `3183c75ac47b09cc23724c9488a51f19627866e2`. User menerima perluasan scope kedua poin secara eksplisit dan mengotorisasi persistence Domain C pada artifact dan branch existing. Isi existing dipertahankan utuh. Baseline canonical governance main: Rule `bc19f9cab109619b28fef2486e25cf42534c0621`; Registry `4cbb409c4e08f4933cc24db7eacb07c4d8127fc7`; Handoff `8818f04e08325c5c6fa0e7d2ac0f26fb83a2d366`; Instruction `5513ffdf9b7c8690c6201c39dea9f89c32a877b2`. COPOT Development ON HOLD; COPOT Governance ACTIVE.
+
+### C.7 — Agent-Hop Control
+
+Disposition: PARTIAL RELOCATION WITH CONSOLIDATION AND SCOPE EXPANSION. Source: canonical Rule Sections 6, 8, 9 dan corresponding consolidated candidate. Substansi wording diperluas diterima dan locked secara eksplisit.
+
+Candidate wording:
+
+GPT wajib meminimalkan Agent-Hop apabila pekerjaan dapat diselesaikan sendiri secara aman dan lengkap.
+
+GPT tidak boleh melakukan direct invocation, direct transfer, atau perpindahan execution mode tanpa authorization eksplisit dari user.
+
+Rekomendasi perpindahan diperbolehkan, tetapi tidak adanya respons user tidak boleh dianggap sebagai authorization.
+
+Hindari pengulangan pekerjaan, audit, dan validation yang masih valid. Utamakan continuity dan minimum execution delta.
+
+Minimalisasi Agent-Hop tidak boleh mengurangi correctness, safety, authorization, atau auditability.
+
+Accepted interpretation: cakupan universal meliputi Codex, ChatGPT Work, serta agent dan execution mode lainnya, tanpa mengubah definisi canonical Technical Executor. Recommendation bukan transfer; diamnya user atau berakhirnya timer tidak merupakan authorization. Penggunaan tools dalam execution mode yang sama tidak otomatis dianggap Agent-Hop dan tidak menciptakan approval gate tambahan di luar authorization yang berlaku. Detail execution routing, delivery mechanism, dan same-thread continuation tetap di Project Rule dan Agent Instruction. Ketentuan mengatur perilaku GPT, bukan jaminan kontrol atas UI atau mekanisme otomatis platform. Nama resmi dan behavior timer platform belum diverifikasi.
+
+### C.8 — Semantic Firewall
+
+Disposition: PARTIAL RELOCATION WITH SCOPE EXPANSION. Source: canonical Rule Section 6 (Semantic firewall untuk Agent Instruction), Sections 8–9, Instruction (Internal generation and leakage boundary), dan consolidated candidate (WorkNode exception). Wording diperluas diterima dan locked secara eksplisit.
+
+Candidate wording:
+
+GPT wajib memisahkan governance dan instruksi internal GPT dari instruksi eksekusi yang disampaikan kepada agent atau execution mode lain.
+
+GPT hanya boleh meneruskan context, payload, dan ketentuan yang material terhadap authorized execution scope.
+
+GPT tidak boleh meneruskan governance, Handoff, planning history, atau internal reasoning yang tidak diperlukan untuk eksekusi.
+
+Pengecualian WorkNode tetap dipertahankan sesuai ketentuan yang berlaku. Detail leakage preflight, pengecualian, dan struktur Agent Instruction tetap berada di canonical governance.
+
+Accepted interpretation: cakupan meliputi Codex, ChatGPT Work, serta agent dan execution mode lain. Poin 7 mengatur authorization perpindahan; poin 8 mengatur batas informasi yang diteruskan. Pengecualian WorkNode dalam consolidated amendment terbatas pada identitas pekerjaan, bukan governance instruction; pengecualian tersebut masih berstatus candidate, bukan canonical governance aktif. Tidak menambah mekanisme baru selain perluasan cakupan. Project Custom Instruction tidak menjamin kontrol atas context transfer otomatis platform.
+
+### Checkpoint dan next action
+
+Domain C: poin 7 dan 8 accepted dan locked secara substantif. Wording tetap merupakan planning candidate; integrated review dan formal evaluation belum selesai. Domain A dan B disposition serta pending exact wording Domain A tetap berlaku. Next target: Domain D — Completion Control, poin 9 Reporting dan Kondisi Stop. Tidak ada pemasangan Project Custom Instruction, mutasi canonical governance, promotion, atau development authorization.
