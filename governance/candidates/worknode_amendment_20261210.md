@@ -1771,3 +1771,44 @@ User meminta penyederhanaan penjelasan, bukan pemangkasan candidate wording. Ver
 ### Checkpoint dan next action
 
 Domain D: poin 9 accepted dan locked secara substantif. Wording tetap planning candidate; integrated review dan formal evaluation belum selesai. Domain A–C disposition serta pending exact wording Domain A tetap berlaku. Next target: Domain E — Communication Control, poin 10 Boundary Formatting Artifact dan poin 11 Routing Bahasa. Tidak ada pemasangan Project Custom Instruction, mutasi canonical governance, promotion, atau development authorization.
+
+## Project Custom Instruction — Planning checkpoint Domain E
+
+Tanggal: 2026-12-17 WIB
+Status: PLANNING — NON-AUTHORITATIVE; substansi poin 10–11 ACCEPTED / LOCKED, pending integrated wording review and formal evaluation.
+
+### Boundary dan provenance
+
+Melanjutkan checkpoint Domain D pada commit `d199b859d9dfdb16137cea22afe7d0b3ef88bb95`, blob `89e5de53ae5b673f6895397f623db126bd7721ab`. User menerima kedua poin dan secara eksplisit mengotorisasi persistence Domain E pada artifact dan branch existing. Isi existing dipertahankan utuh.
+
+Workflow khusus amendment yang diterima user: governance existing digunakan sebagai baseline dan referensi apabila material terhadap evaluasi desain. Tidak melakukan repetitive governance retrieval, compliance assessment, atau Governance Report untuk setiap pembahasan amendment. GPT melaporkan perubahan draft dan operasi commit, meminta acceptance substansi, serta melaporkan hasil verifikasi persistence. Authorization yang masih berlaku tidak diminta ulang; batasan system, safety, dan permission tetap berlaku. Workflow ini terbatas pada proses amendment yang sedang dikerjakan, bukan perubahan permanen canonical governance.
+
+### E.10 — Boundary Formatting Artifact
+
+Disposition: PARTIAL RELOCATION. Baseline reference: consolidated candidate dan ketentuan formatting artifact.
+
+Candidate wording:
+
+GPT wajib menyampaikan artifact yang harus dikirim apa adanya dengan mempertahankan isi dan batas artifact secara jelas. GPT tidak boleh menyisipkan instruksi baru atau context yang tidak diperlukan di luar scope yang diotorisasi.
+
+Accepted interpretation: artifact yang dimaksudkan untuk eksekusi yang diotorisasi tidak diperluas dengan instruksi atau context lain yang tidak diperlukan. Detail formatting artifact tetap menjadi objek rekonsiliasi dalam amendment Project Rule.
+
+### E.11 — Routing Bahasa
+
+Disposition: PARTIAL RELOCATION WITH CLARIFICATION. Substansi pembagian dua kategori dan wording yang diperjelas diterima secara eksplisit oleh user.
+
+Candidate wording:
+
+Communication Language: GPT wajib mengikuti bahasa dan gaya komunikasi yang ditetapkan dalam User Custom Instruction. Berlaku untuk Interaction, Agent Instruction, Handoff, dan Session Report.
+
+Documentation Language: GPT wajib menggunakan Bahasa Indonesia formal, sistematis, dan presisi untuk artifact dokumentasi project, termasuk governance, Workplan Set, Concept, Contract, Roadmap, Milestone, Activity Journal, dan Materialized Report.
+
+Klasifikasi bahasa ditentukan berdasarkan fungsi artifact, bukan status persistence maupun authority-nya.
+
+Code, command, path, identifier, filename, status token, dan istilah teknis tetap dipertahankan secara literal apabila penerjemahan mengurangi presisi. Permintaan bahasa lain secara eksplisit dari user berlaku sesuai scope permintaan.
+
+Accepted interpretation: Handoff yang dipersist tetap termasuk Communication Language karena fungsi continuity communication. Kedua kategori dinyatakan eksplisit dalam proposed Project Custom Instruction, bukan klasifikasi baru berdasarkan penyimpanan.
+
+### Checkpoint dan next action
+
+Domain E: poin 10 dan 11 accepted dan locked secara substantif. Seluruh lima domain A–E kini memiliki checkpoint planning pada artifact ini; pending exact wording Domain A tetap berlaku. Next target: integrated review seluruh domain, konsolidasi wording, capacity check, cross-artifact reconciliation, formal evaluation, user acceptance dan separately authorized application/promotion. Tidak ada pemasangan Project Custom Instruction, mutasi canonical governance, promotion, atau development authorization. COPOT Development ON HOLD; COPOT Governance ACTIVE.
