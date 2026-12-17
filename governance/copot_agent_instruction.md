@@ -1,11 +1,13 @@
 # AGENT INSTRUCTION TEMPLATE
-Date version: 2026-11-10 18:46:59 WIB
+Date version: 2026-12-17 21:33:00 WIB
 
 ## Purpose
 
 Ini adalah kontrak eksekusi yang ringkas, fokus, dan spesifik terhadap task untuk `Project` `Technical Executor`.
 
 Identitas governance canonical: resolve dari `Rule::Instruction`.
+
+Penyusunan Agent Instruction mengikuti ketentuan Communication Language pada `Rule`. Ketentuan ini berlaku untuk proses generation oleh GPT dan tidak diteruskan sebagai instruksi eksekusi kepada `Technical Executor`.
 
 ## 1. Variabel
 
@@ -292,9 +294,9 @@ Remote repository/branch tetap menjadi durable authority. Jangan memperlakukan c
 
 ### Source of truth
 
-Gunakan source berdasarkan fungsinya:
+Internal generation rule untuk GPT: gunakan `Rule` untuk boundary governance dan authorization pada saat kompilasi. Jangan teruskan referensi ini sebagai execution source kepada `Technical Executor`; sampaikan exact authorization dan execution boundary melalui Agent Instruction.
 
-- `Rule` untuk boundary governance dan authorization;
+Gunakan source eksekusi berdasarkan fungsinya:
 - project instructions dan Authoritative Documentation untuk constraint `Project` yang sudah diterima;
 - implementation untuk behavior yang diamati;
 - test/evidence untuk behavior yang terbukti;
