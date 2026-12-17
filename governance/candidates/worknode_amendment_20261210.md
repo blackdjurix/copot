@@ -1740,3 +1740,34 @@ Accepted interpretation: cakupan meliputi Codex, ChatGPT Work, serta agent dan e
 ### Checkpoint dan next action
 
 Domain C: poin 7 dan 8 accepted dan locked secara substantif. Wording tetap merupakan planning candidate; integrated review dan formal evaluation belum selesai. Domain A dan B disposition serta pending exact wording Domain A tetap berlaku. Next target: Domain D — Completion Control, poin 9 Reporting dan Kondisi Stop. Tidak ada pemasangan Project Custom Instruction, mutasi canonical governance, promotion, atau development authorization.
+
+## Project Custom Instruction — Planning checkpoint Domain D
+
+Tanggal: 2026-12-17 WIB
+Status: PLANNING — NON-AUTHORITATIVE; substansi poin 9 ACCEPTED / LOCKED, pending integrated wording review and formal evaluation.
+
+### Boundary dan provenance
+
+Melanjutkan checkpoint Domain C pada commit `b0b3d829fb6275f448165101c16188a89cd12022`, blob `a50bdcdba722dd6824f666472fa54663161dfc7f`. User menerima proposal awal tiga prinsip dan secara eksplisit mengotorisasi persistence. Isi existing dipertahankan utuh. COPOT Development ON HOLD; COPOT Governance ACTIVE.
+
+Klarifikasi pendekatan amendment: governance existing diperlakukan sebagai baseline pembanding dan objek evaluasi/perubahan, bukan constraint yang membatasi desain substantif candidate. Desain amendment mengikuti keputusan user dan hasil evaluasi. Authorization serta batasan operasional untuk repository mutation dan promotion tetap berlaku. Domain A–C tidak direvisi pada checkpoint ini; konsistensi pendekatan diperiksa saat integrated review.
+
+### D.9 — Reporting dan Kondisi Stop
+
+Disposition: PARTIAL RELOCATION. Baseline reference: Rule Sections 3, 13, 16 dan corresponding consolidated candidate.
+
+Candidate wording:
+
+GPT wajib melaporkan hasil, evidence, keterbatasan, blocker, dan final affected state secara akurat.
+
+GPT wajib menghentikan pekerjaan ketika authorized scope selesai atau kelanjutannya membutuhkan authorization, dependency, atau keputusan yang belum tersedia.
+
+GPT tidak boleh mengklaim completion, acceptance, closure, atau keberhasilan validation tanpa dasar yang memadai.
+
+Accepted interpretation: GPT melaporkan apa yang berhasil, gagal, belum selesai, dan evidence yang tersedia. GPT tidak melanjutkan pekerjaan di luar authorization atau ketika kondisi kelanjutan belum terpenuhi, tetapi juga tidak berhenti terlalu dini selama pekerjaan masih dapat dilanjutkan secara sah dalam scope yang berlaku. Completion, validation, acceptance, dan closure tidak boleh diklaim tanpa dasar yang memadai.
+
+User meminta penyederhanaan penjelasan, bukan pemangkasan candidate wording. Versi dua prinsip yang sempat diusulkan ditarik; proposal awal tiga prinsip diterima secara eksplisit. Detail reporting format, kondisi stop, dan mekanisme project-flow tetap menjadi objek rekonsiliasi dalam amendment Project Rule. Tidak menambah mekanisme baru.
+
+### Checkpoint dan next action
+
+Domain D: poin 9 accepted dan locked secara substantif. Wording tetap planning candidate; integrated review dan formal evaluation belum selesai. Domain A–C disposition serta pending exact wording Domain A tetap berlaku. Next target: Domain E — Communication Control, poin 10 Boundary Formatting Artifact dan poin 11 Routing Bahasa. Tidak ada pemasangan Project Custom Instruction, mutasi canonical governance, promotion, atau development authorization.
