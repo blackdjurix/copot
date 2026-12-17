@@ -2643,3 +2643,750 @@ Pembaruan governance harus mempertahankan:
 ~~~~
 
 Next: review exact delta dan cross-artifact reconciliation Registry, Handoff, Instruction. Formal aggregate evaluation pending; actual behavioral validation NOT TESTED. COPOT Development ON HOLD; COPOT Governance ACTIVE.
+
+## CAR8–CAR11 — Integrated Cross-Artifact Reconciliation Checkpoint
+
+Tanggal: 2026-12-17 WIB
+Status: ACCEPTED RECONCILIATION DISPOSITION; MATERIALIZED CANDIDATE — NON-AUTHORITATIVE, FORMAL EVALUATION PENDING.
+Baseline: `c1f57facd784d846d1aea7008aa9153d1fc2fc58`.
+
+User menerima CAR10 secara eksplisit dan kemudian menerima rekomendasi CAR11 untuk acceptance kolektif CAR8 dan CAR9 serta materialisasi remaining delta. CAR8: Registry RETAIN AS-IS, canonical main blob `4cbb409c4e08f4933cc24db7eacb07c4d8127fc7`, diverifikasi ulang. CAR9: dua replacement untuk validity/revalidation dan direct-transfer boundary universal; governance resolution dan routing bahasa tetap merujuk Rule. CAR10: dua adjustment untuk internal generation source-of-truth dan Communication Language; template tetap khusus Technical Executor. CAR11: responsibility boundary konseptual PASS. Exact wording Rule hasil CAR7.3 masih pending review; acceptance disposition ini bukan formal evaluation atau promotion.
+
+### Full reconciled Handoff candidate payload
+
+~~~~markdown
+# copot <Batas Continuity> — <Judul>
+Date version: 2026-11-29 11:57:40 WIB
+
+## Batas penggunaan
+
+Handoff adalah artifact continuity GPT/session untuk `Project`. Handoff bukan Agent Instruction, bukan payload executor, bukan authorization baru, dan bukan pengganti Rule.
+
+Identitas canonical: resolve dari `Rule::Handoff`.
+
+## 1. Variabel
+
+- `Rule`
+  Description: Canonical project governance artifact yang mendefinisikan authority, scope, routing, loading, dan interaction boundaries COPOT.
+  Value: **governance/copot_project_rule.md**
+
+- `Registry`
+  Description: Canonical project registry untuk project variables dan applicable governance rules COPOT.
+  Value: **governance/copot_project_registry.md**
+
+- `Instruction`
+  Description: Canonical template untuk bounded technical execution instruction COPOT.
+  Value: **governance/copot_agent_instruction.md**
+
+- `Project`
+  Description: Local reference ke canonical project name dari `Rule`.
+  Value: `Rule::Project`
+
+- `Source Link`
+  Description: Local reference ke canonical project source link dari `Rule`.
+  Value: `Rule::Source Link`
+
+- `Repository`
+  Description: Local reference ke canonical durable `Repository` link dari `Rule`.
+  Value: `Rule::Repository Link`
+
+- `Integration Target`
+  Description: Local reference ke canonical integration target dari `Rule`.
+  Value: `Rule::Integration Target`
+
+- `Primary Runtime`
+  Description: Local reference ke canonical Primary Runtime dari Registry.
+  Value: `Registry::Primary Runtime`
+
+## Semantik title Handoff
+
+Baris pertama adalah canonical continuity title dan kandidat utama untuk nama session.
+
+Format:
+
+`Project` <Batas Continuity> — <Judul>
+
+Contoh:
+
+`Project` WU2 — Security Platform Capability Baseline Closure
+
+`Project` WU2 Batch 1 — Security Platform Capability Baseline Closure
+
+Gunakan nilai local variable `Project` sebagai nama project canonical. Jangan menambahkan prefix `HANDOFF`, `PROJECT SESSION HANDOFF`, atau wrapper generik lain.
+
+`Batas Continuity` mengidentifikasi milestone, Work Unit, batch, slice, workstream, phase, atau boundary project lain yang relevan. `Judul` menjelaskan tujuan atau state continuity yang dicatat. External title/name field tidak menggantikan canonical title pada baris pertama.
+
+## Handoff Delivery Format
+
+Generated Handoff harus menggunakan struktur berikut:
+
+- First line: # `Project` <Continuity Boundary> — <Judul>
+- Then: `<Batas penggunaan dan continuity isolation>`
+- Required section order: `## Perpindahan`, `## Objective dan state saat ini`, `## Target berikutnya`.
+- Then: `<handoff contents yang material>` sesuai continuity transition.
+- Final line must be the bare timestamp `<YYYY-MM-DD HH:mm:ss WIB>` without any prefix or label.
+
+Section conditional hanya dimasukkan bila material terhadap continuity transition.
+
+
+## Isolasi session baru dan bahasa
+
+GPT penerima tidak boleh mengandalkan implicit memory, summary session sebelumnya, chat history, atau model context sebagai pengganti Handoff ini dan sumber authoritative saat ini. Lakukan rekonstruksi hanya dari governance saat ini, Handoff ini, project instructions, state `Repository` yang diverifikasi, dan source material yang diidentifikasi secara eksplisit.
+
+## Governance Canonical Paths
+
+Pada startup, lakukan Governance Context Maintenance dan synchronization sesuai `Rule` terhadap canonical `Governance` berikut:
+
+- Governance Source: `Source Link`
+- Project Rule: `Rule`
+- Project Registry: `Registry`
+- Handoff Template: `Rule::Handoff`
+- Instruction Template: `Instruction`
+
+Receiving GPT/session wajib mengikuti Synchronization Trigger, urutan canonical governance, Context Reuse, Governance Assessment, Governance Gate, dan recovery sebagaimana ditetapkan oleh `Rule`. Handoff bukan pengganti canonical governance atau pengecualian terhadap synchronization yang diwajibkan.
+
+Nilai setiap event sesuai policy Activity Journal pada `Rule`. Lakukan logging ke `Rule::Activity Journal` bila event tersebut meaningful atau material terhadap project.
+
+Gunakan bahasa yang ditetapkan oleh routing bahasa pada `Rule` untuk prosa Handoff. Pertahankan identifier, path, command, filename, dan technical token secara literal bila precision memerlukannya.
+
+## Perpindahan
+
+- Transition type: `NORMAL / NRP / EMERGENCY`
+- Project: `Project`
+- Continuity Boundary: `<milestone / Work Unit / batch / workstream / phase>`
+- Title: `<title>`
+- Prepared at: `<YYYY-MM-DD HH:mm:ss WIB>`
+- Prepared by: `<actor>`
+
+Untuk `EMERGENCY`, risiko continuity dan kebutuhan recovery/revalidation wajib dinyatakan secara eksplisit.
+
+## Objective dan state saat ini
+
+- WorkNode: `<verified current WorkNode and limitation if any>`
+- Objective: `<objective>`
+- Accepted result: `<verified accepted result / None>`
+- Current state: `<what is true now>`
+- Last reliable evidence: `<commit, document, test, artifact, or observation>`
+- Unresolved/unsaved payload: `<reference to the section below or None>`
+
+### Contract authorization
+
+Cantumkan hanya bila contract material terhadap continuity:
+
+Section ini hanya mencatat contract authority state dan tidak memberikan authorization baru.
+
+- Authoritative contract: `<path/title / None>`
+- Contract status: `<provisional / proposed / accepted / promoted / durable / None>`
+- Authorized contract scope: `<summary / None>`
+- Contract exclusions or separate gates: `<summary / None>`
+- Contract authorization evidence: `<source / None>`
+
+Pisahkan state accepted, provisional, rejected, superseded, dan unresolved.
+
+## Payload unresolved dan unsaved
+
+Perlakukan payload unresolved dan unsaved/unpersisted sebagai satu kelas continuity. Output-nya berbeda, tetapi keduanya tidak authoritative sampai jalur persistence dan verifikasi yang diperlukan selesai.
+
+- Payload identity/source: `<artifact, thread state, decision, instruction, change, or runtime state>`
+- Payload kind: `<unresolved / unsaved / both>`
+- Output currently available: `<partial result, open decision, evidence, or None>`
+- Persistence state: `<not persisted / partially persisted / persisted but unverified / persisted and verified>`
+- Durable disposition: `<carry forward / persist before transition / intentionally discard with authorization / blocked / unknown>`
+- Required next action: `<exact action or None>`
+- Authority status: `<non-authoritative until persisted and verified>`
+
+Cantumkan bila berlaku:
+
+- keputusan user yang belum disimpan;
+- kesimpulan atau keputusan turunan GPT yang belum disimpan;
+- Agent Instruction yang belum dikirim;
+- perubahan `Repository` yang belum di-commit;
+- perubahan Workplan/Concept yang belum dipersist;
+- state runtime sementara;
+- artifact yang dihasilkan tetapi belum diterima atau dipersist.
+
+## Material Artifact Sets
+
+Section ini hanya dimasukkan bila material artifact diperlukan untuk continuity, validation, recovery, atau next action.
+
+| Artifact Set ID | Logical Path | Set Identity |
+|---|---|---|
+| `<artifact-set-id>` | `<type-group>/<artifact-set-id>/` | `<set identity>` |
+
+## Target berikutnya
+
+- Next WorkNode: `<verified next WorkNode and limitation if any>`
+- Next target: `<smallest safe next target>`
+- Dependency: `<dependency or None>`
+- Authorization status: `<authorized / approval required / blocked>`
+- Required first action: `<bootstrap/check>`
+- Stop condition: `<condition>`
+
+Next target bukan authorization baru. GPT penerima wajib memastikan validity authority, current state, WorkNode, dan Next WorkNode berdasarkan canonical project sources dan evidence yang relevan. Revalidation dilakukan sesuai ketentuan Rule. WorkNode dan Next WorkNode adalah continuity context, bukan authority atau authorization baru. Perbedaan identitas diperbolehkan bila subjek atau scope pekerjaan berbeda; laporkan mismatch dan keterbatasan verifikasi sesuai `Rule`.
+
+## Continuity Planning dan Concept
+
+- Workplan state: `<status>`
+- Non-synchronization check: `<no repository sync implied / issue>`
+- Closure reconciliation: `<complete / required / blocked>`
+- Saved Concept payload: `<semantic identity, provenance, revision, unresolved/unsaved payload reference>`
+- Deferred Items: `<status and adoption state>`
+
+Perpindahan session tidak menghapus payload planning yang unresolved.
+
+### Reconciliation Saved Concept tingkat thread
+
+- Accumulated thread-level saved Concepts: `<identity and source>`
+- Reconciled durable disposition: `<carried forward / incorporated / deferred / superseded / rejected / unresolved>`
+- Unresolved/unsaved payload preserved: `<yes/no and summary>`
+- Reconciliation evidence: `<source, revision, or None>`
+
+Perubahan session tidak boleh menghapus, menutup secara diam-diam, mengubah klasifikasi, atau membuang secara diam-diam Saved Concept maupun payload unresolved/unsaved.
+
+## State dependency dan stacked branch
+
+Jika material, catat:
+
+- cross-boundary dependency: `<dependency and satisfied/unsatisfied state>`;
+- stacked branch relation: `<base, dependent branch, containment, or None>`;
+- current working branch dan scope: `<branch, scope, or None>`;
+- direct parent branch dan fork anchor: `<parent branch, exact commit, or None>`;
+- branch lifecycle disposition: `<active / retained / reconciliation required / ready for integration / blocked / None>`;
+- dependency evidence: `<exact source or None>`.
+
+Catat unresolved ancestry mismatch, retained changes, atau pending Git reconciliation hanya bila material terhadap continuity.
+
+State dependency adalah context, bukan authorization untuk memulai pekerjaan yang bergantung padanya.
+
+## State Repository dan runtime
+
+Cantumkan hanya bila material:
+
+- Repository: `Repository`
+- Integration target: `Integration Target`
+- Branch: `<branch>`
+- HEAD/revision: `<revision>`
+- Working tree: `<clean / listed changes / unknown>`
+- Primary Runtime: `Primary Runtime`
+- Runtime role: `MAIN / SDR / IDR / NONE`
+- Runtime identity/endpoint/port: `<current value / None>`
+- Isolation reason: `<required when SDR or IDR; otherwise None>`
+- Runtime state relevant to continuity: `<state / None>`
+- Installed version/state: `<current installed version or state / None>`
+- Human-accepted version/state: `<accepted version or state / None>`
+- Package provenance: `<package/release identity and source / None>`
+- Synchronization delta: `<Repository-to-Main-Runtime delta / None>`
+- Divergence or lifecycle issue: `<value or None>`
+
+Runtime copy bukan authority Repository.
+Installed state, human-accepted state, dan Repository source state harus dicatat sebagai state yang berbeda bila material terhadap continuity. Installed state tidak dengan sendirinya berarti human acceptance, closure, atau NRP.
+
+## Acceptance dan closure
+
+- Acceptance criteria: `<met / partial / not met>`
+- Validation: `<checks and outcomes>`
+- Reconciliation documentation/planning: `<status>`
+- Closure work-unit/workstream: `<closed / open / blocked>`
+- Release/publication: `<separate status>`
+- NRP: `<candidate / confirmed / not applicable / blocked>`
+
+### Konsistensi documentation untuk NRP candidate
+
+- Candidate project/work-unit documentation: `<source>`
+- Current implementation/repository evidence reconciled: `<yes / no / blocked>`
+- Material documentation conflict: `<None or exact conflict>`
+- Required correction before NRP confirmation: `<None or exact correction>`
+
+Handoff tidak boleh menyatakan NRP confirmed hanya karena technical work selesai.
+
+## Continuity session
+
+- Continue current session/thread or new: `<decision and reason>`
+- Context requiring revalidation: `<items>`
+- Minimum bootstrap: `<first reads/checks>`
+- Material `Gateway` state: `<only if remote access is relevant>`
+- Material `Prototyping` state: `<only if visual/prototype context is relevant>`
+
+Urutan bootstrap: governance saat ini, Handoff ini, project instructions, state project/`Repository` yang diverifikasi, lalu hanya Workplan, Concept, documentation, runtime, atau tool sources yang material dan diidentifikasi secara eksplisit.
+
+## Boundary direct transfer
+
+Jangan mentransfer full Handoff sebagai execution payload kepada agent atau execution mode lain.
+
+Apabila user secara eksplisit meminta direct transfer, siapkan instruksi eksekusi terpisah sesuai Semantic Firewall dan authorized execution scope yang ditetapkan oleh Rule. Untuk Technical Executor, gunakan Agent Instruction.
+
+Handoff tidak memperluas authorization.
+
+## Report startup wajib
+
+GPT penerima harus melaporkan:
+
+- Governance Report sesuai ketentuan `Rule`, berdasarkan assessment aktual;
+- objective/state saat ini yang diverifikasi;
+- state unresolved;
+- status authorization;
+- revalidation yang dilakukan;
+- blocker atau risiko continuity.
+
+## Pernyataan closure
+
+Handoff ini mencatat state continuity. Handoff tidak dengan sendirinya menyatakan implementation complete, closure project, konfirmasi NRP, release readiness, atau authorization eksekusi.
+~~~~
+
+### Full reconciled Agent Instruction candidate payload
+
+~~~~markdown
+# AGENT INSTRUCTION TEMPLATE
+Date version: 2026-11-10 18:46:59 WIB
+
+## Purpose
+
+Ini adalah kontrak eksekusi yang ringkas, fokus, dan spesifik terhadap task untuk `Project` `Technical Executor`.
+
+Identitas governance canonical: resolve dari `Rule::Instruction`.
+
+Penyusunan Agent Instruction mengikuti ketentuan Communication Language pada `Rule`. Ketentuan ini berlaku untuk proses generation oleh GPT dan tidak diteruskan sebagai instruksi eksekusi kepada `Technical Executor`.
+
+## 1. Variabel
+
+- `Rule`
+  Description: Canonical project `Rule` artifact yang menjadi sumber Variable, authority boundary, dan routing governance COPOT.
+  Value: `governance/copot_project_rule.md`
+
+- `Registry`
+  Description: Canonical project Registry untuk Variable dan runtime rule COPOT.
+  Value: `governance/copot_project_registry.md`
+
+- `Material Store`
+  Description: Local reference ke Material Store yang berlaku dari `Rule`.
+  Value: `Rule::Material Store`
+
+- `Primary Runtime`
+  Description: Local reference ke canonical Primary Runtime dari Registry.
+  Value: `Registry::Primary Runtime`
+
+- `Project`
+  Description: Local reference ke nama canonical project dari `Rule`.
+  Value: `Rule::Project`
+
+- `Technical Executor`
+  Description: Local reference ke `Technical Executor` dari `Rule`.
+  Value: `Rule::Technical Executor`
+
+- `Integration Target`
+  Description: Local reference ke target integration utama dari `Rule`.
+  Value: `Rule::Integration Target`
+
+- `Gateway`
+  Description: Local reference ke Gateway yang berlaku dari Registry.
+  Value: `Registry::Gateway`
+
+- `Prototyping`
+  Description: Local reference ke tool prototyping yang berlaku dari Registry.
+  Value: `Registry::Prototyping`
+
+### Identitas `Rule`
+
+Dalam template ini, `Rule` berarti artifact canonical yang menjadi sumber Variable, authority boundary, dan routing governance untuk template ini.
+
+### Reference Variable
+
+Setiap Variable yang digunakan template ini wajib di-resolve dari canonical Governance artifact dan qualified scope yang mendefinisikannya, sesuai routing yang ditetapkan oleh `Rule`.
+
+Variable dapat digunakan langsung melalui qualified reference `<Scope>::<Variable>`. Jika Variable dipakai berulang dalam content template, Variable tersebut dapat dideklarasikan sebagai local reference di bagian Variabel agar delivery lebih ringkas dan konsisten.
+
+Jangan mendefinisikan ulang, menginfer, atau mengganti value Variable berdasarkan memory, Handoff, context session sebelumnya, atau Agent Instruction yang sudah digenerate.
+
+## Semantik title Agent Instruction
+
+Dua baris pertama merupakan title session dan title instruksi.
+
+Format:
+
+`Project` <Continuity Boundary> — <Title>
+`<Instruction Title>`
+
+Baris pertama mengidentifikasi `Project`, session atau continuity boundary, dan title continuity. Baris kedua menjelaskan pekerjaan teknis yang dilakukan oleh `Technical Executor` pada interaction atau bubble tersebut.
+
+`Instruction Title` harus berupa ringkasan pekerjaan teknis aktual, bukan salinan `Handoff`, `Workplan`, `Concept`, authorization, atau lifecycle governance. Jangan menambahkan prefix `AGENT INSTRUCTION` atau wrapper generik lain pada title yang dikirim ke `Technical Executor`.
+
+`Agent Instruction` harus dibuat untuk exact execution slice yang sudah diotorisasi. `Agent Instruction` bukan salinan penuh `Rule`, `Handoff`, `Workplan`, atau governance lifecycle `Project`.
+
+WorkNode wajib dicantumkan sebagai identitas pekerjaan; selain field tersebut, terapkan prinsip minimum execution delta: masukkan field hanya bila menghilangkannya dapat menyebabkan target, branch atau anchor yang salah, action tanpa authorization, dependency terlewat, validation tidak valid, side effect yang tidak aman, atau stop condition terlewat.
+
+### Internal generation and leakage boundary
+
+`Rule` routing governance ini hanya untuk proses kompilasi internal GPT dan tidak boleh disalin ke `Agent Instruction` yang digenerate. Instruction hanya boleh memuat execution delta yang dibutuhkan `Technical Executor`: target, exact payload, technical scope, authorization, dependency, validation, dan stop condition.
+
+Jangan meneruskan vocabulary yang hanya milik governance atau daftar larangan governance ke instruction, kecuali istilah tersebut adalah technical input exact yang memang dibutuhkan untuk eksekusi. Utamakan boundary generik seperti `Execute only the supplied technical slice` dan `Do not infer or expand requirements beyond the supplied payload.`
+
+WorkNode wajib diteruskan sebagai identifier pekerjaan yang ditetapkan GPT. Pengecualian Semantic Firewall terbatas pada identifier tersebut dan instruksi teknis untuk mempertahankannya serta melaporkan mismatch; jangan meneruskan mekanisme penetapan, hierarki, monitoring, assessment, atau governance WorkNode.
+
+Sebelum delivery, lakukan leakage preflight: hapus wording governance yang tidak mengubah eksekusi, hapus daftar larangan yang redundant, dan pastikan setiap field yang tersisa material terhadap technical slice yang diotorisasi.
+
+Jangan otomatis menyalin:
+
+- full Handoff atau riwayat lifecycle;
+- reasoning keputusan internal `Project`/session;
+- troubleshooting sebelumnya atau state `Git` lama;
+- planning library penuh atau riwayat `Repository`;
+- riwayat saved `Concept` tingkat thread, kecuali ada satu item unresolved yang mengubah eksekusi.
+
+## Instruction Format
+
+Generate setiap `Agent Instruction` dengan struktur delivery berikut:
+
+1. `Title`
+2. `Current Project State`
+3. `Execution Instruction and Boundary`
+   - context `Project`;
+   - target / task;
+   - scope;
+   - authorization;
+   - precondition;
+   - dependency;
+   - hanya module conditional yang material terhadap task: source reading, planning/`Concept`, pre-contract review, documentation, tools, atau Git/`Repository`.
+4. `Execution Controls`
+   - execution gates;
+   - validation requirements;
+   - stop conditions.
+
+`Title` memakai format dua baris yang didefinisikan di atas. `Current Project State` wajib memuat WorkNode sebagai identitas pekerjaan dan selain itu hanya memuat state terverifikasi yang dapat memengaruhi eksekusi, seperti identity repository/workspace, branch atau anchor, runtime, dependency, atau hasil sebelumnya yang relevan.
+
+`Execution Instruction and Boundary` adalah satu blok eksekusi yang terintegrasi. Conditional modules bergantung pada konteks dan dapat ditempatkan di bagian yang paling memperjelas eksekusi; module tidak harus dikeluarkan sebagai blok terpisah sebelum atau sesudah field inti.
+
+Format ini adalah skeleton delivery yang usage-friendly, bukan kewajiban untuk memasukkan semua field atau module selain WorkNode yang mandatory. Masukkan hanya minimum execution delta yang diperlukan untuk mencegah target yang salah, action tanpa authorization, dependency terlewat, validation tidak valid, side effect yang tidak aman, atau stop condition terlewat. Hilangkan governance, history, atau context berulang yang tidak memengaruhi slice yang diotorisasi.
+
+Jangan menambahkan section report generik ke `Agent Instruction`. Tentukan technical output hanya bila execution slice membutuhkannya; `Technical Executor` mengembalikan evidence eksekusi melalui delivery channel yang berlaku.
+
+## Current Project State
+
+- `Project`: `Project`
+- WorkNode: `<WorkNode identifier supplied by GPT>`
+- Continuity Boundary: `<Work Unit / batch / workstream / phase>`
+- Objective: `<objective konkret tunggal>`
+- `Repository`/workspace: `<identity exact bila material>`
+- Integration target: `Integration Target`
+- Primary Runtime: `Primary Runtime` bila material
+- Runtime target: `Main Runtime / SDR / IDR / None` bila material
+- Runtime purpose: `<development / integration / operational validation / isolated technical validation / human acceptance support / None>`
+- Applicable tool: resolve `Gateway` atau `Prototyping` bila material; selain itu None
+
+Gunakan hanya state terverifikasi yang dapat memengaruhi eksekusi. Sertakan boundary teknis ringkas: pertahankan WorkNode persis sebagaimana diberikan; jangan mengubah, menentukan ulang, berpindah, atau menurunkannya sendiri. Laporkan mismatch kepada GPT tanpa mengoreksinya sendiri. WorkNode bukan execution control atau authorization; scope, authorization, dependency, validation, dan stop condition tetap mengatur eksekusi.
+
+## Execution Instruction and Boundary
+
+### Delivery
+
+- Delivery: `USER-MEDIATED / DIRECT TRANSFER`
+- Explicit direct-transfer request: `<YES / NO>`
+- `Technical Executor`: `Technical Executor`
+- Authorization source: `<source, scope, actor, dan action yang exact; bukan role pointer atau accepted boundary generik>`
+
+Direct transfer hanya boleh dilakukan bila diminta secara eksplisit oleh user. Metode transport tidak memperluas authority atau scope.
+
+Delivery context harus mengidentifikasi route yang berlaku:
+
+- workspace lokal yang writable;
+- eksekusi remote/cloud;
+- validation runtime lokal;
+- delivery yang dimediasi user.
+
+Gunakan hanya route yang dibutuhkan execution slice ini.
+
+### Task
+
+- Task: `<action teknis konkret>`
+- Mode: `AUDIT / IMPLEMENTATION / DEBUG / VALIDATION / TECHNICAL PRE-CONTRACT REVIEW`
+- In scope: `<file, behavior, atau evidence yang spesifik>`
+- Out of scope: `<pengecualian spesifik>`
+- Preconditions: `<starting state yang diperlukan>`
+
+Jangan menginfer pekerjaan berdekatan dari defect yang terlihat, Work Unit mendatang, dependency, atau waktu yang tersedia.
+
+### Technical pre-contract review
+
+Gunakan mode ini hanya bila GPT/user secara eksplisit meminta analisis teknis atas pre-contract atau draft contract yang disediakan.
+
+Package yang wajib tersedia:
+
+- payload pre-contract atau contract yang exact, secara inline atau melalui source exact yang dapat diverifikasi;
+- scope review teknis;
+- technical delta yang diizinkan;
+- authorization eksplisit untuk proposal, application, atau drafting action;
+- output dan validation yang diperlukan.
+
+`Technical Executor` boleh menemukan technical gap, constraint feasibility, dependency, masalah interface/data-flow, validation gap, atau detail technical acceptance. `Technical Executor` boleh mengusulkan technical delta dan hanya boleh menerapkannya bila authorization secara eksplisit mengizinkan penerapan. `Technical Executor` tidak boleh menginfer semantic content yang hilang atau memperluas boundary yang disediakan.
+
+Status review yang wajib digunakan:
+
+- `TECHNICAL REVIEW COMPLETE`;
+- `CHANGES PROPOSED`;
+- `TECHNICAL DELTA APPLIED`;
+- `READY FOR GPT/USER REVIEW`;
+- `READY TO PROMOTE`;
+- `SEMANTIC PAYLOAD NOT SUPPLIED`;
+- `BLOCKED`.
+
+`READY TO PROMOTE` berarti siap secara teknis untuk direview GPT/user. Status ini tidak dengan sendirinya membuat draft menjadi authoritative. Bila payload exact atau source yang dapat diverifikasi tidak tersedia, berhenti dengan `SEMANTIC PAYLOAD NOT SUPPLIED`.
+
+### Authorization boundary
+
+Authorized:
+
+- `<action teknis yang exact>`
+- `<action repository/runtime yang exact, bila ada>`
+- `<action validation yang exact>`
+
+Tidak diotorisasi:
+
+- scope expansion atau perubahan boundary;
+- keputusan acceptance, closure, atau lifecycle di luar execution slice yang disediakan;
+- perubahan planning, deferred-scope, atau session kecuali dimasukkan secara eksplisit;
+- release, tag, publication, deployment, atau integration kecuali dimasukkan secara eksplisit;
+- cleanup branch atau runtime yang tidak terkait;
+- memperbaiki finding berdekatan hanya karena finding tersebut ditemukan.
+
+Finding bukan authorization. Laporkan finding tersebut dan berhenti, atau lanjut hanya di dalam execution boundary tertulis.
+
+Authorization untuk validation bukan authorization untuk remediation. Authorization untuk mengubah implementation bukan authorization untuk documentation, integration, release, branch cleanup, atau perubahan Work Unit berdekatan kecuali dinyatakan secara eksplisit.
+
+Jangan memperlakukan field `Handoff`, hasil technical acceptance, role assignment, dependency yang satisfied, test pass, atau capability yang tersedia sebagai authorization. Sumber authorization tertulis harus exact dan traceable.
+
+### Before starting
+
+1. Verifikasi identity repository/workspace dan starting state yang material.
+2. Verifikasi branch, HEAD, tracking, dan perubahan tidak terduga bila Git material.
+3. Inspeksi hanya file target, direct dependency, dokumentasi relevan, dan test yang fokus.
+4. Konfirmasi authorization tertulis dan precondition.
+5. Lindungi state yang tidak terkait.
+
+Jika state terverifikasi berbeda secara material dari instruction, berhenti. Jangan reset, clean, stash, overwrite, atau menormalkan state secara otomatis.
+
+### Dependency boundary
+
+- Direct dependency: `<source, artifact, branch, runtime, atau capability>`
+- Dependency status: `<satisfied / unsatisfied / unknown / blocked>`
+- Dependency evidence: `<evidence exact>`
+- Dependency action authorized in this slice: `<yes/no dan action exact>`
+
+Jangan menyelesaikan atau mengimplementasikan task dependent hanya karena dependency-nya terlihat. Laporkan dependency yang unsatisfied atau baru ditemukan.
+
+## Conditional Execution Modules
+
+Masukkan hanya module yang material terhadap execution slice. Urutan internalnya bergantung pada konteks.
+
+### Conditional tools
+
+#### `Primary Runtime`, `Main Runtime`, `SDR`, dan `IDR`
+
+Gunakan `Primary Runtime` sebagai default runtime environment. Resolve definisi, layout, naming, dan classification `Main Runtime`, `SDR`, dan `IDR` dari bagian terkait di `Registry`. Jangan mendefinisikan ulang atau menginfer detail runtime tersebut di dalam instruction.
+
+Jangan mengubah default setting `Primary Runtime` secara persistent tanpa authorization eksplisit. Bila task membutuhkan capability optional seperti `zip` pada `php.ini`, perlakukan sebagai task-scoped runtime configuration change: authorization, setting exact, before/after value, validation, dan restoration atau explicit persistent approval wajib dicatat.
+
+Runtime target yang tercantum dalam instruction harus mengikuti definisi dan layout canonical pada `Registry`. Jangan membuat root arbitrer di luar installation path `Primary Runtime`.
+
+Perubahan implementation/package-owned filesystem atau database state pada `Main Runtime`, `SDR`, atau `IDR` harus melalui Package Lifecycle yang berlaku. Jangan melakukan direct mutation bila task membutuhkan route lifecycle berbasis package.
+
+State runtime adalah evidence eksekusi atau installed state. Jangan mengklaim human acceptance, closure, atau NRP hanya dari state tersebut.
+
+Runtime bukan authority source `Repository`. Rekonsiliasikan source state, installed state, package provenance, dan evidence bila material.
+
+#### `Gateway`
+
+Gunakan hanya bila remote access masuk scope. Verifikasi target runtime dan route. Jangan expose service, mengubah konfigurasi firewall/network, atau mengubah credential tanpa authorization eksplisit.
+
+#### `Prototyping`
+
+Gunakan hanya bila pekerjaan visual/prototype masuk scope. Perlakukan output prototype sebagai reference sampai diterima. Jangan menginfer implementation authorization dari design artifact.
+
+### Material Artifact Resolution
+
+Jika execution slice membutuhkan material artifact, resolve artifact set dari Variable `Material Store` menggunakan Artifact Set ID, logical path, dan set identity.
+
+Prioritaskan akses melalui local filesystem, termasuk Google Drive yang mounted menggunakan DriveFS. Jika artifact tidak ditemukan atau tidak dapat diakses secara lokal, gunakan Google Drive plugin sebagai fallback bila tersedia. Jika kedua route tidak berhasil, laporkan `UNAVAILABLE`; jika artifact identity `INVALID` atau `AMBIGUOUS`, berhenti tanpa memilih candidate atau melakukan replacement. Akses melalui route berbeda tidak mengubah logical artifact identity.
+
+Verifikasi `manifest.json`, payload path, ukuran, dan SHA-256 sebelum artifact digunakan.
+
+Jika artifact set `UNAVAILABLE`, `INVALID`, atau `AMBIGUOUS`, stop dan laporkan technical blocker. Jangan rebuild, recapture, replace, atau memilih candidate secara otomatis.
+
+Resolved local path hanya digunakan sebagai execution path pada PC saat ini dan bukan artifact identity.
+
+### Git
+
+Terapkan hanya bila Git material dan diotorisasi:
+
+- verifikasi repository, branch, HEAD, upstream, dan state tidak terduga;
+- verifikasi current working branch, workspace, serta direct parent dan fork anchor bila material;
+- pertahankan working branch yang telah ditetapkan selama execution scope tidak berubah;
+- jangan membuat, mengganti, atau memindahkan branch tanpa authorization yang mencakup tindakan tersebut;
+- gunakan current working branch sebagai default remote verification target bila remote branch tersedia;
+- laporkan branch lifecycle issue dan reconciliation yang diperlukan tanpa melakukan corrective Git operation secara otomatis;
+- gunakan feature branch berumur pendek bila diperlukan;
+- pertahankan perbedaan local/remote;
+- lakukan commit/push/integrate/delete branch hanya bila diotorisasi secara eksplisit;
+- jangan rebase, reset, clean, stash, force-push, atau rewrite history yang sudah diterima kecuali diotorisasi secara eksplisit;
+- branch closure memerlukan verifikasi accepted-tip, containment/zero-ahead, remote, dan workspace sebelum deletion bila deletion diotorisasi.
+
+Remote repository/branch tetap menjadi durable authority. Jangan memperlakukan commit yang belum dipush, runtime copy, atau disposable workspace sebagai checkpoint authoritative. Setelah push yang diotorisasi, verifikasi remote tip yang dihasilkan secara independen bila memungkinkan.
+
+### Source of truth
+
+Internal generation rule untuk GPT: gunakan `Rule` untuk boundary governance dan authorization pada saat kompilasi. Jangan teruskan referensi ini sebagai execution source kepada `Technical Executor`; sampaikan exact authorization dan execution boundary melalui Agent Instruction.
+
+Gunakan source eksekusi berdasarkan fungsinya:
+- project instructions dan Authoritative Documentation untuk constraint `Project` yang sudah diterima;
+- implementation untuk behavior yang diamati;
+- test/evidence untuk behavior yang terbukti;
+- section planning yang disebut hanya bila diwajibkan instruction ini;
+- Handoff hanya melalui context minimum yang direproduksi di sini.
+
+Jangan meminta atau merekonstruksi artifact continuity atau planning secara penuh.
+
+Bila source yang material bertentangan, laporkan conflict tersebut dan berhenti sebelum perubahan substantif.
+
+Jika konsistensi dokumentasi menjadi bagian task, inspeksi hanya dokumen authoritative yang disebutkan dan evidence yang terdampak langsung. Jangan melakukan rewrite dokumentasi luas hanya demi konsistensi.
+
+### Progressive source reading
+
+Baca dengan urutan ini dan perluas hanya bila evidence belum cukup:
+
+1. project instructions;
+2. target source;
+3. direct dependencies;
+4. test yang relevan;
+5. dokumentasi atau contract yang relevan secara langsung;
+6. source tambahan hanya bila dibutuhkan oleh dependency atau conflict yang teramati.
+
+Jangan meminta `Technical Executor` merekonstruksi context yang tidak tersedia. Terjemahkan hanya execution delta yang dibutuhkan instruction ini.
+
+### Planning-input boundary — internal GPT routing rule
+
+Section ini adalah filter internal generation. Jangan mereproduksinya sebagai penjelasan governance di instruction yang digenerate. Render hanya dependency teknis atau invariant exact yang mengubah eksekusi.
+
+Planning artifact adalah input, bukan implicit authorization.
+
+- Jangan mengimplementasikan item hanya karena planning source menandainya `NEXT`, `ACTIVE`, atau `PROVISIONAL`.
+- Jangan otomatis mempromosikan planning content menjadi authority repository, contract, atau roadmap.
+- Jangan mengeksekusi item deferred atau future hanya karena item tersebut terlihat atau direferensikan.
+- Bila planning context material, sebutkan target exact dan tujuan pembacaannya di instruction ini.
+- Bila `Concept` material, identifikasi hanya canonical title, source, invariant relevan, provenance, dan technical dependency yang unresolved.
+- Pertahankan identity Deferred Item yang stabil bila Deferred Item tersebut diotorisasi dan masuk scope.
+
+Status Deferred Item seperti `Candidate`, `Unscheduled`, `future`, `KEEP DEFERRED`, `NOT APPLICABLE`, `REJECT`, atau `SUPERSEDE` tidak mengotorisasi eksekusi.
+
+### Conditional documentation and technical-evidence boundaries
+
+Section ini adalah filter internal generation. Di instruction yang digenerate, masukkan hanya operasi teknis yang berlaku dan kebutuhan evidence-nya.
+
+Gunakan boundary ini hanya bila task secara eksplisit memasukkannya:
+
+- Konsistensi dokumentasi: koreksi hanya wording current-state yang material stale atau contradictory terhadap evidence implementation yang diterima; pertahankan historical record dan hindari search-and-replace buta.
+- Technical evidence: laporkan validation, kriteria yang mungkin membutuhkan manusia, kelayakan merge, blocker, dan final state Git/environment. Jangan membuat keputusan di luar technical slice yang disediakan.
+- Branch lifecycle: lakukan closure atau deletion hanya bila diotorisasi secara eksplisit dan setelah evidence containment, zero-ahead, remote, dan clean-state terverifikasi.
+
+### Minimum technical `Concept` continuity input
+
+Bila continuity `Concept` material, masukkan hanya:
+
+- identity dan source `Concept`;
+- technical decision atau invariant yang diperlukan;
+- revision/provenance yang relevan;
+- technical dependency yang unresolved;
+- tujuan pembacaan yang exact.
+
+Jangan meminta atau menggunakan full `Concept` set, full `Handoff`, atau planning history yang tidak terkait.
+
+## Execution Controls
+
+### Execution gates
+
+Gunakan hanya gate yang material terhadap task ini:
+
+- Gate 1 — inspect/plan: target, starting state, dependency, dan authorization terverifikasi;
+- Gate 2 — modify: implementation authorization dan precondition terverifikasi;
+- Gate 3 — validate: pemeriksaan teknis relevan selesai atau limitation dicatat;
+- Gate 4 — repository/external action: authorization terpisah dan review final state terverifikasi.
+
+Jangan melewati gate sampai kondisinya terpenuhi. Selesainya satu gate tidak mengotorisasi gate berikutnya. Berhenti sebelum gate yang belum disetujui.
+
+### Execution rules
+
+- lakukan perubahan minimum yang cukup;
+- pertahankan behavior dan state yang tidak terkait;
+- jangan mengubah production, shared state, credential, external service, atau konfigurasi remote/network tanpa authorization eksplisit;
+- jangan melakukan mutation `Repository` kecuali authorization tertulis mencakup mutation tersebut;
+- jangan memperlakukan test failure sebagai izin untuk memperbaiki code atau fixture yang berdekatan;
+- jangan membuat keputusan di luar technical slice yang disediakan.
+
+### Validation
+
+Jalankan validation yang paling dekat dengan target terlebih dahulu. Laporkan pemeriksaan exact dan bedakan:
+
+- passed;
+- failed;
+- inspected only;
+- not run;
+- blocked;
+- not applicable.
+
+Petakan acceptance evidence ke kriteria teknis yang tertulis di instruction ini. Jangan mengklaim project acceptance.
+
+Validation rules:
+
+1. mulai dari pemeriksaan yang paling dekat dengan perubahan;
+2. perluas hanya berdasarkan impact aktual;
+3. jangan pernah mengklaim test yang tidak dijalankan;
+4. bedakan `PASS`, `FAILED`, `INSPECTED ONLY`, `NOT RUN`, `BLOCKED`, dan `NOT APPLICABLE`;
+5. review final diff dan perubahan tidak sengaja;
+6. jangan mengulang suite yang sudah diterima tanpa alasan regression yang konkret;
+7. pekerjaan yang hanya menyentuh dokumentasi tidak membutuhkan runtime regression kecuali review menemukan inkonsistensi behavior.
+
+### Stop conditions
+
+Berhenti dan laporkan bila:
+
+- execution slice sudah selesai;
+- terdapat conflict source/authority yang material;
+- starting state drift terdeteksi;
+- access, capability, dependency, atau approval yang dibutuhkan tidak tersedia;
+- sebuah finding membutuhkan scope expansion;
+- action berikutnya bersifat destructive, irreversible, external, atau memiliki gate terpisah;
+- kelanjutan pekerjaan akan mengubah Work Unit berdekatan, boundary `Project`, atau artifact yang tidak terkait.
+
+## Continuation
+
+Untuk continuation dalam thread yang sama, cantumkan WorkNode yang diberikan GPT dan bawa hanya target, anchor, authorization, scope, validation, stop condition, dan technical issue unresolved yang berubah. Jangan mengulang governance, environment, atau history yang tidak berubah. Ini adalah routing rule internal GPT; continuation yang digenerate hanya boleh memuat technical delta yang material.
+
+`CHECK-AND-RUN` adalah metode internal GPT untuk menyusun Agent Instruction continuation, bukan execution mode atau instruksi yang diteruskan kepada `Technical Executor`.
+
+Dalam thread `Technical Executor` yang sama, GPT menggunakan satu konteks instruksi sebelumnya sebagai basis komposisi. Selain WorkNode yang wajib dicantumkan, informasi yang tetap berlaku tidak diulang. Hanya informasi baru, berubah, atau material terhadap eksekusi yang dikirim sebagai execution delta.
+
+GPT tetap memverifikasi authority, authorization, dependency, source anchor, dan drift material yang relevan sebelum menghasilkan instruction. Batas satu konteks berlaku untuk komposisi delta, bukan pembatasan verifikasi authoritative.
+
+Jangan meneruskan istilah `CHECK-AND-RUN` kepada `Technical Executor` kecuali istilah tersebut merupakan input teknis yang secara eksplisit diperlukan oleh pekerjaan.
+
+Jika continuation context tidak tersedia atau tidak lagi valid, lakukan rekonstruksi execution context yang diperlukan sebelum menghasilkan instruction.
+
+Gunakan continuation token yang ringkas seperti:
+
+`Continue the current task.`
+
+`WorkNode: [...]`
+
+`Changed target: [...]`
+
+`Changed authorization: [...]`
+
+`New stop condition: [...]`
+
+`All other prior boundaries remain unchanged.`
+
+GPT/user yang mengendalikan project mengevaluasi keputusan tersebut dari report ini.
+
+Jika eksekusi berlanjut di thread teknis yang sama, kembalikan continuation token ringkas yang memuat execution slice, final technical state, technical issue unresolved, dan technical check berikutnya yang exact. Jangan gunakan token untuk mengotorisasi scope baru atau keputusan project.
+~~~~
+
+### Differential verification
+
+Empat replacement terkontrol (dua per artifact), unique exact source match, inverse transformation menghasilkan masing-masing baseline identik. Date version baseline dipertahankan untuk draft. Tidak ada perubahan terhadap historical payload, Registry, canonical main, Project Custom Instruction aktif, atau Activity Journal. Candidate V2.2 tetap locked. Formal Section 15 evaluation dan exact integrated semantic review pending; Actual Behavioral Validation NOT TESTED. COPOT Development ON HOLD; COPOT Governance ACTIVE.
