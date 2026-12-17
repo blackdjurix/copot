@@ -1,5 +1,5 @@
 # RULE PROJECT COPOT
-Date version: 2026-11-29 11:57:40 WIB
+Date version: 2026-12-17 21:15:34 WIB
 
 ## 1. Variabel
 
@@ -596,35 +596,6 @@ Applicable Governance hanya berlaku ketika trigger-nya aktif. Ia bukan mandate u
 - Prototype tidak menjadi implementation truth sebelum diterima melalui workflow project.
 
 Jika Applicable Governance tidak trigger, jangan load atau apply segment tersebut.
-
-## 15. Evaluasi dan promosi governance
-
-Segment ini hanya aktif untuk pembuatan, migrasi, perbandingan, pembaruan, atau promosi governance. Ia bukan runtime mandate dan tidak perlu dijalankan pada setiap interaction.
-
-Governance yang sedang dievaluasi diperlakukan sebagai candidate object. `Rule` tidak menyatakan dirinya valid hanya karena segment ini ada. GPT berperan sebagai evaluator berbasis evidence; user tetap menjadi pihak yang menerima atau menolak promosi. Previous dan current dapat menjadi baseline atau control evidence, tetapi bukan fallback otomatis.
-
-Evaluasi minimum wajib memeriksa:
-
-1. authority drift dan kebocoran authority antara GPT/user, `Technical Executor`, `Repository`, `Workplan`, Concept, Handoff, runtime, dan Applicable Governance;
-2. konsistensi project flow dari briefing, planning, execution, validation, acceptance, closure, sampai NRP;
-3. continuity antar-session, termasuk saved, unresolved, unsaved, dan unpersisted payload;
-4. retrieval dan perilaku fail-closed untuk exact canonical governance paths;
-5. boundary direct-transfer, boundary authorization, non-synchronization, reconciliation closure, serta trigger Applicable Governance;
-6. scenario validation dengan hasil `PASS`, `FAIL`, atau `NOT TESTED`.
-
-Setiap scenario harus mencatat: precondition, input/event, perilaku governance yang diharapkan, perilaku yang diamati, evidence/reference, dan disposition. `FAIL` pada scenario mandatory atau evidence yang tidak dapat diverifikasi memblok status promosi. Tidak boleh ada silent fallback ke previous, current, memory, summary, filename serupa, atau artifact yang belum dibaca.
-
-Evaluasi wajib menghasilkan Governance Evaluation Report yang terpisah dari tiga governance files, minimal berisi:
-
-- candidate dan exact version/date;
-- baseline/control yang digunakan;
-- evaluator, evidence, dan batas evaluasi;
-- temuan authority drift, authority leakage, project-flow, continuity/payload, serta retrieval;
-- scenario matrix dan unresolved findings;
-- status: `NOT READY`, `READY FOR USER REVIEW`, `ACCEPTED FOR PROMOTION`, `REJECTED`, atau `BLOCKED`;
-- keputusan promosi user dan residual risk.
-
-Report dapat disimpan sebagai artifact project, misalnya `docs/governance_evaluation_<date>.md`, dan ringkasannya wajib terlihat dalam response. Report adalah evidence dan rekomendasi; report tidak dengan sendirinya mengubah governance aktif. Hanya keputusan user yang eksplisit yang dapat mempromosikan candidate atau mengganti governance aktif.
 
 ## 16. Reporting dan kondisi stop
 
