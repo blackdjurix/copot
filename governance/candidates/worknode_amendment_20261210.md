@@ -5059,3 +5059,8 @@ Handoff ini mencatat state continuity. Handoff tidak dengan sendirinya menyataka
 ~~~~
 
 Pre-write verification: tiga unique exact source match; inverse transformation identik dengan masing-masing baseline payload. Read-back dan differential verification dilakukan setelah persistence.
+
+
+### GE6 — Corrective checkpoint: penghapusan Section 15 (17 Desember 2026 WIB)
+
+Keputusan user `LOCKED`: hapus seluruh Section 15 tanpa relokasi wording. Perubahan sudah dipersist langsung ke `governance/copot_project_rule.md` pada branch `governance/worknode-amendment`, commit `d81d512f5ed6deaf798e5ae0b359444208feba47`, dan read-back mengonfirmasi penghapusan; Section 16 tetap bernomor 16. Persistence langsung ke Rule berbeda dari routing planning sebelumnya; user mengotorisasi pencatatan aktual ini tanpa mengulang perubahan. Dependency reconciliation sebelumnya dilaporkan `PASS` terbatas pada static inspection. Disposition GE6 direkomendasikan `NOT APPLICABLE`, bukan `PASS` behavioral validation; tidak ada klaim testing dilakukan. Checkpoint ini supersedes requirement GE6 yang hanya bersumber dari Section 15 dalam historical payload planning. Candidate tetap non-authoritative; `main` tidak diubah.
