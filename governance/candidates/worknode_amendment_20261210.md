@@ -5076,3 +5076,15 @@ User mengotorisasi persistence status GE4 dan GE5 ke planning setelah consolidat
 Provenance: laporan hasil evaluasi dan consolidated reconciliation dalam sesi amendment 17 Desember 2026 WIB. Detail subjek, evidence individual, dan exact evaluation report GE4/GE5 belum diretrieval ulang pada checkpoint ini; status dicatat sebagai historical reported verdict, bukan fresh independent validation. Tidak ada behavioral testing baru, amendment wording baru, atau keputusan promotion yang diklaim. Tidak ada corrective amendment GE4/GE5 yang diidentifikasi dalam consolidated reconciliation sebelumnya.
 
 Persistence ini append-only untuk menjaga historical continuity. Scope hanya planning candidate; tidak mengubah keempat governance artifact, `main`, atau Activity Journal. Consolidated Candidate Materialization tetap merupakan tahap terpisah.
+
+
+### Consolidated Candidate Materialization — persistence checkpoint (17 Desember 2026 WIB)
+
+Status: `PERSISTED — REMOTE BLOB VERIFIED`. User mengotorisasi pencatatan checkpoint ke planning pada working branch `governance/worknode-amendment`.
+
+- Rule: commit `544e3850a915cea48be3dbc1dd06bd3bf5f7069f`, blob `d9a6fb38bdcd8ca66873b83baa58136cc7511cc8`; Section 15 tidak ditemukan pada read-back.
+- Registry: dipertahankan tanpa perubahan, blob `4cbb409c4e08f4933cc24db7eacb07c4d8127fc7`.
+- Handoff: commit `11923f43ef8c76ae9c12aa08b905b47f02f2e379`, blob `cb14bb9c6b55bf136780cbe08a55707c2bec7ad7`.
+- Instruction: commit `95d916f6ff3188de0549e17d492100eeec08348c`, blob `1fb99aeca0165e3739c33049f160c849f877a0d3`.
+
+Keempat blob diverifikasi ulang melalui exact working-branch paths. Commit SHA berasal dari hasil operasi materialization sebelumnya. Verifikasi ini membuktikan persistence, bukan kesesuaian semantik penuh terhadap seluruh accepted amendment. Final Candidate Reconciliation, termasuk pemeriksaan unintended delta dan konsistensi Candidate V2.2 Project Custom Instruction, masih pending. GE4/GE5 tetap historical static verdict; behavioral validation belum dilakukan. Candidate tetap `NON-AUTHORITATIVE`; promotion ke `main` belum diotorisasi. Checkpoint ini tidak mengubah governance artifacts, `main`, Project Custom Instruction, atau Activity Journal.
