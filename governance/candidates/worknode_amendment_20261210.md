@@ -5097,3 +5097,25 @@ Status: `PASS — STATIC SCOPE` (disposition rekonsiliasi candidate dalam intera
 Keempat artifact tetap menggunakan blob pada Consolidated Candidate Materialization checkpoint sebelumnya. GE4/GE5 tetap historical reported static verdict, bukan fresh independent validation. GE6 tidak menjadi klaim behavioral PASS. Actual Behavioral Validation `NOT TESTED`. Pemeriksaan terakhir mencakup consistency boundary utama dan corrective disposition; tidak merupakan pembuktian exhaustive atas seluruh kemungkinan perilaku atau independent revalidation setiap historical evaluation.
 
 Candidate tetap `NON-AUTHORITATIVE`; final user acceptance dan promotion merupakan tahap terpisah. Tidak ada perubahan terhadap keempat governance artifact, canonical main, Project Custom Instruction aktif, atau Activity Journal. COPOT Development `ON HOLD`; COPOT Governance `ACTIVE`.
+
+
+### Governance Responsibility & Redundancy Reconciliation — accepted corrective planning (18 Desember 2026 WIB)
+
+Status: `ACCEPTED — PLANNING ONLY; NOT IMPLEMENTED`. User menerima delapan corrective adjustment pada tujuh section Rule dan mengotorisasi persistence disposition ke planning. Final Candidate Reconciliation dibuka kembali dengan verdict `PARTIAL — CORRECTIVE AMENDMENT REQUIRED`; Final Candidate Acceptance ditahan. Historical static PASS sebelumnya dipertahankan sebagai hasil pemeriksaan consistency terbatas, bukan bukti relocation lengkap.
+
+Objective: memindahkan standing behavior GPT ke Project Custom Instruction, bukan menggandakannya dalam Rule. Rule mempertahankan authority, mekanisme, prosedur, trigger, gate, dan boundary operasional COPOT. Overlap yang diperlukan untuk bootstrap, Fail-Closed, atau fungsi operasional yang berbeda tidak otomatis dianggap redundansi.
+
+Accepted adjustment scope (target hanya `governance/copot_project_rule.md`, baseline blob `d9a6fb38bdcd8ca66873b83baa58136cc7511cc8`):
+
+1. Section 3 — Governance Control: hapus subsection Self-Control secara keseluruhan; kurangi pengulangan prinsip Context Maintenance. Pertahankan synchronization trigger, assessment mechanism, recovery, Governance Gate, dan reporting schema.
+2. Section 3 — Language Routing: jadikan Project Custom Instruction sumber ketentuan bahasa dan gaya; Rule mempertahankan klasifikasi artifact COPOT, edge cases, serta boundary komunikasi GPT dan Codex.
+3. Section 6 — Semantic Firewall: hilangkan pengulangan prinsip behavioral; pertahankan execution delta compilation, leakage preflight, technical input exception, dan WorkNode exception.
+4. Section 7 — Authorization: hilangkan pengulangan prinsip umum authorization yang masih berlaku; pertahankan mekanisme validity, scope, actor, action, dan approval gate, termasuk semantik bahwa kategori tindakan tidak otomatis membutuhkan fresh authorization.
+5. Section 8 — Direct Transfer: relokasikan larangan umum direct invocation, direct transfer, dan perpindahan execution mode ke Project Custom Instruction; pertahankan mekanisme transfer, explicit request, user-mediated delivery, dan boundary execution payload.
+6. Section 9 — Agent-Hop: hapus pengulangan prinsip umum minimalisasi Agent-Hop dan minimum execution delta; pertahankan mekanisme same-thread continuation, penggunaan tools dalam execution mode yang sama, dan kondisi revalidation.
+7. Section 10 — Artifact Formatting: hapus pengulangan kewajiban mempertahankan isi dan boundary artifact; pertahankan formatting procedure dan penggunaan template.
+8. Section 16 — Reporting dan Kondisi Stop: hapus pengulangan prinsip kejujuran reporting dan larangan false completion; pertahankan reporting requirements dan stop conditions spesifik COPOT.
+
+Project Custom Instruction Candidate V2.2 tetap LOCKED; Registry, Handoff, dan Agent Instruction dipertahankan berdasarkan assessment saat ini. Section 15 tetap dihapus tanpa relokasi tambahan; Section 16 tetap bernomor 16. Exact wording dan diff belum disiapkan atau diterima. Next: susun exact corrective diff terhadap baseline Rule, periksa semantic loss, dangling reference (termasuk referensi bahasa pada Handoff dan Agent Instruction), cross-artifact consistency, dan unintended delta sebelum materialization. Jika ditemukan kebutuhan perubahan artifact lain, laporkan sebagai finding untuk disposition user; jangan memperluas scope otomatis.
+
+Persistence ini hanya append-only planning; tidak mengubah keempat governance artifact, canonical main, Project Custom Instruction aktif, atau Activity Journal. Actual Behavioral Validation NOT TESTED; GE4/GE5 tetap historical static verdict. Candidate NON-AUTHORITATIVE; promotion dan installation belum diotorisasi. COPOT Development ON HOLD; COPOT Governance ACTIVE.
