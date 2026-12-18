@@ -5119,3 +5119,51 @@ Accepted adjustment scope (target hanya `governance/copot_project_rule.md`, base
 Project Custom Instruction Candidate V2.2 tetap LOCKED; Registry, Handoff, dan Agent Instruction dipertahankan berdasarkan assessment saat ini. Section 15 tetap dihapus tanpa relokasi tambahan; Section 16 tetap bernomor 16. Exact wording dan diff belum disiapkan atau diterima. Next: susun exact corrective diff terhadap baseline Rule, periksa semantic loss, dangling reference (termasuk referensi bahasa pada Handoff dan Agent Instruction), cross-artifact consistency, dan unintended delta sebelum materialization. Jika ditemukan kebutuhan perubahan artifact lain, laporkan sebagai finding untuk disposition user; jangan memperluas scope otomatis.
 
 Persistence ini hanya append-only planning; tidak mengubah keempat governance artifact, canonical main, Project Custom Instruction aktif, atau Activity Journal. Actual Behavioral Validation NOT TESTED; GE4/GE5 tetap historical static verdict. Candidate NON-AUTHORITATIVE; promotion dan installation belum diotorisasi. COPOT Development ON HOLD; COPOT Governance ACTIVE.
+
+
+### Corrective diff — user acceptance (18 Desember 2026 WIB)
+
+Status: ACCEPTED — PLANNING ONLY. Baseline Rule blob d9a6fb38bdcd8ca66873b83baa58136cc7511cc8. User menerima seluruh delapan adjustment berikut dan meminta persistence planning sebelum impact review artifact lain.
+
+1. Section 3: hapus subsection Self-Control beserta seluruh isinya; hapus kalimat pertama subsection Governance Context Maintenance dan Synchronization Trigger ("GPT wajib mempertahankan governance context pada tingkat thread dan menggunakan kembali context yang memadai."). Pertahankan procedure, trigger, assessment, recovery, gate dan reporting.
+2. Section 3: ganti subsection Routing bahasa dengan exact payload:
+
+~~~~markdown
+### Routing bahasa
+
+Ketentuan bahasa dan gaya mengikuti Project Custom Instruction.
+
+- **Communication Language:** Interaction, Agent Instruction, Handoff, dan Session Report. Komunikasi Codex mengikuti Global `AGENTS.md` Codex sesuai boundary eksekusinya.
+- **Documentation Language:** governance, Workplan Set, Authoritative Documentation, Activity Journal, Concept, Contract, Roadmap, Milestone, serta laporan yang berfungsi sebagai dokumentasi project.
+
+Handoff dan Session Report tetap menggunakan Communication Language meskipun dipersist.
+~~~~
+
+3. Section 6: ganti paragraf pertama Semantic firewall untuk instruksi eksekusi dengan:
+
+Instruksi eksekusi kepada agent atau execution mode lain, termasuk Agent Instruction untuk `Technical Executor`, disusun melalui kompilasi execution delta. Governance-only terms menjadi filter internal GPT, kecuali istilah tersebut merupakan technical input exact yang diperlukan untuk execution.
+
+Pertahankan paragraf WorkNode dan leakage preflight.
+4. Section 7: ganti paragraf pengantar daftar kategori authorization dengan:
+
+Evaluasi coverage authorization dan separate approval gate terhadap kategori tindakan berikut:
+
+Pertahankan daftar dan mekanisme lainnya.
+5. Section 8: hapus paragraf "GPT dilarang melakukan direct invocation, direct transfer, atau perpindahan execution mode tanpa permintaan eksplisit dari user." Pertahankan seluruh ketentuan lainnya.
+6. Section 9: ganti seluruh section dengan:
+
+~~~~markdown
+## 9. Minimalisasi agent-hop
+
+- Penggunaan tools dalam execution mode yang sama tidak otomatis merupakan Agent-Hop.
+- Utamakan thread `Technical Executor` yang sama ketika context dan execution state masih valid.
+- Revalidation dilakukan apabila terdapat perubahan state, evidence baru, conflict, atau boundary material yang baru. Perpindahan session, agent, atau execution mode tidak dengan sendirinya mewajibkan pengulangan validation atau authorization yang masih valid.
+- Same-thread continuation membawa delta yang diperlukan, bukan mengulang seluruh context.
+
+Panjang instruction harus proporsional terhadap task dan risk.
+~~~~
+
+7. Section 10: hapus bullet "Artifact yang disampaikan untuk diteruskan kepada agent atau execution mode lain wajib mempertahankan isi dan boundary yang telah ditetapkan, tanpa penyisipan instruksi atau context di luar authorized scope."
+8. Section 16: hapus paragraf "Laporan wajib mencerminkan evidence aktual. Completion, acceptance, closure, dan keberhasilan validation tidak boleh dinyatakan tanpa dasar yang memadai."
+
+V2.2 tetap LOCKED. Activation Rule hasil simplifikasi dan V2.2 harus terkoordinasi agar standing behavior tidak hilang. Section 15 tetap dihapus; Section 16 tidak dinomori ulang. Mechanical diff, unintended delta, dan cross-artifact impact review masih pending. Tidak ada materialization, promotion, installation, journal mutation, atau perubahan main yang diotorisasi oleh checkpoint ini.
