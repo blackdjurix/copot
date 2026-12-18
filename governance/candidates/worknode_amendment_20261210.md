@@ -5199,3 +5199,62 @@ Mechanical verification telah selesai. Final reconciliation belum dapat dinyatak
 Next target: disposition user terhadap residual stop-condition wording, mechanical renumbering dan Date version, lalu exact corrective materialization dan read-back bila diotorisasi. Final acceptance, promotion, dan pemasangan Project Custom Instruction aktif tetap terpisah dari reconciliation; koordinasikan aktivasi V2.2 dan Rule agar standing behavior tidak hilang. Migrasi Activity Journal tetap membutuhkan authorization tersendiri.
 
 Scope persistence checkpoint ini hanya planning candidate; tidak mengubah governance artifacts, `main`, Project Custom Instruction aktif, atau Activity Journal. Candidate `NON-AUTHORITATIVE`; COPOT Development `ON HOLD`; COPOT Governance `ACTIVE`.
+
+
+### Residual Corrective Diff — user acceptance (18 Desember 2026 WIB)
+
+Status: `ACCEPTED & LOCKED — PLANNING ONLY; MATERIALIZATION PENDING`. User menerima exact wording Finding 1 dan Finding 2 pada interaction lanjutan Planning Reconciliation. Automatic renumbering mengikuti keputusan user sebelumnya. Baseline Rule blob `e62cbd22ed3dddc40a0d2002aef388fd781425a7`; Agent Instruction blob `1fb99aeca0165e3739c33049f160c849f877a0d3`.
+
+1. Rule — Section 16 lama (Section 15 baru)
+
+Before:
+~~~~text
+- next action bersifat destructive, irreversible, externally visible, atau separately gated;
+~~~~
+
+After:
+~~~~text
+- next action bersifat destructive, irreversible, externally visible, atau separately gated, tetapi belum tercakup dalam authorization yang valid atau approval gate yang berlaku belum terpenuhi;
+~~~~
+
+2. Agent Instruction — Stop conditions
+
+Before:
+~~~~text
+- action berikutnya bersifat destructive, irreversible, external, atau memiliki gate terpisah;
+~~~~
+
+After:
+~~~~text
+- action berikutnya bersifat destructive, irreversible, external, atau memiliki gate terpisah, tetapi belum tercakup dalam authorization yang valid atau approval gate yang berlaku belum terpenuhi;
+~~~~
+
+3. Rule — Section 9
+
+Before:
+~~~~text
+- Revalidation dilakukan apabila terdapat perubahan state, evidence baru, conflict, atau boundary material yang baru. Perpindahan session, agent, atau execution mode tidak dengan sendirinya mewajibkan pengulangan validation atau authorization yang masih valid.
+~~~~
+
+After:
+~~~~text
+- Revalidation dilakukan apabila validity hasil validation sebelumnya terdampak atau tidak lagi dapat dipastikan karena perubahan state, evidence baru, conflict, perubahan boundary, atau evidence yang tidak memadai. Perpindahan session, agent, atau execution mode tidak dengan sendirinya mewajibkan pengulangan validation atau authorization yang masih valid.
+~~~~
+
+4. Rule — automatic renumbering
+
+Before:
+~~~~text
+## 16. Reporting dan kondisi stop
+~~~~
+
+After:
+~~~~text
+## 15. Reporting dan kondisi stop
+~~~~
+
+Finding 1 menyelaraskan stop conditions dengan accepted authorization coverage dan approval gates tanpa menghapus gate atau mandatory safety. Finding 2 membatasi revalidation pada validity evidence aktual, bukan pengulangan yang tidak diperlukan; tidak menghapus mandatory synchronization. Penghapusan Section 15 lama tetap berlaku. Date version hanya diperbarui untuk Rule dan Agent Instruction saat corrective materialization, menggunakan timestamp WIB terverifikasi.
+
+Pre-write simulation: empat unique exact replacements (tiga pada Rule, satu pada Agent Instruction), inverse transformation identik dengan masing-masing baseline; date version belum dimodifikasi dalam simulasi. Registry, Handoff, dan exact Project Custom Instruction V2.2 tetap tanpa perubahan.
+
+Next: materialization Rule dan Agent Instruction setelah authorization, verifikasi exact read-back dan final consistency, kemudian Final Candidate Acceptance. Candidate tetap non-authoritative. Tidak ada perubahan governance candidate, main, Project Custom Instruction aktif, atau Activity Journal oleh checkpoint planning ini. Tidak ada future behavioral validation gate.
