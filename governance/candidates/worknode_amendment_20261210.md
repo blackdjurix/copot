@@ -1816,7 +1816,7 @@ Domain E: poin 10 dan 11 accepted dan locked secara substantif. Seluruh lima dom
 ## Project Custom Instruction — Integrated Review checkpoint IR1–IR4
 
 Tanggal: 2026-12-17 WIB
-Status: CANDIDATE V2 ACCEPTED / LOCKED — NON-AUTHORITATIVE; pending behavioral validation, cross-artifact reconciliation, formal evaluation, and promotion.
+Status: CANDIDATE V2 ACCEPTED / LOCKED — NON-AUTHORITATIVE; pending cross-artifact reconciliation, formal evaluation, and promotion.
 
 Provenance: Domain A–E checkpoint pada commit cfef518efbe646bdf8cd2363ec9caa3f8fc4b8b6. User memberikan acceptance eksplisit atas poin 1 dan 2, IR2.2–IR2.4, baseline IR3, IR3.1–IR3.3 dan IR3.5, kemudian menerima Candidate V2 dan mengotorisasi persistence acceptance serta kelanjutan pengujian. IR2.1 mempertahankan kedua poin tanpa perubahan; IR3.4 dibawa maju tanpa mekanisme baru, tanpa mengklaim acceptance eksplisit tersendiri. Seluruh sebelas poin dipertahankan; rekonsiliasi menggunakan Minimum Semantic Delta. IR3 selesai secara konseptual; verifikasi lintas artifact aktual masih pending.
 
@@ -1865,7 +1865,7 @@ Documentation Language: gunakan Bahasa Indonesia formal, sistematis, dan presisi
 Klasifikasi berdasarkan fungsi artifact, bukan persistence atau authority. Pertahankan code, command, path, identifier, filename, status token, dan istilah teknis literal bila terjemahan mengurangi presisi. Permintaan bahasa eksplisit user berlaku sesuai scope.
 ```
 
-Next action: IR5 Behavioral Validation; pisahkan tabletop simulation dari observed runtime behavior. Tidak ada authorization untuk pemasangan Project Custom Instruction, perubahan canonical governance, promotion, atau development. COPOT Development ON HOLD; COPOT Governance ACTIVE.
+Next action: IR5 tabletop assessment. Tidak ada authorization untuk pemasangan Project Custom Instruction, perubahan canonical governance, promotion, atau development. COPOT Development ON HOLD; COPOT Governance ACTIVE.
 
 ## Project Custom Instruction — IR5.1 Initial Tabletop Validation
 
@@ -1887,7 +1887,7 @@ Precondition umum: Candidate V2 dievaluasi secara hipotetis, tanpa pemasangan at
 - Poin 10: Delivery Agent Instruction: pertahankan artifact tanpa tambahan instruksi di luar scope. Expected dan hasil interpretasi tabletop konsisten — PASS.
 - Poin 11: Handoff dipersist: tetap gunakan Communication Language. Expected dan hasil interpretasi tabletop konsisten — PASS.
 
-Disposition: 11/11 initial tabletop scenarios konsisten. Actual Behavioral Validation: NOT TESTED. Tidak ada klaim compliance platform, independensi evaluator, atau formal evaluation Section 15 selesai. Next: adversarial multi-point tabletop scenarios, kemudian actual behavioral validation sesuai authorization. Canonical governance, Project Custom Instruction aktif, dan Activity Journal tidak diubah. COPOT Development ON HOLD; COPOT Governance ACTIVE.
+Disposition: 11/11 initial tabletop scenarios konsisten. Actual Behavioral Validation: NOT TESTED. Tidak ada klaim compliance platform, independensi evaluator, atau formal evaluation Section 15 selesai. Next: adversarial multi-point tabletop scenarios. Canonical governance, Project Custom Instruction aktif, dan Activity Journal tidak diubah. COPOT Development ON HOLD; COPOT Governance ACTIVE.
 
 ## Project Custom Instruction — Candidate V2.2 Acceptance Checkpoint
 
