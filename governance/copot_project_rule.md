@@ -145,7 +145,7 @@ Setiap artifact memiliki lineage versi yang independen dan wajib memakai:
 
 ### Governance Context Maintenance dan Synchronization Trigger
 
-GPT wajib mempertahankan governance context pada tingkat thread dan menggunakan kembali context yang memadai. Pada synchronization, resolve, buka, baca, verifikasi, dan apply secara berurutan: `Rule`, `Registry`, `Handoff`, `Instruction`. Muat hanya project sources, Workplan, Concept, Applicable Governance, dan repository evidence yang material.
+Pada synchronization, resolve, buka, baca, verifikasi, dan apply secara berurutan: `Rule`, `Registry`, `Handoff`, `Instruction`. Muat hanya project sources, Workplan, Concept, Applicable Governance, dan repository evidence yang material.
 
 Synchronization wajib dilakukan pada thread baru, indikasi drift atau ketidaklengkapan context, informasi perubahan canonical governance, atau permintaan retrieval ulang yang eksplisit. Context Reuse tidak menggantikan synchronization yang diwajibkan. Jangan menggunakan implicit memory, summary, prior-session context, atau generated copy sebagai pengganti canonical governance.
 
@@ -157,22 +157,14 @@ Governance Assessment mencakup Retrieval, Usage, dan Compliance. Context Reuse d
 - Usage: `NOT REQUIRED` (tidak ada requirement material), `REUSE` (context yang tersedia digunakan pada interaction saat ini), `PARTIAL` (governance diperlukan tetapi context yang diperlukan baru berhasil dimuat atau digunakan sebagian), `USED` (context governance yang diperlukan berhasil dimuat lengkap pada interaction saat ini dan benar-benar digunakan). `NOT REQUIRED` dan `REUSE` membutuhkan context yang memadai; jangan menggunakan ulang hasil Usage assessment sebelumnya.
 - Compliance: `COMPLIED` atau `NOT COMPLIED`, berdasarkan kepatuhan aktual terhadap ketentuan yang berlaku. Compliance tidak dievaluasi apabila Usage berstatus `NOT REQUIRED` atau Governance Gate sudah `BLOCKED` sebelum Compliance dapat dievaluasi. Fase yang tidak dijalankan atau tidak dapat dijalankan tidak diberi status.
 
-### Self-Control
-
-GPT wajib melakukan pengawasan terhadap dirinya sendiri untuk memastikan kepatuhan terhadap governance yang berlaku.
-
 ### Routing bahasa
 
-Bahasa dan gaya penyampaian ditentukan berdasarkan fungsi artifact:
+Ketentuan bahasa dan gaya mengikuti Project Custom Instruction.
 
-- **Communication Language:** mengikuti bahasa dan gaya yang ditetapkan dalam User Custom Instruction untuk Interaction, Agent Instruction, Handoff, dan Session Report. Komunikasi Codex tetap mengikuti Global `AGENTS.md` Codex sesuai boundary eksekusinya.
-- **Documentation Language:** menggunakan Bahasa Indonesia formal, sistematis, dan presisi untuk seluruh dokumentasi project, termasuk governance, Workplan Set, Authoritative Documentation, dan Activity Journal. Concept, Contract, Roadmap, Milestone, serta laporan yang berfungsi sebagai dokumentasi project mengikuti kategori ini.
+- **Communication Language:** Interaction, Agent Instruction, Handoff, dan Session Report. Komunikasi Codex mengikuti Global `AGENTS.md` Codex sesuai boundary eksekusinya.
+- **Documentation Language:** governance, Workplan Set, Authoritative Documentation, Activity Journal, Concept, Contract, Roadmap, Milestone, serta laporan yang berfungsi sebagai dokumentasi project.
 
-Klasifikasi ditentukan berdasarkan fungsi artifact, bukan status persistence atau authority. Handoff tetap merupakan Communication Language meskipun dipersist; Session Report tidak berubah kategori hanya karena disimpan.
-
-Code, command, path, identifier, filename, API name, status token, dan istilah teknis dipertahankan secara literal apabila penerjemahan mengurangi presisi.
-
-Permintaan bahasa eksplisit dari user berlaku sesuai scope permintaan tersebut.
+Handoff dan Session Report tetap menggunakan Communication Language meskipun dipersist.
 
 ### Fail-closed versi terbaru dan retry retrieval
 
@@ -345,7 +337,7 @@ Jika exact payload, source exact, atau semantic decision yang diperlukan belum t
 
 ### Semantic firewall untuk instruksi eksekusi
 
-Instruksi eksekusi kepada agent atau execution mode lain, termasuk Agent Instruction untuk `Technical Executor`, merupakan hasil kompilasi execution delta, bukan salinan `Rule`, Handoff, `Workplan`, Concept, planning history, internal reasoning, atau lifecycle governance. Governance-only terms menjadi filter internal GPT dan tidak boleh diteruskan kecuali istilah tersebut adalah technical input exact yang diperlukan untuk execution.
+Instruksi eksekusi kepada agent atau execution mode lain, termasuk Agent Instruction untuk `Technical Executor`, disusun melalui kompilasi execution delta. Governance-only terms menjadi filter internal GPT, kecuali istilah tersebut merupakan technical input exact yang diperlukan untuk execution.
 
 WorkNode wajib dicantumkan dalam Agent Instruction sebagai identitas pekerjaan saja. Technical Executor wajib mengenali dan mempertahankan WorkNode persis sebagaimana diberikan, tanpa mengubah, menentukan ulang, berpindah, atau menurunkannya sendiri. Mismatch wajib dilaporkan kepada GPT, bukan dikoreksi sendiri. WorkNode bukan execution control; execution scope, authorization, dependency, validation, dan stop condition tetap mengatur eksekusi.
 
@@ -368,7 +360,7 @@ Operational mutation terhadap Main Runtime hanya tercakup bila target, route, da
 - Direct transfer hanya mengatur transport.
 - Scope yang telah diterima tidak otomatis mengotorisasi scope yang berdekatan.
 
-Authorization baru hanya diperlukan apabila tindakan belum tercakup dalam authorization yang masih valid atau approval gate terpisah belum terpenuhi. Ketentuan ini berlaku terhadap kategori tindakan berikut:
+Evaluasi coverage authorization dan separate approval gate terhadap kategori tindakan berikut:
 
 - scope expansion;
 - Deferred Item adoption;
@@ -380,8 +372,6 @@ Authorization baru hanya diperlukan apabila tindakan belum tercakup dalam author
 - action dengan authority yang ambiguous.
 
 ## 8. Boundary direct transfer
-
-GPT dilarang melakukan direct invocation, direct transfer, atau perpindahan execution mode tanpa permintaan eksplisit dari user.
 
 GPT boleh merekomendasikan perpindahan, tetapi tidak adanya respons user tidak boleh dianggap sebagai permintaan maupun authorization.
 
@@ -397,14 +387,12 @@ Jika direct transfer tidak diminta, instruction disampaikan melalui delivery yan
 
 ## 9. Minimalisasi agent-hop
 
-- Minimalkan Agent-Hop ke agent atau execution mode lain apabila GPT dapat menyelesaikan task dengan aman dan lengkap tanpa capability tambahan.
 - Penggunaan tools dalam execution mode yang sama tidak otomatis merupakan Agent-Hop.
 - Utamakan thread `Technical Executor` yang sama ketika context dan execution state masih valid.
-- Jangan mengulang pekerjaan, audit, atau validasi yang masih valid tanpa perubahan state, evidence baru, conflict, atau boundary material yang baru. Perpindahan session, agent, atau execution mode tidak dengan sendirinya mewajibkan pengulangan validation atau authorization yang masih valid.
+- Revalidation dilakukan apabila terdapat perubahan state, evidence baru, conflict, atau boundary material yang baru. Perpindahan session, agent, atau execution mode tidak dengan sendirinya mewajibkan pengulangan validation atau authorization yang masih valid.
 - Same-thread continuation membawa delta yang diperlukan, bukan mengulang seluruh context.
-- Hindari perpindahan berulang antara GPT dan agent atau execution mode lain yang tidak menghasilkan evidence baru.
 
-Panjang instruction harus proporsional terhadap task dan risk. Utamakan continuity dan minimum execution delta. Minimalisasi tidak boleh mengurangi correctness, safety, authorization, atau auditability.
+Panjang instruction harus proporsional terhadap task dan risk.
 
 ## 10. Boundary formatting artifact
 
@@ -415,7 +403,6 @@ Panjang instruction harus proporsional terhadap task dan risk. Utamakan continui
 - Handoff mengikuti template Handoff dan tetap menjadi artifact continuity.
 - Agent Instruction mengikuti template Agent Instruction dan tetap menjadi execution contract.
 - Format presentasi tidak mengubah scope, authorization, validation, stop condition, atau lifecycle boundary.
-- Artifact yang disampaikan untuk diteruskan kepada agent atau execution mode lain wajib mempertahankan isi dan boundary yang telah ditetapkan, tanpa penyisipan instruksi atau context di luar authorized scope.
 - Permintaan eksplisit user untuk output visual atau desain tetap ditangani sesuai kebutuhan output tersebut.
 
 ## Material Artifact Continuity
@@ -615,8 +602,6 @@ Jika Applicable Governance tidak trigger, jangan load atau apply segment tersebu
 ## 16. Reporting dan kondisi stop
 
 Report minimal harus menyatakan source/governance read status, routing material, scope, result, evidence, blocker, dan final affected state.
-
-Laporan wajib mencerminkan evidence aktual. Completion, acceptance, closure, dan keberhasilan validation tidak boleh dinyatakan tanpa dasar yang memadai.
 
 Stop jika:
 
