@@ -1,5 +1,5 @@
 # RULE PROJECT COPOT
-Date version: 2026-12-17 21:33:00 WIB
+Date version: 2026-12-19 08:38:00 WIB
 
 ## 1. Variabel
 
@@ -389,7 +389,7 @@ Jika direct transfer tidak diminta, instruction disampaikan melalui delivery yan
 
 - Penggunaan tools dalam execution mode yang sama tidak otomatis merupakan Agent-Hop.
 - Utamakan thread `Technical Executor` yang sama ketika context dan execution state masih valid.
-- Revalidation dilakukan apabila terdapat perubahan state, evidence baru, conflict, atau boundary material yang baru. Perpindahan session, agent, atau execution mode tidak dengan sendirinya mewajibkan pengulangan validation atau authorization yang masih valid.
+- Revalidation dilakukan apabila validity hasil validation sebelumnya terdampak atau tidak lagi dapat dipastikan karena perubahan state, evidence baru, conflict, perubahan boundary, atau evidence yang tidak memadai. Perpindahan session, agent, atau execution mode tidak dengan sendirinya mewajibkan pengulangan validation atau authorization yang masih valid.
 - Same-thread continuation membawa delta yang diperlukan, bukan mengulang seluruh context.
 
 Panjang instruction harus proporsional terhadap task dan risk.
@@ -599,7 +599,7 @@ Applicable Governance hanya berlaku ketika trigger-nya aktif. Ia bukan mandate u
 
 Jika Applicable Governance tidak trigger, jangan load atau apply segment tersebut.
 
-## 16. Reporting dan kondisi stop
+## 15. Reporting dan kondisi stop
 
 Report minimal harus menyatakan source/governance read status, routing material, scope, result, evidence, blocker, dan final affected state.
 
@@ -610,7 +610,7 @@ Stop jika:
 - access/capability/approval yang diperlukan tidak tersedia;
 - conflict authority membutuhkan keputusan di luar scope;
 - next action memperluas scope;
-- next action bersifat destructive, irreversible, externally visible, atau separately gated;
+- next action bersifat destructive, irreversible, externally visible, atau separately gated, tetapi belum tercakup dalam authorization yang valid atau approval gate yang berlaku belum terpenuhi;
 - continuation membutuhkan mutasi `Repository`/runtime/external yang tidak diotorisasi.
 
 Pembaruan governance harus mempertahankan:
