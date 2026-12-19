@@ -1,5 +1,5 @@
 # AGENT INSTRUCTION TEMPLATE
-Date version: 2026-12-17 21:33:00 WIB
+Date version: 2026-12-19 08:38:00 WIB
 
 ## Purpose
 
@@ -413,7 +413,7 @@ Berhenti dan laporkan bila:
 - starting state drift terdeteksi;
 - access, capability, dependency, atau approval yang dibutuhkan tidak tersedia;
 - sebuah finding membutuhkan scope expansion;
-- action berikutnya bersifat destructive, irreversible, external, atau memiliki gate terpisah;
+- action berikutnya bersifat destructive, irreversible, external, atau memiliki gate terpisah, tetapi belum tercakup dalam authorization yang valid atau approval gate yang berlaku belum terpenuhi;
 - kelanjutan pekerjaan akan mengubah Work Unit berdekatan, boundary `Project`, atau artifact yang tidak terkait.
 
 ## Continuation
