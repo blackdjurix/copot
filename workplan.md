@@ -62,7 +62,7 @@ Current durable planning state:
   Existing Modules test assertion/source-shape mismatch was reproduced at
   pre-WU5 baseline `14a2ff73f7fcc8143a9feabb4a3410dd284e7cf5` and
   current WU5 baseline, and is retained as separate pre-existing test debt.
-  Seven-Tab WU6 is now dependency-eligible but NOT STARTED / NOT ACCEPTED.
+  Seven-Tab WU6: BLOCKED — HARD DEPENDENCY ON PACKAGE LIFECYCLE REFINEMENT CLOSURE / NOT ACCEPTED.
   Specific legacy runtimes still require per-instance proof and separate
   reconciliation authorization.
 - Package Lifecycle Forward-Update Bootstrap Authority Reconciliation:
@@ -1010,15 +1010,112 @@ The current planned pre-v0.14.0 path is ordered by hard dependency:
 1. Database Lifecycle — Adoption Compatibility Reconciliation;
 2. Seven-Tab Site Settings Completion & Hardening;
 3. Installer Refinement I — Webcore & Adoption Integration;
-4. Bundled Module Refinement; and
-5. Installer Refinement II — Bundled Module Installation Integration.
+4. Bundled Module Refinement;
+5. Installer Refinement II — Bundled Module Installation Integration; and
+6. Package Lifecycle Refinement (WS6, identifier lokal paket rencana).
+
+Penomoran paket rencana bukan identifier global Workstream. Closure Package
+Lifecycle Refinement merupakan hard dependency Seven-Tab WU6; execution
+sequence mengikuti dependency tersebut, bukan nomor urut.
 
 These are high-level planning identities and dependency relationships only.
 The Database Adoption reconciliation topology is materialized as six planning
 Work Units above; no Work Unit is implementation-authorized by this entry.
-Completion of all five steps contributes to the intended path toward final
+Completion of all six planning identities contributes to the intended path toward final
 v0.14.0 readiness, while formal release closure remains later, separate, and
 unauthorized here.
+
+### Package Lifecycle Refinement
+
+**Development Placement:** Post-M3
+
+**WorkNode:** `Post-M3 / Package Lifecycle Refinement`
+
+**Class:** INDEPENDENT WORKSTREAM
+
+**Status:** USER-ACCEPTED DECOMPOSITION / DEVELOPMENT ON HOLD / WORKSTREAM CONTRACT PENDING
+
+#### Tujuan
+
+Menyelesaikan refinement Package Lifecycle sebagai kapabilitas Webcore yang konsisten, aman, dapat diverifikasi, dan memenuhi kebutuhan operasional serta ketentuan kontraktual yang berlaku.
+
+#### Batas Kapabilitas
+
+- Package Lifecycle merupakan satu kapabilitas. Identitas V1, V2, dan V3 dipertahankan sebagai referensi historis dan teknis, bukan sebagai kapabilitas yang terpisah.
+- Maintenance Guard dan Backup & Recovery merupakan kapabilitas Webcore yang independen dan dapat dikonsumsi oleh Package Lifecycle maupun komponen lain.
+- Alternative C merupakan strategi penyelesaian development, bukan unit dekomposisi struktural.
+- Seluruh acceptance historis dan kualifikasi evidence tetap berlaku sesuai batas masing-masing.
+
+#### Dekomposisi Work Unit
+
+**WU1 — Lifecycle Foundation Refinement**
+
+Mencakup refinement fondasi Package Lifecycle, canonical execution, committed-state authority, dan disposition terhadap residual legacy dependency.
+
+Baseline: Package Lifecycle Foundation dan Adaptive Package Lifecycle yang telah diterima.
+
+Status: PARTIAL — ACCEPTED HISTORICAL BASELINE.
+
+**WU2 — Operational Protection & Recovery Integration**
+
+Mencakup integrasi Package Lifecycle dengan Maintenance Guard dan Backup & Recovery, termasuk installation-scoped protection, operation-bound recovery, dan rollback.
+
+Baseline: accepted protection dan recovery integration evidence, termasuk evidence dari Alternative C.
+
+Status: PARTIAL — ACCEPTED HISTORICAL BASELINE.
+
+**WU3 — Component Lifecycle Operations**
+
+Mencakup operasi lifecycle terhadap file, kumpulan file, komponen, database, serta operasi gabungan filesystem dan database sesuai kebutuhan aktual.
+
+Baseline: accepted C1 dan C2 dengan kualifikasi evidence masing-masing.
+
+C3-A merupakan continuity pekerjaan component lifecycle integration dengan acceptance yang belum lengkap.
+
+Status: PARTIAL.
+
+**WU4 — Operational Reliability & Compatibility**
+
+Mencakup reliability, interruption handling, retry, concurrency, isolation, compatibility, dan operational safety sesuai kebutuhan aktual.
+
+Existing accepted evidence tetap berlaku.
+
+C3-B self-update tetap DEFERRED. Existing architectural planning dan technical evidence dipertahankan tanpa adopsi otomatis ke remaining implementation scope.
+
+Status: PARTIAL — SCOPE RECONCILIATION REQUIRED.
+
+**WU5 — Acceptance & Closure**
+
+Mencakup integrated acceptance, disposition terhadap residual legacy dependency, normative reconciliation, Controlled Contract Breach resolution, dan formal Workstream closure.
+
+Status: PENDING.
+
+#### Hubungan Antar-Workstream
+
+Package Lifecycle Refinement dan Seven-Tab Site Settings Completion & Hardening merupakan Workstream yang sejajar dalam development placement Post-M3, di luar MR dan MT.
+
+Seven-Tab WU6 memiliki hard dependency terhadap formal closure Package Lifecycle Refinement.
+
+Penempatan dalam paket rencana Pre-v0.14.0 tidak mengubah identitas hierarkis Workstream. WS6 merupakan identifier lokal paket rencana, bukan identifier global.
+
+#### Development Sequence
+
+1. Structural reconciliation dan canonical planning persistence.
+2. Penyusunan, technical review, acceptance, dan promotion Package Lifecycle Refinement Workstream Contract.
+3. Evaluasi breached contracts, unpromoted contracts, dan authoritative contracts yang terdampak.
+4. Rekonsiliasi normative requirements dan disposition Controlled Contract Breach.
+5. Development reopening berdasarkan keputusan eksplisit user.
+6. Penyelesaian remaining development dan formal Workstream closure.
+
+Controlled Contract Breach tetap ACTIVE / OPEN sampai disposition yang relevan ditetapkan secara sah.
+
+Existing sequencing normative reconciliation harus dievaluasi dalam Contract Reconciliation. Entry ini tidak dengan sendirinya mengubah normative authority atau memberikan implementation authorization.
+
+#### Provenance
+
+Keputusan structural reconciliation dan development hold tercatat dalam `docs/devlog.csv`, commit `114d0b6466843c99cb6d720df7d493a1e6d23cb9`.
+
+Historical Workplan, Concept, Contract, Activity Journal, dan technical evidence tetap dipertahankan sesuai provenance masing-masing.
 
 ### Installer Refinement I — Webcore & Adoption Integration
 Class: FUTURE INSTALLER REFINEMENT / PLATFORM INTEGRATION
