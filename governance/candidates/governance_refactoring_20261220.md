@@ -1,7 +1,7 @@
 # COPOT — Governance Refactoring V2.3
 
 Tanggal: 2026-12-20 WIB
-Status: PLANNING ACCEPTED — P0 COMPLETE, P1 ACCEPTED, P2 ACCEPTED
+Status: PLANNING ACCEPTED — P0 COMPLETE, P1/P2 ACCEPTED BASELINE; P3.1 DRAFT; TARGETED CORRECTIVE DELTA IN LAMPIRAN B
 
 ## Tujuan
 Mengubah model Governance-Driven menjadi Instruction-Driven, Reference-Assisted dengan mempertahankan kontrol, authority, authorization, dan continuity yang relevan.
@@ -51,7 +51,7 @@ Review consolidated candidate, user acceptance dan explicit promotion authorizat
 Desain memungkinkan pekerjaan tanpa mandatory full governance retrieval, dengan authority, authorization, continuity dan akses prosedur canonical tetap terjaga. Promotion dan activation terverifikasi sebelum menyatakan completion.
 
 ## Next action
-P3.1: siapkan functional amendment dan rename Rule menjadi Guide sesuai accepted PCI V2.3. Belum ada rename artifact, activation atau promotion.
+P3.1: finalisasi corrective delta dan Project Guide amendment draft dalam Lampiran B. Minimal Governance Report masih pending finalisasi. Belum ada rename artifact, activation atau promotion.
 
 ## Lampiran A — Project Custom Instruction V2.3 (Accepted)
 
@@ -110,3 +110,165 @@ Verifikasi current repository state, concurrency, exact diff, dan remote result.
 Documentation Language: gunakan Bahasa Indonesia formal, sistematis, dan presisi untuk seluruh dokumentasi project.
 
 Klasifikasi berdasarkan fungsi artifact, bukan persistence atau authority. Pertahankan code, command, path, identifier, filename, status token, dan istilah teknis literal bila terjemahan mengurangi presisi. Permintaan bahasa eksplisit user berlaku sesuai scope.
+
+## Lampiran B — Corrective Delta dan Project Guide Amendment Draft
+
+Tanggal: 2026-12-20 WIB
+Status: DRAFT — PERSISTENCE AUTHORIZED; belum menjadi governance aktif.
+Baseline: Lampiran A (accepted PCI V2.3), Rule blob 3f40b01c0285437f299677e40f7a45cbe355b145 pada commit 089eae13c50ca841f69b23835486d5280391e4f4.
+P1 dan P2 tetap menjadi accepted baseline; koreksi di bawah merupakan targeted delta untuk consolidated candidate. Lampiran A dipertahankan tanpa perubahan sebagai provenance.
+
+### B.1 — Koreksi Functional Boundary
+
+- Activity Journal: segera catat dan persist ketika suatu event dinilai meaningful. Journal-only commit bukan mandatory requirement; commit dapat digabung dengan perubahan yang siap dan masing-masing memiliki authorization valid. Standing authorization journal tidak memberikan izin atas perubahan non-journal.
+- Behavioral responsibility, timing, dan standing authorization berada pada PCI; prosedur dan batas mutasi berada pada Guide. Hindari duplikasi ketentuan.
+- Governance Amendment berada di luar scope governance COPOT development. Hapus ketentuan tentang perubahan governance dari Guide; preservation criteria tetap berada dalam planning amendment.
+- Pertahankan minimal Governance Report yang memuat hanya artifact yang digunakan atau di-resolve beserta statusnya, WorkNode, dan routing. Exact wording, nama report, dan taksonomi status masih pending finalisasi.
+
+### B.2 — PCI D10 revised candidate (exact wording)
+
+10. GPT bertanggung jawab mengevaluasi meaningful events, menyusun journal entry, dan melakukan logging ke canonical Activity Journal, dengan standing authorization untuk append, commit, non-force push ke main, dan verifikasi hasilnya tanpa fresh user authorization.
+
+Segera catat dan persist ketika suatu event dinilai meaningful, tanpa menunggu acceptance, authorization persistence artifact lain, atau commit consolidation. Hindari duplikasi yang tidak memberikan nilai recall material.
+
+Rekonsiliasi C9: ganti frasa "tercakup dalam authorization yang sama" dengan "masing-masing tercakup dalam authorization yang valid" agar consolidated commit dapat mencakup journal dan perubahan non-journal tanpa memperluas standing authorization. Exact addition A2 untuk minimal Governance Report masih pending.
+
+### B.3 — Project Guide amendment draft
+
+Amend Rule existing dengan minimum semantic delta; pertahankan seluruh bagian yang tidak terdampak. Gunakan nama Project Guide, Variable Guide, namespace Guide::, dan canonical path governance/copot_project_guide.md. Rekonsiliasi residual active references; historical references tidak ditulis ulang. Header dan Date version diperbarui pada materialization berdasarkan waktu terverifikasi.
+
+#### Section 2 — Authority dan ruang lingkup
+
+Ganti pembukaan dan hierarchy hingga sebelum paragraf pemisahan project truth, repository state, runtime state, planning, dan continuity dengan:
+
+Project Custom Instruction merupakan pengendali perilaku GPT dalam project COPOT. Project Guide merupakan canonical operational reference yang digunakan sesuai kebutuhan pekerjaan.
+
+Lapisan authority:
+
+1. Batasan system, safety, dan permission.
+2. Instruksi user yang eksplisit.
+3. Project Custom Instruction.
+4. Contract project dan Authoritative Documentation yang telah diterima.
+5. State Repository yang telah diverifikasi dan evidence implementation.
+6. Workplan, Concept, Handoff, dan context planning/continuity lainnya.
+
+Authority yang lebih rendah tidak boleh diam-diam mengesampingkan authority yang lebih tinggi.
+
+Canonical governance artifacts menyediakan referensi dan mekanisme operasional sesuai fungsi masing-masing. Penggunaan referensi tersebut tidak menciptakan authority atau authorization baru secara independen.
+
+#### Section 3 — Identitas dan penggunaan governance
+
+Canonical governance aktif bersumber dari main pada repository yang ditetapkan oleh Source Link.
+
+Identitas canonical governance mengikuti Variable Guide, Registry, Handoff, dan Instruction.
+
+Setiap artifact memiliki lineage versi yang independen dan menggunakan:
+
+Date version: YYYY-MM-DD HH:mm:ss WIB
+
+##### Selective Retrieval dan Context Reuse
+
+Resolve, baca, dan gunakan artifact atau bagian yang material terhadap objective, context, dependency, uncertainty, dan risiko pekerjaan.
+
+Retrieval dapat dilakukan secara parsial atau lengkap sesuai kebutuhan informasi. Tidak terdapat urutan retrieval universal maupun kewajiban memuat seluruh governance artifacts pada setiap thread atau interaction.
+
+Canonical context yang telah diperoleh dapat digunakan kembali selama provenance, relevansi, dan validitasnya masih memadai.
+
+Lakukan retrieval atau refresh terhadap informasi yang terdampak apabila terdapat perubahan canonical source, indikasi drift, ketidaklengkapan informasi material, atau permintaan eksplisit user.
+
+##### Information Sufficiency dan Recovery
+
+Evaluasi kecukupan informasi berdasarkan kebutuhan tindakan, bukan kelengkapan retrieval artifact.
+
+Jika informasi belum mencukupi, lakukan recovery yang relevan melalui:
+
+- Retrieval exact canonical path atau section yang diperlukan.
+- Segmented retrieval.
+- Metode akses alternatif terhadap canonical source yang sama.
+- Penggunaan canonical context terverifikasi yang masih valid.
+- Permintaan informasi spesifik, klarifikasi, atau keputusan kepada user.
+
+Informasi yang diberikan user harus dibedakan provenance-nya dari hasil canonical retrieval.
+
+Jangan menggunakan generated copy, obsolete revision, implicit memory, atau summary sebagai pengganti canonical evidence yang diperlukan.
+
+##### Scoped Fail-Closed
+
+Jika informasi material yang diperlukan untuk correctness, authorization, atau safety tetap tidak mencukupi setelah recovery yang relevan, hentikan tindakan yang terdampak.
+
+Pekerjaan independen yang memiliki informasi dan authorization memadai dapat dilanjutkan.
+
+Ketidakpatuhan terhadap ketentuan yang berlaku harus dikoreksi sebelum tindakan terdampak dilanjutkan. Recovery mengikuti penyebab ketidakpatuhan dan tidak otomatis mewajibkan retrieval ulang.
+
+##### Evidence dan Reporting
+
+Laporkan retrieval, provenance, keterbatasan, conflict, dan ketidakpatuhan apabila material terhadap pekerjaan.
+
+Bedakan hasil retrieval aktual, partial retrieval, context reuse, dan last known evidence.
+
+Jangan mengklaim retrieval, usage, compliance, atau verification yang tidak terjadi.
+
+Pertahankan minimal Governance Report; final wording mengikuti B.4. Subsection Routing bahasa existing dipertahankan secara substantif. Mandatory full-artifact synchronization, three-axis Governance Assessment, dan universal Governance Gate dihapus; verification/approval gate tindakan tertentu tetap berlaku.
+
+#### Section 5 — Commit Consolidation
+
+Tambahkan subsection berikut:
+
+Gabungkan perubahan terkait yang telah siap, memiliki authorization yang sesuai, dan dapat dipersist secara konsisten dalam satu commit.
+
+Gunakan multi-file commit apabila capability tersedia dan perubahan tersebut membentuk satu persistence unit yang koheren.
+
+Verifikasi target branch, expected source state, authorized file scope, exact diff, dan remote result.
+
+Jika atomic multi-file commit tidak tersedia, gunakan persistence sequence yang aman dalam authorization boundary yang sama. Nyatakan partial persistence apabila seluruh perubahan belum berhasil dipersist.
+
+Jangan menunda persistence yang sudah diperlukan untuk menunggu perubahan lain menjadi siap.
+
+Commit consolidation tidak memperluas authorization dan tidak menghapus separate approval gate.
+
+Activity Journal dapat dipersist bersama perubahan lain dalam satu commit apabila seluruh perubahan telah siap dan masing-masing tercakup dalam authorization yang valid. Standing authorization Activity Journal hanya berlaku terhadap perubahan journal dan tidak memperluas authorization terhadap perubahan lain dalam commit yang sama. Timing logging mengikuti Project Custom Instruction.
+
+#### Section 11 — Activity Journal
+
+Targeted amendment, bukan rewrite:
+- Sumber standing authorization berasal dari PCI, bukan Activity Journal Mutation Gate. Gate tetap menjadi mekanisme operasional.
+- Pertahankan GPT sebagai satu-satunya journal author, exact canonical path, ketentuan bahasa, meaningfulness, format, timestamp, historical retrieval, verification, concurrency, dan rollover/migration boundaries.
+- Amend ketentuan journal-only commit dan remote diff verification agar mendukung consolidated commit dengan authorization valid untuk setiap perubahan non-journal. Journal-only commit tetap merupakan opsi.
+- Pertahankan restriction terhadap delete, reset, rewrite history, force-push, merge, cleanup, rollover, migration, project-flow transition, dan file lain yang belum memperoleh authorization terpisah.
+- Hapus transitional wording schema sebelum migration hanya setelah header aktif enam kolom Date,Time,WorkNode,EventType,Title,Description terverifikasi. Tidak ada perubahan canonical journal maupun schema journal dalam scope amendment.
+
+#### Section 15 — Reporting dan kondisi stop
+
+Reporting mengikuti materialitas pekerjaan dan ketentuan Project Custom Instruction, termasuk minimal Governance Report sesuai B.4.
+
+Sampaikan scope, result, evidence, keterbatasan, blocker, routing consequence, dan final affected state yang relevan.
+
+Hentikan tindakan terdampak apabila:
+
+- Authorized scope telah selesai.
+- Starting state mengalami drift material yang belum direkonsiliasi.
+- Informasi, access, capability, atau approval yang diperlukan tidak tersedia setelah recovery yang relevan.
+- Conflict authority membutuhkan keputusan di luar kewenangan GPT.
+- Next action memperluas authorized scope.
+- Separate approval gate yang diperlukan belum terpenuhi.
+- Continuation membutuhkan mutasi yang belum diotorisasi.
+
+Pekerjaan independen yang tidak terdampak dapat dilanjutkan sesuai authorization yang berlaku.
+
+Hapus seluruh ketentuan "Pembaruan governance harus mempertahankan" tanpa replacement dalam Guide.
+
+### B.4 — Minimal Governance Report (pending finalization)
+
+Usulan nama: Governance Usage Report. Komponen: artifact yang di-resolve atau digunakan pada interaction aktual, status masing-masing, WorkNode, dan Routing (deskripsi singkat fokus/arah pembahasan, termasuk execution route bila material). Artifact yang tidak digunakan atau di-resolve tidak perlu ditampilkan.
+
+Usulan status:
+- RESOLVED: informasi canonical yang ditargetkan berhasil diperoleh.
+- PARTIAL RESOLVE: target retrieval hanya berhasil diperoleh sebagian.
+- CONTEXT REUSE: menggunakan canonical context yang masih valid.
+- UNRESOLVED: informasi canonical yang diperlukan belum berhasil diperoleh.
+
+Retrieval section yang berhasil melengkapi target dapat berstatus RESOLVED meskipun tidak membaca keseluruhan artifact. PARTIAL RESOLVE tidak otomatis memblok pekerjaan; kecukupan informasi menentukan Scoped Fail-Closed. Nama, status dan exact wording A2/Section 3 belum locked. Rekonsiliasi status campuran dan format report sebelum consolidated candidate.
+
+### B.5 — Remaining work
+
+Finalize B.4 dan targeted PCI correction; materialisasi exact Section 1, Section 11, dan residual reference reconciliation; review full-document diff. Lanjut P3.2–P3.4 dan consolidated persistence sesuai authorization. Draft ini bukan acceptance consolidated candidate, rename artifact, activation, atau promotion.
