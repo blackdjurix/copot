@@ -1033,62 +1033,96 @@ unauthorized here.
 
 **Class:** INDEPENDENT WORKSTREAM
 
-**Status:** USER-ACCEPTED DECOMPOSITION / DEVELOPMENT ON HOLD / WORKSTREAM CONTRACT PENDING
+**Status:** USER-ACCEPTED CONCEPTUAL DIRECTION / DEVELOPMENT ON HOLD / RECONCILIATION PENDING / WORKSTREAM CONTRACT PENDING
 
 #### Tujuan
 
-Menyelesaikan refinement Package Lifecycle sebagai kapabilitas Webcore yang konsisten, aman, dapat diverifikasi, dan memenuhi kebutuhan operasional serta ketentuan kontraktual yang berlaku.
+Menyelesaikan refinement Package Lifecycle berdasarkan arsitektur yang telah disederhanakan untuk menghasilkan kapabilitas Webcore yang operasional, aman, konsisten, dan dapat diverifikasi.
+
+#### Architectural Baseline
+
+Package Lifecycle Simplification merupakan primary architectural baseline.
+
+Adaptive Package Lifecycle merupakan historical lineage dan supporting semantic reference. Accepted capabilities dan evidence dipertahankan sesuai relevansi terhadap arsitektur aktif.
+
+Package Lifecycle merupakan satu kapabilitas. V1 dan V2 tidak lagi menjadi arah development aktif. Identitas historis dan teknis V1, V2, dan V3 tetap dipertahankan sesuai provenance masing-masing.
 
 #### Batas Kapabilitas
 
-- Package Lifecycle merupakan satu kapabilitas. Identitas V1, V2, dan V3 dipertahankan sebagai referensi historis dan teknis, bukan sebagai kapabilitas yang terpisah.
-- Maintenance Guard dan Backup & Recovery merupakan kapabilitas Webcore yang independen dan dapat dikonsumsi oleh Package Lifecycle maupun komponen lain.
-- Alternative C merupakan strategi penyelesaian development, bukan unit dekomposisi struktural.
-- Seluruh acceptance historis dan kualifikasi evidence tetap berlaku sesuai batas masing-masing.
+- Maintenance Guard dan Backup & Recovery merupakan kapabilitas Webcore independen yang telah terbentuk sebelum Package Lifecycle Simplification.
+- Package Lifecycle mengonsumsi kapabilitas pendukung sesuai kebutuhan operasi aktual tanpa mengambil alih ownership.
+- Alternative C merupakan historical development strategy, bukan WorkNode.
+- Seluruh acceptance historis dan kualifikasi evidence tetap berlaku.
+- Physical legacy retirement dan normative reconciliation tetap mengikuti authorization dan acceptance gate yang berlaku.
 
 #### Dekomposisi Work Unit
 
 **WU1 — Lifecycle Foundation Refinement**
 
-Mencakup refinement fondasi Package Lifecycle, canonical execution, committed-state authority, dan disposition terhadap residual legacy dependency.
+Mencakup refinement fondasi Package Lifecycle, canonical execution, committed-state authority, package semantics, dan disposition terhadap residual legacy dependency.
 
-Baseline: Package Lifecycle Foundation dan Adaptive Package Lifecycle yang telah diterima.
+Historical File Cycle Preparation yang sebelumnya menggunakan identifier C0 menjadi bagian dari accepted foundation evidence.
 
 Status: PARTIAL — ACCEPTED HISTORICAL BASELINE.
 
 **WU2 — Operational Protection & Recovery Integration**
 
-Mencakup integrasi Package Lifecycle dengan Maintenance Guard dan Backup & Recovery, termasuk installation-scoped protection, operation-bound recovery, dan rollback.
+Mencakup integrasi Maintenance Guard dan Backup & Recovery, installation-scoped protection, operation-bound recovery, rollback, dan safe release.
 
-Baseline: accepted protection dan recovery integration evidence, termasuk evidence dari Alternative C.
+Existing protection dan recovery evidence dipertahankan. Rekonsiliasi Concept dan Contract kapabilitas pendukung dilakukan secara independen.
 
 Status: PARTIAL — ACCEPTED HISTORICAL BASELINE.
 
 **WU3 — Component Lifecycle Operations**
 
-Mencakup operasi lifecycle terhadap file, kumpulan file, komponen, database, serta operasi gabungan filesystem dan database sesuai kebutuhan aktual.
+Mencakup operasi lifecycle sesuai domain dan kebutuhan aktual.
 
-Baseline: accepted C1 dan C2 dengan kualifikasi evidence masing-masing.
+- **B1 — File Cycle.** Operasi lifecycle filesystem dengan resulting-state verification dan recovery yang sesuai.
+- **B2 — Multi-File Cycle.** Operasi filesystem dengan beberapa tindakan dalam satu recovery-coupled operation.
+- **B3 — Component Lifecycle Cycle.** Operasi terhadap komponen yang koheren dengan dependency, compatibility, dan functional resulting-state verification.
+- **B4 — Database Cycle.** Operasi lifecycle database dengan scoped consistency, migration, recovery, dan finalization.
+- **B5 — Combined File & Database Cycle.** Koordinasi operasi lintas domain tanpa asumsi cross-domain atomicity.
 
-C3-A merupakan continuity pekerjaan component lifecycle integration dengan acceptance yang belum lengkap.
+Accepted historical evidence B1 dan B2 dipertahankan sesuai batas penerimaannya.
+
+B3 memiliki bounded operational evidence dengan acceptance yang belum lengkap.
 
 Status: PARTIAL.
 
 **WU4 — Operational Reliability & Compatibility**
 
-Mencakup reliability, interruption handling, retry, concurrency, isolation, compatibility, dan operational safety sesuai kebutuhan aktual.
+Mencakup operational hardening, interruption handling, retry, concurrency, isolation, compatibility, dan operational safety sesuai kebutuhan aktual.
 
-Existing accepted evidence tetap berlaku.
-
-C3-B self-update tetap DEFERRED. Existing architectural planning dan technical evidence dipertahankan tanpa adopsi otomatis ke remaining implementation scope.
+Historical operational hardening planning dan accepted evidence dipertahankan.
 
 Status: PARTIAL — SCOPE RECONCILIATION REQUIRED.
 
 **WU5 — Acceptance & Closure**
 
-Mencakup integrated acceptance, disposition terhadap residual legacy dependency, normative reconciliation, Controlled Contract Breach resolution, dan formal Workstream closure.
+Mencakup integrated acceptance, disposition terhadap residual legacy dependency, pemenuhan applicable normative requirements, dan formal Workstream closure.
+
+Historical closure planning digunakan sebagai supporting material tanpa menyamakan Alternative C closure dengan Workstream closure.
 
 Status: PENDING.
+
+#### Deferred Development
+
+Package Lifecycle Self-Update merupakan deferred Concept dalam Workplan Set, di luar active Workstream scope.
+
+Existing architectural planning dan technical qualification evidence dipertahankan tanpa adopsi otomatis sebagai remaining development requirement.
+
+#### Historical Identifier Disposition
+
+C0–C7 dan C3-A/C3-B tidak lagi digunakan sebagai active development identifiers.
+
+Historical mapping dipertahankan untuk penelusuran evidence:
+
+- C0: WU1.
+- C1–C5: WU3/B1–B5.
+- C6: WU4.
+- C7: WU5.
+- C3-A: WU3/B3.
+- C3-B: deferred Package Lifecycle Self-Update.
 
 #### Hubungan Antar-Workstream
 
@@ -1096,7 +1130,15 @@ Package Lifecycle Refinement dan Seven-Tab Site Settings Completion & Hardening 
 
 Seven-Tab WU6 memiliki hard dependency terhadap formal closure Package Lifecycle Refinement.
 
-Penempatan dalam paket rencana Pre-v0.14.0 tidak mengubah identitas hierarkis Workstream. WS6 merupakan identifier lokal paket rencana, bukan identifier global.
+WS6 merupakan identifier lokal paket rencana Pre-v0.14.0, bukan identifier global.
+
+#### Planning Boundary
+
+Entry ini mematerialisasi accepted conceptual direction dan structural decisions sebagai durable starting point untuk Reconciliation Plan.
+
+Status, remaining scope, dependencies, deferred placement, dan affected planning material akan direkonsiliasi lebih lanjut pada P2 berdasarkan accepted Concept.
+
+Entry ini bukan penyelesaian P2, normative Contract, atau implementation authorization.
 
 #### Reconciliation Plan
 
