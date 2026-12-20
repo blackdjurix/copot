@@ -1098,18 +1098,23 @@ Seven-Tab WU6 memiliki hard dependency terhadap formal closure Package Lifecycle
 
 Penempatan dalam paket rencana Pre-v0.14.0 tidak mengubah identitas hierarkis Workstream. WS6 merupakan identifier lokal paket rencana, bukan identifier global.
 
-#### Development Sequence
+#### Reconciliation Plan
 
-1. Structural reconciliation dan canonical planning persistence.
-2. Penyusunan, technical review, acceptance, dan promotion Package Lifecycle Refinement Workstream Contract.
-3. Evaluasi breached contracts, unpromoted contracts, dan authoritative contracts yang terdampak.
-4. Rekonsiliasi normative requirements dan disposition Controlled Contract Breach.
-5. Development reopening berdasarkan keputusan eksplisit user.
-6. Penyelesaian remaining development dan formal Workstream closure.
+**Status:** USER-ACCEPTED / PLANNING ONLY / DEVELOPMENT ON HOLD.
 
-Controlled Contract Breach tetap ACTIVE / OPEN sampai disposition yang relevan ditetapkan secara sah.
+Rencana ini menetapkan urutan rekonsiliasi sebelum development dibuka kembali. P1–P7 merupakan identifier langkah prosedural, bukan WorkNode atau dekomposisi development. Pembaruan awal entry Workstream untuk mematerialisasi keputusan yang telah diterima dilakukan sebelum P1 dan tidak merupakan penyelesaian P2.
 
-Existing sequencing normative reconciliation harus dievaluasi dalam Contract Reconciliation. Entry ini tidak dengan sendirinya mengubah normative authority atau memberikan implementation authorization.
+1. **P1 — Concept Consolidation, Acceptance & Persistence.** Finalisasi Package Lifecycle Simplification sebagai baseline arsitektur; acceptance user dan persistence canonical Concept merupakan exit gate.
+2. **P2 — Workplan Reconciliation, Acceptance & Persistence.** Rekonsiliasi struktur, status, evidence, remaining scope, dependency, deferred scope, dan placement Pre-v0.14.0 terhadap accepted Concept. Exit: Workplan Package Lifecycle Refinement solid, diterima, dan dipersist.
+3. **P3 — Alternative C & Controlled Contract Breach Evaluation.** Evaluasi strategi, breached contracts, dan material deviation terhadap Concept dan Workplan yang telah dipersist. Tentukan kandidat disposition breach (diteruskan, dibatasi, direkonsiliasi, ditutup, atau disposition lain berdasarkan evidence dan keputusan user) secara terpisah dari placement pekerjaan hasil evaluasi (Package Lifecycle Refinement, Workstream lain dalam Pre-v0.14.0, deferred, future development, completed, tidak diperlukan, atau disposition lain). Evaluasi dapat menghasilkan rencana pengerjaan sebelum pembentukan Contract.
+4. **P4 — Planning Consolidation.** Jika hasil evaluasi mengubah planning secara material, rekonsiliasi Concept dan Workplan serta lakukan acceptance dan persistence yang relevan. Evaluasi pending contract material yang relevan sebelum pembentukan Contract. Tidak mengulang pekerjaan yang masih valid.
+5. **P5 — Workstream Pre-Contract Preparation.** Susun Pre-Contract berdasarkan consolidated Concept, Workplan, dan hasil evaluasi breach.
+6. **P6 — Workstream Contract Review, Acceptance & Promotion.** Lakukan technical review, acceptance, dan promotion sesuai gate yang berlaku.
+7. **P7 — Development Reopening Decision.** Development hanya kembali OPEN berdasarkan keputusan eksplisit user.
+
+Setelah reopening, remaining development dan formal Workstream closure mengikuti accepted scope dan authorization yang berlaku.
+
+Controlled Contract Breach tetap ACTIVE / OPEN sampai disposition yang relevan ditetapkan secara sah. Rencana ini menggantikan urutan planning sebelumnya yang menempatkan Workstream Contract promotion sebelum evaluasi breach; tidak dengan sendirinya mengubah normative authority, menyelesaikan breach, atau memberikan implementation authorization.
 
 #### Provenance
 
