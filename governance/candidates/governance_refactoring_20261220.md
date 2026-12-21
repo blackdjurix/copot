@@ -1,7 +1,7 @@
 # COPOT — Governance Refactoring V2.3
 
 Tanggal: 2026-12-20 WIB
-Status: PLANNING ACCEPTED — P0 COMPLETE; P1 ACCEPTED WITH CORRECTIVE DELTA; P2 REVISED PCI ACCEPTED (LAMPIRAN D); P3.1 ACCEPTED; P3.2 ACCEPTED — NO DELTA; P3.3 CORRECTIVE DELTA ACCEPTED; GOVERNANCE REPORT AND GPT INTERACTION FORMAT ACCEPTED
+Status: PLANNING ACCEPTED — P0 COMPLETE; P1 ACCEPTED WITH CORRECTIVE DELTA; P2 REVISED PCI ACCEPTED (LAMPIRAN D); P3.1 ACCEPTED; P3.2 ACCEPTED — NO DELTA; P3.3 CORRECTIVE DELTA ACCEPTED; P3.4 ACCEPTED — WORKING CANDIDATE; GOVERNANCE REPORT AND GPT INTERACTION FORMAT ACCEPTED
 
 ## Tujuan
 Mengubah model Governance-Driven menjadi Instruction-Driven, Reference-Assisted dengan mempertahankan kontrol, authority, authorization, dan continuity yang relevan.
@@ -51,7 +51,7 @@ Review consolidated candidate, user acceptance dan explicit promotion authorizat
 Desain memungkinkan pekerjaan tanpa mandatory full governance retrieval, dengan authority, authorization, continuity dan akses prosedur canonical tetap terjaga. Promotion dan activation terverifikasi sebelum menyatakan completion.
 
 ## Next action
-P3.4 — Agent Instruction Reconciliation. PCI pada D.3 dilengkapi corrective delta Lampiran G; Guide dan Handoff candidate direkonsiliasi. Belum ada rename artifact, activation atau promotion.
+P4 — Consolidated Reconciliation. Gunakan PCI D.3 beserta Lampiran G, Guide dan Handoff candidate, Registry tanpa perubahan, serta Agent Instruction working candidate pada Lampiran H. Rekonsiliasi divergence terhadap main ditangguhkan sampai integrasi/promotion (P6) karena rekonsiliasi workstream COPOT berjalan paralel. Belum ada rename artifact, activation atau promotion.
 
 ## Lampiran A — Project Custom Instruction V2.3 (Accepted)
 
@@ -536,3 +536,23 @@ Susun Handoff ketika user menyetujui perpindahan sesi atau secara eksplisit memi
 Guide Section 13 memuat NRP Evaluation dan Session Continuity, serta definisi NORMAL dan EMERGENCY. NORMAL tidak mensyaratkan NRP Confirmed apabila user secara eksplisit meminta perpindahan dan continuity terkendali. EMERGENCY didasarkan pada gangguan persiapan continuity normal. Ketentuan emergency recovery dipertahankan. Handoff hanya mencantumkan NORMAL / EMERGENCY; status NRP dicatat secara independen dan konsisten dengan kondisi aktual.
 
 Next action: P3.4 — Agent Instruction Reconciliation. Tidak ada perubahan main atau devlog.
+
+## Lampiran H — P3.4 Agent Instruction Reconciliation
+
+Tanggal: 2026-12-21 WIB.
+
+Status: ACCEPTED — WORKING CANDIDATE FOR P4. User mengotorisasi persistence candidate dan planning pada amendment branch, bukan activation atau promotion.
+
+Candidate: `governance/candidates/copot_agent_instruction_candidate.md`.
+
+- Baseline Instruction blob: `89ac7195b632a50a362c58f2136bedf8cb80a393`.
+- Candidate commit: `3b6e3b3f71619bf773d81ef91989cacd105a8c46`.
+- Candidate blob: `8660b4c6bee726314e2a28e9290c5a5e825dada8`.
+- Reference reconciliation: Rule, namespace dan canonical path terkait menjadi Guide.
+- Authority reconciliation: PCI mengendalikan perilaku GPT; Guide merupakan operational reference; Agent Instruction tetap execution contract. Resolution Variable bersifat selektif sesuai kebutuhan.
+- Semantic Firewall: ketentuan internal generation merupakan filter kompilasi; hanya execution delta yang material diteruskan kepada Technical Executor. WorkNode tetap wajib sebagai identifier.
+- Struktur delivery, authorization, dependency, validation, stop condition dan minimum execution delta dipertahankan.
+- Remote read-back candidate identik dengan payload; tidak ditemukan referensi aktif Rule lama pada candidate. Date version final belum ditetapkan.
+- Divergence antara main dan amendment branch ditangguhkan sesuai keputusan user karena rekonsiliasi workstream COPOT berjalan paralel. Tidak ada integration atau perubahan canonical main/devlog.
+
+Next action: P4 — Consolidated Reconciliation. Candidate ini adalah working baseline untuk evaluasi lintas artifact, bukan governance aktif atau hasil P4 yang telah diterima.
