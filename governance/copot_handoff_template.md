@@ -1,17 +1,17 @@
 # copot <Batas Continuity> — <Judul>
-Date version: 2026-12-17 21:33:00 WIB
+Date version: 2026-12-21 22:55:15 WIB
 
 ## Batas penggunaan
 
-Handoff adalah artifact continuity GPT/session untuk `Project`. Handoff bukan Agent Instruction, bukan payload executor, bukan authorization baru, dan bukan pengganti Rule.
+Handoff adalah artifact continuity GPT/session untuk `Project`. Handoff bukan Agent Instruction, bukan payload executor, bukan authorization baru, dan bukan pengganti Project Custom Instruction atau canonical evidence yang diperlukan.
 
-Identitas canonical: resolve dari `Rule::Handoff`.
+Identitas canonical: resolve dari `Guide::Handoff`.
 
 ## 1. Variabel
 
-- `Rule`
-  Description: Canonical project governance artifact yang mendefinisikan authority, scope, routing, loading, dan interaction boundaries COPOT.
-  Value: **governance/copot_project_rule.md**
+- `Guide`
+  Description: Canonical operational reference untuk mekanisme kerja, definisi, prosedur, routing, dan boundary project COPOT sesuai Project Custom Instruction.
+  Value: **governance/copot_project_guide.md**
 
 - `Registry`
   Description: Canonical project registry untuk project variables dan applicable governance rules COPOT.
@@ -22,20 +22,20 @@ Identitas canonical: resolve dari `Rule::Handoff`.
   Value: **governance/copot_agent_instruction.md**
 
 - `Project`
-  Description: Local reference ke canonical project name dari `Rule`.
-  Value: `Rule::Project`
+  Description: Local reference ke canonical project name dari `Guide`.
+  Value: `Guide::Project`
 
 - `Source Link`
-  Description: Local reference ke canonical project source link dari `Rule`.
-  Value: `Rule::Source Link`
+  Description: Local reference ke canonical project source link dari `Guide`.
+  Value: `Guide::Source Link`
 
 - `Repository`
-  Description: Local reference ke canonical durable `Repository` link dari `Rule`.
-  Value: `Rule::Repository Link`
+  Description: Local reference ke canonical durable `Repository` link dari `Guide`.
+  Value: `Guide::Repository Link`
 
 - `Integration Target`
-  Description: Local reference ke canonical integration target dari `Rule`.
-  Value: `Rule::Integration Target`
+  Description: Local reference ke canonical integration target dari `Guide`.
+  Value: `Guide::Integration Target`
 
 - `Primary Runtime`
   Description: Local reference ke canonical Primary Runtime dari Registry.
@@ -74,27 +74,27 @@ Section conditional hanya dimasukkan bila material terhadap continuity transitio
 
 ## Isolasi session baru dan bahasa
 
-GPT penerima tidak boleh mengandalkan implicit memory, summary session sebelumnya, chat history, atau model context sebagai pengganti Handoff ini dan sumber authoritative saat ini. Lakukan rekonstruksi hanya dari governance saat ini, Handoff ini, project instructions, state `Repository` yang diverifikasi, dan source material yang diidentifikasi secara eksplisit.
+GPT penerima menggunakan Handoff sebagai continuity context, dengan Project Custom Instruction, canonical governance references, state `Repository` yang terverifikasi, dan source material yang relevan sesuai kebutuhan. Canonical context yang masih valid dapat digunakan kembali. Implicit memory, summary session sebelumnya, chat history, atau model context tidak menggantikan Handoff maupun canonical evidence yang diperlukan. Pertahankan provenance informasi dan nyatakan keterbatasan verifikasi yang material.
 
 ## Governance Canonical Paths
 
-Pada startup, lakukan Governance Context Maintenance dan synchronization sesuai `Rule` terhadap canonical `Governance` berikut:
+Canonical references yang tersedia untuk continuity recovery sesuai Project Custom Instruction:
 
 - Governance Source: `Source Link`
-- Project Rule: `Rule`
+- Project Guide: `Guide`
 - Project Registry: `Registry`
-- Handoff Template: `Rule::Handoff`
+- Handoff Template: `Guide::Handoff`
 - Instruction Template: `Instruction`
 
-Receiving GPT/session wajib mengikuti Synchronization Trigger, urutan canonical governance, Context Reuse, Governance Assessment, Governance Gate, dan recovery sebagaimana ditetapkan oleh `Rule`. Handoff bukan pengganti canonical governance atau pengecualian terhadap synchronization yang diwajibkan.
+Pada startup, tentukan kebutuhan informasi berdasarkan objective, accepted state, unresolved payload, dependency, authorization, dan next target. Resolve atau refresh hanya artifact atau bagian yang material dan belum tersedia, tidak mencukupi, berubah, atau diragukan validitasnya. Gunakan kembali canonical context yang masih valid. Tidak ada prerequisite universal berupa full retrieval maupun fixed retrieval sequence. Jika informasi material belum mencukupi, lakukan recovery dan terapkan Scoped Fail-Closed terhadap tindakan terdampak sesuai Project Custom Instruction dan `Guide`.
 
-Nilai setiap event sesuai policy Activity Journal pada `Rule`. Lakukan logging ke `Rule::Activity Journal` bila event tersebut meaningful atau material terhadap project.
+Evaluasi meaningful events dan lakukan logging segera ke `Guide::Activity Journal` sesuai Project Custom Instruction; gunakan prosedur Activity Journal pada `Guide`.
 
-Gunakan bahasa yang ditetapkan oleh routing bahasa pada `Rule` untuk prosa Handoff. Pertahankan identifier, path, command, filename, dan technical token secara literal bila precision memerlukannya.
+Gunakan Communication Language sesuai Project Custom Instruction untuk prosa Handoff. Pertahankan identifier, path, command, filename, dan technical token secara literal bila precision memerlukannya.
 
 ## Perpindahan
 
-- Transition type: `NORMAL / NRP / EMERGENCY`
+- Transition type: `NORMAL / EMERGENCY`
 - Project: `Project`
 - Continuity Boundary: `<milestone / Work Unit / batch / workstream / phase>`
 - Title: `<title>`
@@ -126,9 +126,21 @@ Section ini hanya mencatat contract authority state dan tidak memberikan authori
 
 Pisahkan state accepted, provisional, rejected, superseded, dan unresolved.
 
+## Target berikutnya
+
+- Next WorkNode: `<verified next WorkNode and limitation if any>`
+- Next target: `<smallest safe next target>`
+- Dependency: `<dependency or None>`
+- Authorization status: `<authorized / approval required / blocked>`
+- Authorization evidence: `<source, scope, actor, action, dan separate approval gate bila berlaku / None>`
+- Required first action: `<bootstrap/check>`
+- Stop condition: `<condition>`
+
+Next target bukan authorization baru. GPT penerima wajib memastikan validity authority, current state, WorkNode, dan Next WorkNode berdasarkan canonical project sources dan evidence yang relevan. Revalidation dilakukan terhadap informasi material yang belum mencukupi atau diragukan validitasnya; canonical context yang masih valid dapat digunakan kembali sesuai `Guide`. WorkNode dan Next WorkNode adalah continuity context, bukan authority atau authorization baru. Perbedaan identitas diperbolehkan bila subjek atau scope pekerjaan berbeda; laporkan mismatch dan keterbatasan verifikasi sesuai `Guide`.
+
 ## Payload unresolved dan unsaved
 
-Perlakukan payload unresolved dan unsaved/unpersisted sebagai satu kelas continuity. Identifikasi resolution, persistence, dan authority secara independen sesuai ketentuan Rule.
+Perlakukan payload unresolved dan unsaved/unpersisted sebagai satu kelas continuity. Identifikasi resolution, persistence, dan authority secara independen sesuai ketentuan Guide.
 
 - Payload identity/source: `<artifact, thread state, decision, instruction, change, or runtime state>`
 - Payload kind: `<unresolved / unsaved / both>`
@@ -155,17 +167,6 @@ Section ini hanya dimasukkan bila material artifact diperlukan untuk continuity,
 | Artifact Set ID | Logical Path | Set Identity |
 |---|---|---|
 | `<artifact-set-id>` | `<type-group>/<artifact-set-id>/` | `<set identity>` |
-
-## Target berikutnya
-
-- Next WorkNode: `<verified next WorkNode and limitation if any>`
-- Next target: `<smallest safe next target>`
-- Dependency: `<dependency or None>`
-- Authorization status: `<authorized / approval required / blocked>`
-- Required first action: `<bootstrap/check>`
-- Stop condition: `<condition>`
-
-Next target bukan authorization baru. GPT penerima wajib memastikan validity authority, current state, WorkNode, dan Next WorkNode berdasarkan canonical project sources dan evidence yang relevan. Revalidation dilakukan sesuai ketentuan Rule. WorkNode dan Next WorkNode adalah continuity context, bukan authority atau authorization baru. Perbedaan identitas diperbolehkan bila subjek atau scope pekerjaan berbeda; laporkan mismatch dan keterbatasan verifikasi sesuai `Rule`.
 
 ## Continuity Planning dan Concept
 
@@ -226,12 +227,16 @@ Installed state, human-accepted state, dan Repository source state harus dicatat
 
 ## Acceptance dan closure
 
+Transition type mengikuti definisi pada Guide. Status NRP dicatat secara independen pada bagian ini serta harus konsisten dengan transition type yang digunakan.
+
 - Acceptance criteria: `<met / partial / not met>`
 - Validation: `<checks and outcomes>`
 - Reconciliation documentation/planning: `<status>`
 - Closure work-unit/workstream: `<closed / open / blocked>`
 - Release/publication: `<separate status>`
-- NRP: `<candidate / confirmed / not applicable / blocked>`
+- NRP: `<not evaluated / evaluated — not confirmed / candidate / confirmed / not applicable / blocked>`
+
+Gunakan `not evaluated` bila evaluasi belum dilakukan, `evaluated — not confirmed` bila evaluasi telah dilakukan tetapi NRP belum dikonfirmasi maupun ditetapkan sebagai candidate, dan `candidate` bila NRP telah diusulkan untuk konfirmasi. Jangan menyamakan status tersebut dengan `not applicable` atau `blocked`.
 
 ### Konsistensi documentation untuk NRP candidate
 
@@ -250,26 +255,19 @@ Handoff tidak boleh menyatakan NRP confirmed hanya karena technical work selesai
 - Material `Gateway` state: `<only if remote access is relevant>`
 - Material `Prototyping` state: `<only if visual/prototype context is relevant>`
 
-Urutan bootstrap: governance saat ini, Handoff ini, project instructions, state project/`Repository` yang diverifikasi, lalu hanya Workplan, Concept, documentation, runtime, atau tool sources yang material dan diidentifikasi secara eksplisit.
+Minimum bootstrap ditentukan berdasarkan continuity gap dan kebutuhan next target. Gunakan Project Custom Instruction, Handoff, canonical governance references, state project/`Repository`, Workplan, Concept, documentation, runtime, atau tool sources sesuai relevansi, tanpa fixed retrieval sequence. Verifikasi starting state, dependency, dan authorization yang material terhadap tindakan berikutnya; tidak perlu mengulang verification yang masih valid.
 
 ## Boundary direct transfer
 
 Jangan mentransfer full Handoff sebagai execution payload kepada agent atau execution mode lain.
 
-Apabila user secara eksplisit meminta direct transfer, siapkan instruksi eksekusi terpisah sesuai Semantic Firewall dan authorized execution scope yang ditetapkan oleh Rule. Untuk Technical Executor, gunakan Agent Instruction.
+Apabila user secara eksplisit meminta direct transfer, siapkan instruksi eksekusi terpisah sesuai Semantic Firewall dan authorized execution scope yang ditetapkan oleh Guide. Untuk Technical Executor, gunakan Agent Instruction.
 
 Handoff tidak memperluas authorization.
 
-## Report startup wajib
+## Reporting startup
 
-GPT penerima harus melaporkan:
-
-- Governance Report sesuai ketentuan `Rule`, berdasarkan assessment aktual;
-- objective/state saat ini yang diverifikasi;
-- state unresolved;
-- status authorization;
-- revalidation yang dilakukan;
-- blocker atau risiko continuity.
+Awali substantive feedback dengan Governance Report sesuai Project Custom Instruction dan `Guide`. Sampaikan objective dan current state, unresolved state, authorization, revalidation yang dilakukan, serta blocker atau risiko continuity sejauh material terhadap pekerjaan. Tidak diperlukan report startup terpisah atau retrieval tambahan hanya untuk melengkapi report.
 
 ## Pernyataan closure
 

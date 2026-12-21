@@ -1,43 +1,43 @@
 # AGENT INSTRUCTION TEMPLATE
-Date version: 2026-12-19 08:38:00 WIB
+Date version: 2026-12-21 22:55:15 WIB
 
 ## Purpose
 
 Ini adalah kontrak eksekusi yang ringkas, fokus, dan spesifik terhadap task untuk `Project` `Technical Executor`.
 
-Identitas governance canonical: resolve dari `Rule::Instruction`.
+Identitas governance canonical: resolve dari `Guide::Instruction`.
 
-Penyusunan Agent Instruction mengikuti ketentuan Communication Language pada `Rule`. Ketentuan ini berlaku untuk proses generation oleh GPT dan tidak diteruskan sebagai instruksi eksekusi kepada `Technical Executor`.
+Project Custom Instruction mengendalikan perilaku GPT, termasuk penyusunan Agent Instruction dan Communication Language. `Guide` merupakan canonical operational reference. Template ini mengatur kompilasi dan delivery execution contract untuk `Technical Executor`, bukan authority project atau authorization baru.
 
 ## 1. Variabel
 
-- `Rule`
-  Description: Canonical project `Rule` artifact yang menjadi sumber Variable, authority boundary, dan routing governance COPOT.
-  Value: `governance/copot_project_rule.md`
+- `Guide`
+  Description: Canonical operational reference untuk mekanisme kerja, definisi, prosedur, routing, dan boundary project COPOT sesuai Project Custom Instruction.
+  Value: `governance/copot_project_guide.md`
 
 - `Registry`
   Description: Canonical project Registry untuk Variable dan runtime rule COPOT.
   Value: `governance/copot_project_registry.md`
 
 - `Material Store`
-  Description: Local reference ke Material Store yang berlaku dari `Rule`.
-  Value: `Rule::Material Store`
+  Description: Local reference ke Material Store yang berlaku dari `Guide`.
+  Value: `Guide::Material Store`
 
 - `Primary Runtime`
   Description: Local reference ke canonical Primary Runtime dari Registry.
   Value: `Registry::Primary Runtime`
 
 - `Project`
-  Description: Local reference ke nama canonical project dari `Rule`.
-  Value: `Rule::Project`
+  Description: Local reference ke nama canonical project dari `Guide`.
+  Value: `Guide::Project`
 
 - `Technical Executor`
-  Description: Local reference ke `Technical Executor` dari `Rule`.
-  Value: `Rule::Technical Executor`
+  Description: Local reference ke `Technical Executor` dari `Guide`.
+  Value: `Guide::Technical Executor`
 
 - `Integration Target`
-  Description: Local reference ke target integration utama dari `Rule`.
-  Value: `Rule::Integration Target`
+  Description: Local reference ke target integration utama dari `Guide`.
+  Value: `Guide::Integration Target`
 
 - `Gateway`
   Description: Local reference ke Gateway yang berlaku dari Registry.
@@ -47,13 +47,13 @@ Penyusunan Agent Instruction mengikuti ketentuan Communication Language pada `Ru
   Description: Local reference ke tool prototyping yang berlaku dari Registry.
   Value: `Registry::Prototyping`
 
-### Identitas `Rule`
+### Identitas `Guide`
 
-Dalam template ini, `Rule` berarti artifact canonical yang menjadi sumber Variable, authority boundary, dan routing governance untuk template ini.
+Dalam template ini, `Guide` berarti canonical operational reference untuk resolution Variable, prosedur, dan boundary project yang relevan sesuai Project Custom Instruction.
 
 ### Reference Variable
 
-Setiap Variable yang digunakan template ini wajib di-resolve dari canonical Governance artifact dan qualified scope yang mendefinisikannya, sesuai routing yang ditetapkan oleh `Rule`.
+Resolve hanya Variable yang material terhadap execution slice dari canonical artifact dan qualified scope yang mendefinisikannya. Gunakan kembali canonical context yang masih valid; lakukan retrieval atau refresh hanya apabila informasi material tidak tersedia, tidak mencukupi, berubah, atau diragukan validitasnya, sesuai Project Custom Instruction dan `Guide`.
 
 Variable dapat digunakan langsung melalui qualified reference `<Scope>::<Variable>`. Jika Variable dipakai berulang dalam content template, Variable tersebut dapat dideklarasikan sebagai local reference di bagian Variabel agar delivery lebih ringkas dan konsisten.
 
@@ -72,13 +72,13 @@ Baris pertama mengidentifikasi `Project`, session atau continuity boundary, dan 
 
 `Instruction Title` harus berupa ringkasan pekerjaan teknis aktual, bukan salinan `Handoff`, `Workplan`, `Concept`, authorization, atau lifecycle governance. Jangan menambahkan prefix `AGENT INSTRUCTION` atau wrapper generik lain pada title yang dikirim ke `Technical Executor`.
 
-`Agent Instruction` harus dibuat untuk exact execution slice yang sudah diotorisasi. `Agent Instruction` bukan salinan penuh `Rule`, `Handoff`, `Workplan`, atau governance lifecycle `Project`.
+`Agent Instruction` harus dibuat untuk exact execution slice yang sudah diotorisasi. `Agent Instruction` bukan salinan penuh `Guide`, `Handoff`, `Workplan`, atau governance lifecycle `Project`.
 
 WorkNode wajib dicantumkan sebagai identitas pekerjaan; selain field tersebut, terapkan prinsip minimum execution delta: masukkan field hanya bila menghilangkannya dapat menyebabkan target, branch atau anchor yang salah, action tanpa authorization, dependency terlewat, validation tidak valid, side effect yang tidak aman, atau stop condition terlewat.
 
 ### Internal generation and leakage boundary
 
-`Rule` routing governance ini hanya untuk proses kompilasi internal GPT dan tidak boleh disalin ke `Agent Instruction` yang digenerate. Instruction hanya boleh memuat execution delta yang dibutuhkan `Technical Executor`: target, exact payload, technical scope, authorization, dependency, validation, dan stop condition.
+Ketentuan Project Custom Instruction, `Guide`, resolution Variable, dan internal generation dalam template ini merupakan filter kompilasi GPT, bukan execution payload. Agent Instruction yang dihasilkan hanya memuat execution delta yang material bagi `Technical Executor`: target, exact payload, technical scope, authorization, dependency, validation, dan stop condition. Jangan meneruskan referensi governance sebagai sumber authority executor.
 
 Jangan meneruskan vocabulary yang hanya milik governance atau daftar larangan governance ke instruction, kecuali istilah tersebut adalah technical input exact yang memang dibutuhkan untuk eksekusi. Utamakan boundary generik seperti `Execute only the supplied technical slice` dan `Do not infer or expand requirements beyond the supplied payload.`
 
@@ -200,7 +200,7 @@ Authorized:
 - `<action repository/runtime yang exact, bila ada>`
 - `<action validation yang exact>`
 
-Tidak diotorisasi:
+Tidak diotorisasi — filter internal generation; render hanya exclusion yang material terhadap execution slice:
 
 - scope expansion atau perubahan boundary;
 - keputusan acceptance, closure, atau lifecycle di luar execution slice yang disediakan;
@@ -213,7 +213,7 @@ Finding bukan authorization. Laporkan finding tersebut dan berhenti, atau lanjut
 
 Authorization untuk validation bukan authorization untuk remediation. Authorization untuk mengubah implementation bukan authorization untuk documentation, integration, release, branch cleanup, atau perubahan Work Unit berdekatan kecuali dinyatakan secara eksplisit.
 
-Jangan memperlakukan field `Handoff`, hasil technical acceptance, role assignment, dependency yang satisfied, test pass, atau capability yang tersedia sebagai authorization. Sumber authorization tertulis harus exact dan traceable.
+Filter internal GPT: jangan memperlakukan field `Handoff`, hasil technical acceptance, role assignment, dependency yang satisfied, test pass, atau capability yang tersedia sebagai authorization. Sumber authorization tertulis harus exact dan traceable; teruskan hanya authorization yang berlaku untuk execution slice.
 
 ### Before starting
 
@@ -242,11 +242,13 @@ Masukkan hanya module yang material terhadap execution slice. Urutan internalnya
 
 #### `Primary Runtime`, `Main Runtime`, `SDR`, dan `IDR`
 
-Gunakan `Primary Runtime` sebagai default runtime environment. Resolve definisi, layout, naming, dan classification `Main Runtime`, `SDR`, dan `IDR` dari bagian terkait di `Registry`. Jangan mendefinisikan ulang atau menginfer detail runtime tersebut di dalam instruction.
+Filter internal generation GPT: gunakan `Primary Runtime` sebagai default runtime environment; resolve definisi, layout, naming, classification, dan approval boundary `Main Runtime`, `SDR`, atau `IDR` dari `Registry` sesuai relevansi. Teruskan hanya runtime identity, path, configuration, constraint, dan authorization yang exact serta material terhadap execution slice. Jangan meminta Technical Executor me-resolve Registry atau menginfer detail runtime yang belum disediakan.
+
+Pembuatan atau aktivasi SDR maupun IDR memerlukan persetujuan eksplisit user sebelum tindakan dilakukan. GPT menyampaikan konfigurasi APP_ROOT, PUBLIC_ROOT, dan Database Name kepada user sebelum persetujuan; untuk IDR sertakan service root, port, configuration root, dan endpoint bila material. Cantumkan hanya approved runtime configuration dan exact execution authorization dalam Agent Instruction. Jika belum tersedia, jangan mengotorisasi pembuatan atau aktivasi.
 
 Jangan mengubah default setting `Primary Runtime` secara persistent tanpa authorization eksplisit. Bila task membutuhkan capability optional seperti `zip` pada `php.ini`, perlakukan sebagai task-scoped runtime configuration change: authorization, setting exact, before/after value, validation, dan restoration atau explicit persistent approval wajib dicatat.
 
-Runtime target yang tercantum dalam instruction harus mengikuti definisi dan layout canonical pada `Registry`. Jangan membuat root arbitrer di luar installation path `Primary Runtime`.
+Pertahankan exact runtime target dan layout yang disampaikan dalam instruction. Jangan membuat root arbitrer di luar installation path `Primary Runtime`.
 
 Perubahan implementation/package-owned filesystem atau database state pada `Main Runtime`, `SDR`, atau `IDR` harus melalui Package Lifecycle yang berlaku. Jangan melakukan direct mutation bila task membutuhkan route lifecycle berbasis package.
 
@@ -294,7 +296,7 @@ Remote repository/branch tetap menjadi durable authority. Jangan memperlakukan c
 
 ### Source of truth
 
-Internal generation rule untuk GPT: gunakan `Rule` untuk boundary governance dan authorization pada saat kompilasi. Jangan teruskan referensi ini sebagai execution source kepada `Technical Executor`; sampaikan exact authorization dan execution boundary melalui Agent Instruction.
+Internal generation rule untuk GPT: gunakan Project Custom Instruction, authorization yang berlaku, dan `Guide` sebagai operational reference pada saat kompilasi. Jangan teruskan referensi ini sebagai execution source kepada `Technical Executor`; sampaikan exact authorization dan execution boundary melalui Agent Instruction.
 
 Gunakan source eksekusi berdasarkan fungsinya:
 - project instructions dan Authoritative Documentation untuk constraint `Project` yang sudah diterima;
@@ -368,9 +370,9 @@ Gunakan hanya gate yang material terhadap task ini:
 - Gate 1 — inspect/plan: target, starting state, dependency, dan authorization terverifikasi;
 - Gate 2 — modify: implementation authorization dan precondition terverifikasi;
 - Gate 3 — validate: pemeriksaan teknis relevan selesai atau limitation dicatat;
-- Gate 4 — repository/external action: authorization terpisah dan review final state terverifikasi.
+- Gate 4 — repository/external action: authorization yang valid untuk exact action, separate approval gate apabila berlaku, serta review final state terverifikasi.
 
-Jangan melewati gate sampai kondisinya terpenuhi. Selesainya satu gate tidak mengotorisasi gate berikutnya. Berhenti sebelum gate yang belum disetujui.
+Jangan melewati gate sampai kondisinya terpenuhi. Selesainya satu gate tidak mengotorisasi gate berikutnya. Jangan meminta ulang authorization yang masih valid untuk exact action; berhenti sebelum tindakan yang belum tercakup authorization atau separate approval gate yang belum terpenuhi.
 
 ### Execution rules
 
