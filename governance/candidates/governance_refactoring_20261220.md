@@ -1,7 +1,7 @@
 # COPOT — Governance Refactoring V2.3
 
 Tanggal: 2026-12-20 WIB
-Status: PLANNING ACCEPTED — P0 COMPLETE; P1 ACCEPTED WITH CORRECTIVE DELTA; P2 REVISED PCI ACCEPTED (LAMPIRAN D); P3.1 ACCEPTED; P3.2 ACCEPTED — NO DELTA; P3.3 CORRECTIVE DELTA ACCEPTED; P3.4 ACCEPTED — WORKING CANDIDATE; P4 CORRECTIVE DELTA ACCEPTED; GOVERNANCE REPORT AND GPT INTERACTION FORMAT ACCEPTED
+Status: PLANNING ACCEPTED — P0 COMPLETE; P1 ACCEPTED WITH CORRECTIVE DELTA; P2 REVISED PCI ACCEPTED (LAMPIRAN D); P3.1 ACCEPTED; P3.2 ACCEPTED — NO DELTA; P3.3 CORRECTIVE DELTA ACCEPTED; P3.4 ACCEPTED — WORKING CANDIDATE; P4 CORRECTIVE DELTA ACCEPTED; P5 DESIGN PASS — ACCEPTED; GOVERNANCE REPORT AND GPT INTERACTION FORMAT ACCEPTED
 
 ## Tujuan
 Mengubah model Governance-Driven menjadi Instruction-Driven, Reference-Assisted dengan mempertahankan kontrol, authority, authorization, dan continuity yang relevan.
@@ -51,7 +51,7 @@ Review consolidated candidate, user acceptance dan explicit promotion authorizat
 Desain memungkinkan pekerjaan tanpa mandatory full governance retrieval, dengan authority, authorization, continuity dan akses prosedur canonical tetap terjaga. Promotion dan activation terverifikasi sebelum menyatakan completion.
 
 ## Next action
-P5 — Scenario-Based Design Evaluation, setelah verifikasi consolidated P4 baseline (Lampiran I). Rekonsiliasi divergence terhadap main tetap ditangguhkan sampai integrasi/promotion (P6) karena rekonsiliasi workstream COPOT berjalan paralel. Belum ada rename artifact, activation atau promotion.
+P6 — Acceptance & Promotion: rekonsiliasi current main secara read-only, persiapan final materialization dan sequencing activation; promotion memerlukan authorization eksplisit.
 
 ## Lampiran A — Project Custom Instruction V2.3 (Accepted)
 
@@ -581,3 +581,13 @@ Evidence candidate remote read-back identik dengan payload:
 Scope: desain dan consistency review; bukan klaim validasi perilaku GPT pada interaksi mendatang. Rekonsiliasi current main/branch divergence ditangguhkan sampai P6 sesuai keputusan user. Canonical main, devlog, implementation, dan PCI aktif tidak dimutasi.
 
 Next action: verifikasi consolidated persistence dan lanjut P5 — Scenario-Based Design Evaluation. Date version final ditetapkan pada final materialization.
+
+## Lampiran J — P5 Scenario-Based Design Evaluation
+
+Tanggal: 2026-12-21 WIB.
+
+Status: DESIGN PASS — ACCEPTED berdasarkan persetujuan kelanjutan user. Baseline evaluasi: commit `0e9471e`.
+
+Delapan skenario dinilai konsisten pada tingkat desain: normal development; new session; partial/unavailable artifact; NRP dan Handoff; Agent Instruction; Activity Journal; authority conflict; governance drift dan recovery. Tidak ada corrective delta baru yang diidentifikasi pada evaluasi tersebut. Hasil ini bukan validasi perilaku GPT pada interaksi mendatang.
+
+Next action: P6 — rekonsiliasi current main, final materialization, sequencing activation PCI dan promotion, serta verifikasi. Promotion dan activation belum diotorisasi oleh acceptance P5. Main dan devlog tidak termasuk scope persistence ini.
