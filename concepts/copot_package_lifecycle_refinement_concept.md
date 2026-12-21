@@ -30,9 +30,9 @@ Target-specific admission dan package requirements ditentukan melalui applicable
 
 Shared execution architecture merupakan fundamental architectural direction, bukan perluasan opsional dari Webcore-specific execution architecture.
 
-Arsitektur aktif menggunakan hasil refinement terhadap V3 sebagai forward execution baseline. V1 dan V2 tidak lagi menjadi arah development aktif.
+Package Lifecycle Simplification merupakan baseline refinement terhadap satu lineage evolusioner Package Lifecycle Engine. Implementasi yang masih fungsional dapat dipertahankan, direfine, atau dikonsolidasikan berdasarkan applicability, bukan berdasarkan generasi historisnya. Hasil akhir tidak mempertahankan V1/V2/V3 sebagai identitas arsitektur atau jalur eksekusi aktif yang terpisah.
 
-Tidak diperlukan transitional bootstrap atau compatibility adapter baru semata-mata untuk mempertahankan arsitektur lama.
+Tidak diperlukan transitional bootstrap atau compatibility adapter baru semata-mata untuk mempertahankan pemisahan generasi. Historical artifact identity dan identifier skema yang masih diperlukan tetap dapat digunakan sesuai applicability.
 
 Existing compatibility obligations, historical installed state, package identity, implementation artifacts, dan accepted evidence tetap dipertahankan sesuai applicability dan provenance masing-masing.
 
@@ -318,9 +318,9 @@ Restore dibatasi terhadap resources yang benar-benar terdampak oleh mutasi.
 
 5.4 Net-zero retirement dan safe retry
 
-Operasi yang terbukti tidak melakukan mutasi dapat memperoleh terminal non-success disposition tanpa melakukan restore yang tidak diperlukan.
+Operasi yang terbukti tidak melakukan mutasi dapat memperoleh terminal non-success disposition tanpa melakukan restore yang tidak diperlukan. No-mutation settlement dibedakan dari Net-zero Retirement setelah effective mutation boundary; applicable attempt identity dan settlement requirements mengikuti rekonsiliasi Contract.
 
-Historical "RETIRED_NET_ZERO" merupakan referensi capability semantics, bukan kewajiban untuk mengadopsi seluruh historical implementation.
+Historical "RETIRED_NET_ZERO" merupakan referensi capability semantics, bukan kewajiban untuk mengadopsi seluruh historical implementation. Status Net-zero Retirement tidak diubah melalui rekonsiliasi ini.
 
 Disposition memerlukan durable forensic evidence sebelum active operation state dapat dibersihkan.
 
@@ -404,11 +404,11 @@ Shared execution architecture tidak menghapus target-specific admission requirem
 Existing Module Lifecycle tetap berlaku sampai replacement capability terbukti dan disposition ditetapkan secara sah.
 Shared execution architecture tidak dengan sendirinya mewajibkan generic Handler framework, universal intake, full Module Lifecycle coordinator replacement, atau implementasi lifecycle untuk extension types yang belum diperlukan.
 Plugin Lifecycle dan future Extension Lifecycle tetap mengikuti applicable development scope dan authorization.
-8. Legacy Disposition dan Architectural Exclusions
-8.1 Legacy disposition
-Legacy implementation dapat tetap tersedia secara fisik sampai replacement paths terbukti dan disposition ditetapkan.
-Dormant behavior merupakan target arsitektur, bukan klaim bahwa seluruh legacy entrypoints telah dinonaktifkan.
-Physical removal memerlukan verified replacement, bounded cleanup scope, dan applicable authorization.
+8. Implementation Lineage dan Architectural Exclusions
+8.1 Implementation lineage dan obsolete execution disposition
+Disposition terhadap applicable implementation lineage ditentukan berdasarkan fungsi, applicability, correctness, dan evidence: RETAIN, REFINE, CONSOLIDATE, atau RETIRE. Pemisahan generasi dan obsolete atau redundant execution paths ditargetkan untuk dihapus dari arsitektur aktif, bukan seluruh implementasi asal generasi historis.
+Disposition ini merupakan arah arsitektur, bukan klaim bahwa seluruh obsolete entrypoints telah dinonaktifkan atau bahwa seluruh dependency historis telah dieliminasi.
+Physical removal memerlukan verified replacement atau verified non-applicability, bounded cleanup scope, dan applicable authorization.
 Historical installations, package artifacts, committed-state evidence, serta Git provenance tidak dihapus atau ditulis ulang sebagai bagian dari conceptual consolidation.
 Existing normative compatibility obligations tetap berlaku sampai direkonsiliasi melalui authority yang sah.
 8.2 Deferred architecture
@@ -430,7 +430,8 @@ Concept ini merupakan consolidated architectural baseline bagi Package Lifecycle
 Development decomposition, remaining scope, dependencies, sequencing, dan progress berada dalam canonical Workplan.
 Existing Contracts tetap memiliki normative authority sesuai applicability masing-masing.
 Concept tidak mengubah normative requirements, menyelesaikan Controlled Contract Breach, memberikan implementation authorization, atau memberikan closure authority.
-Rekonsiliasi planning, evaluasi Controlled Contract Breach, dan pembentukan Workstream Contract mengikuti accepted Reconciliation Plan.
+Alternative C tetap merupakan strategi aktif yang OPEN, bukan WorkNode atau Workstream tersendiri. Remaining development mengikuti canonical Package Lifecycle Refinement Workstream.
+Rekonsiliasi planning dan pembentukan Workstream Contract mengikuti accepted Reconciliation Plan dan P3 disposition. Normative-first reconciliation serta coordinated review dan promotion mendahului explicit development reopening dan remaining implementation. Penghentian mekanisme breach untuk eksekusi mendatang ditargetkan setelah cakupan normatif dan promotion terkoordinasi tersedia; historical deviations tetap memerlukan individual disposition dan applicable closure evidence.
 Development reopening memerlukan keputusan eksplisit user.
 10. Historical Provenance
 Primary consolidation source
@@ -451,8 +452,9 @@ Deferred Concepts
 concepts/copot_lifecycle_continuity_handoff_concept.md
 concepts/copot_package_owned_lifecycle_execution_security_concept.md
 Historical development material
-Alternative C, C0–C7, C3-A, dan C3-B dipertahankan sebagai historical development references untuk kebutuhan traceability, evidence retrieval, dan reconciliation.
-Historical references tersebut tidak merupakan active development identities atau active development decomposition.
+Alternative C tetap merupakan strategi aktif; historical roadmap dan decision anchors-nya dipertahankan sebagai provenance. C0–C7, C3-A, C3-B, serta label generasi V1/V2/V3 dipertahankan hanya sebagai historical development references untuk traceability, evidence retrieval, dan reconciliation.
+Historical references tersebut tidak merupakan active development identities atau active development decomposition. Identitas skema atau artefak yang masih applicable tidak disamakan dengan pemisahan generasi engine.
+Accepted P3 disposition: `workplan.md` pada commit `2bf0a2c5b180f7115821ade4c5cb43876379755b`.
 Historical identifier mapping dan development disposition mengikuti canonical Workplan.
 Accepted technical evidence, runtime identities, implementation anchors, dan historical Activity Journal tetap dipertahankan sesuai provenance masing-masing.
 Canonical references
