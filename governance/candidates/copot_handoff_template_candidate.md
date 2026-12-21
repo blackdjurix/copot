@@ -94,7 +94,7 @@ Gunakan Communication Language sesuai Project Custom Instruction untuk prosa Han
 
 ## Perpindahan
 
-- Transition type: `NORMAL / NRP / EMERGENCY`
+- Transition type: `NORMAL / EMERGENCY`
 - Project: `Project`
 - Continuity Boundary: `<milestone / Work Unit / batch / workstream / phase>`
 - Title: `<title>`
@@ -225,6 +225,8 @@ Runtime copy bukan authority Repository.
 Installed state, human-accepted state, dan Repository source state harus dicatat sebagai state yang berbeda bila material terhadap continuity. Installed state tidak dengan sendirinya berarti human acceptance, closure, atau NRP.
 
 ## Acceptance dan closure
+
+Transition type mengikuti definisi pada Guide. Status NRP dicatat secara independen pada bagian ini serta harus konsisten dengan transition type yang digunakan.
 
 - Acceptance criteria: `<met / partial / not met>`
 - Validation: `<checks and outcomes>`
