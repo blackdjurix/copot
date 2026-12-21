@@ -242,11 +242,13 @@ Masukkan hanya module yang material terhadap execution slice. Urutan internalnya
 
 #### `Primary Runtime`, `Main Runtime`, `SDR`, dan `IDR`
 
-Gunakan `Primary Runtime` sebagai default runtime environment. Resolve definisi, layout, naming, dan classification `Main Runtime`, `SDR`, dan `IDR` dari bagian terkait di `Registry`. Jangan mendefinisikan ulang atau menginfer detail runtime tersebut di dalam instruction.
+Filter internal generation GPT: gunakan `Primary Runtime` sebagai default runtime environment; resolve definisi, layout, naming, classification, dan approval boundary `Main Runtime`, `SDR`, atau `IDR` dari `Registry` sesuai relevansi. Teruskan hanya runtime identity, path, configuration, constraint, dan authorization yang exact serta material terhadap execution slice. Jangan meminta Technical Executor me-resolve Registry atau menginfer detail runtime yang belum disediakan.
+
+Pembuatan atau aktivasi SDR maupun IDR memerlukan persetujuan eksplisit user sebelum tindakan dilakukan. GPT menyampaikan konfigurasi APP_ROOT, PUBLIC_ROOT, dan Database Name kepada user sebelum persetujuan; untuk IDR sertakan service root, port, configuration root, dan endpoint bila material. Cantumkan hanya approved runtime configuration dan exact execution authorization dalam Agent Instruction. Jika belum tersedia, jangan mengotorisasi pembuatan atau aktivasi.
 
 Jangan mengubah default setting `Primary Runtime` secara persistent tanpa authorization eksplisit. Bila task membutuhkan capability optional seperti `zip` pada `php.ini`, perlakukan sebagai task-scoped runtime configuration change: authorization, setting exact, before/after value, validation, dan restoration atau explicit persistent approval wajib dicatat.
 
-Runtime target yang tercantum dalam instruction harus mengikuti definisi dan layout canonical pada `Registry`. Jangan membuat root arbitrer di luar installation path `Primary Runtime`.
+Pertahankan exact runtime target dan layout yang disampaikan dalam instruction. Jangan membuat root arbitrer di luar installation path `Primary Runtime`.
 
 Perubahan implementation/package-owned filesystem atau database state pada `Main Runtime`, `SDR`, atau `IDR` harus melalui Package Lifecycle yang berlaku. Jangan melakukan direct mutation bila task membutuhkan route lifecycle berbasis package.
 
@@ -368,9 +370,9 @@ Gunakan hanya gate yang material terhadap task ini:
 - Gate 1 — inspect/plan: target, starting state, dependency, dan authorization terverifikasi;
 - Gate 2 — modify: implementation authorization dan precondition terverifikasi;
 - Gate 3 — validate: pemeriksaan teknis relevan selesai atau limitation dicatat;
-- Gate 4 — repository/external action: authorization terpisah dan review final state terverifikasi.
+- Gate 4 — repository/external action: authorization yang valid untuk exact action, separate approval gate apabila berlaku, serta review final state terverifikasi.
 
-Jangan melewati gate sampai kondisinya terpenuhi. Selesainya satu gate tidak mengotorisasi gate berikutnya. Berhenti sebelum gate yang belum disetujui.
+Jangan melewati gate sampai kondisinya terpenuhi. Selesainya satu gate tidak mengotorisasi gate berikutnya. Jangan meminta ulang authorization yang masih valid untuk exact action; berhenti sebelum tindakan yang belum tercakup authorization atau separate approval gate yang belum terpenuhi.
 
 ### Execution rules
 
