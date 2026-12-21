@@ -1,7 +1,7 @@
 # COPOT — Governance Refactoring V2.3
 
 Tanggal: 2026-12-20 WIB
-Status: PLANNING ACCEPTED — P0 COMPLETE; P1 ACCEPTED WITH CORRECTIVE DELTA; P2 REVISED PCI ACCEPTED (LAMPIRAN D); P3.1 ACCEPTED; P3.2 ACCEPTED — NO DELTA; P3.3 CORRECTIVE DELTA ACCEPTED; P3.4 ACCEPTED — WORKING CANDIDATE; GOVERNANCE REPORT AND GPT INTERACTION FORMAT ACCEPTED
+Status: PLANNING ACCEPTED — P0 COMPLETE; P1 ACCEPTED WITH CORRECTIVE DELTA; P2 REVISED PCI ACCEPTED (LAMPIRAN D); P3.1 ACCEPTED; P3.2 ACCEPTED — NO DELTA; P3.3 CORRECTIVE DELTA ACCEPTED; P3.4 ACCEPTED — WORKING CANDIDATE; P4 CORRECTIVE DELTA ACCEPTED; GOVERNANCE REPORT AND GPT INTERACTION FORMAT ACCEPTED
 
 ## Tujuan
 Mengubah model Governance-Driven menjadi Instruction-Driven, Reference-Assisted dengan mempertahankan kontrol, authority, authorization, dan continuity yang relevan.
@@ -51,7 +51,7 @@ Review consolidated candidate, user acceptance dan explicit promotion authorizat
 Desain memungkinkan pekerjaan tanpa mandatory full governance retrieval, dengan authority, authorization, continuity dan akses prosedur canonical tetap terjaga. Promotion dan activation terverifikasi sebelum menyatakan completion.
 
 ## Next action
-P4 — Consolidated Reconciliation. Gunakan PCI D.3 beserta Lampiran G, Guide dan Handoff candidate, Registry tanpa perubahan, serta Agent Instruction working candidate pada Lampiran H. Rekonsiliasi divergence terhadap main ditangguhkan sampai integrasi/promotion (P6) karena rekonsiliasi workstream COPOT berjalan paralel. Belum ada rename artifact, activation atau promotion.
+P5 — Scenario-Based Design Evaluation, setelah verifikasi consolidated P4 baseline (Lampiran I). Rekonsiliasi divergence terhadap main tetap ditangguhkan sampai integrasi/promotion (P6) karena rekonsiliasi workstream COPOT berjalan paralel. Belum ada rename artifact, activation atau promotion.
 
 ## Lampiran A — Project Custom Instruction V2.3 (Accepted)
 
@@ -556,3 +556,28 @@ Candidate: `governance/candidates/copot_agent_instruction_candidate.md`.
 - Divergence antara main dan amendment branch ditangguhkan sesuai keputusan user karena rekonsiliasi workstream COPOT berjalan paralel. Tidak ada integration atau perubahan canonical main/devlog.
 
 Next action: P4 — Consolidated Reconciliation. Candidate ini adalah working baseline untuk evaluasi lintas artifact, bukan governance aktif atau hasil P4 yang telah diterima.
+
+## Lampiran I — P4 Consolidated Reconciliation
+
+Tanggal: 2026-12-21 WIB.
+
+Status: CORRECTIVE DELTA ACCEPTED. User menyetujui kelanjutan setelah proposal acceptance dan persistence; persistence terbatas pada candidate dan planning amendment branch. Tidak ada promotion atau activation.
+
+Baseline P4: `c13f47d669dd0398343b6de0bbb00196084bca80`. PCI D.3 + Lampiran G, Project Guide, Registry existing, Handoff, dan Agent Instruction diperiksa sebagai satu desain. Authority hierarchy, selective retrieval/context reuse, scoped fail-closed, namespace Guide, WorkNode, journal standing authorization, serta schema enam kolom konsisten. Header journal pada main diverifikasi secara read-only: Date,Time,WorkNode,EventType,Title,Description.
+
+Corrective delta:
+
+1. Semantic Firewall runtime: GPT me-resolve Registry dan meneruskan exact runtime configuration, constraint, dan authorization; pertahankan explicit user approval untuk pembuatan/aktivasi SDR/IDR.
+2. Authorization continuity: Gate 4 memerlukan authorization valid untuk exact action dan separate approval gate bila berlaku, tanpa meminta ulang authorization yang masih valid. Handoff mencatat evidence authorization next target.
+3. NRP continuity: status not evaluated dan evaluated — not confirmed dibedakan dari candidate, confirmed, not applicable, dan blocked. NRP tidak otomatis mengotorisasi transition.
+4. Handoff Delivery Format: Target berikutnya ditempatkan setelah Objective dan state saat ini, sebelum section conditional. Semua section lama dipertahankan.
+
+Evidence candidate remote read-back identik dengan payload:
+
+- Handoff: commit `33ea2968afd8fc2ceadedff2e27aca99db8fbd61`, blob `f0a536c08b11d4fc86680f03782605a1bac4313e`.
+- Agent Instruction: commit `72fa2df4d5c0d72d42f37a49bfa6552f00f320c0`, blob `f23108afecee0a07da0e3cd676fdd12248e0fb3d`.
+- PCI, Guide, Registry tidak membutuhkan delta tambahan dari audit P4 ini.
+
+Scope: desain dan consistency review; bukan klaim validasi perilaku GPT pada interaksi mendatang. Rekonsiliasi current main/branch divergence ditangguhkan sampai P6 sesuai keputusan user. Canonical main, devlog, implementation, dan PCI aktif tidak dimutasi.
+
+Next action: verifikasi consolidated persistence dan lanjut P5 — Scenario-Based Design Evaluation. Date version final ditetapkan pada final materialization.
