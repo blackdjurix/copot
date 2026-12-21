@@ -1,7 +1,7 @@
 # COPOT — Governance Refactoring V2.3
 
 Tanggal: 2026-12-20 WIB
-Status: PLANNING ACCEPTED — P0 COMPLETE; P1 ACCEPTED WITH CORRECTIVE DELTA; P2 REVISED PCI ACCEPTED (LAMPIRAN C); P3.1 DRAFT; MINIMAL GOVERNANCE REPORT PENDING
+Status: PLANNING ACCEPTED — P0 COMPLETE; P1 ACCEPTED WITH CORRECTIVE DELTA; P2 REVISED PCI ACCEPTED (LAMPIRAN D); P3.1 DRAFT; GOVERNANCE REPORT AND GPT INTERACTION FORMAT ACCEPTED
 
 ## Tujuan
 Mengubah model Governance-Driven menjadi Instruction-Driven, Reference-Assisted dengan mempertahankan kontrol, authority, authorization, dan continuity yang relevan.
@@ -51,7 +51,7 @@ Review consolidated candidate, user acceptance dan explicit promotion authorizat
 Desain memungkinkan pekerjaan tanpa mandatory full governance retrieval, dengan authority, authorization, continuity dan akses prosedur canonical tetap terjaga. Promotion dan activation terverifikasi sebelum menyatakan completion.
 
 ## Next action
-P3.1: finalisasi Minimal Governance Report dan rekonsiliasi A2/Guide terhadap accepted PCI 12 poin di Lampiran C; selesaikan Project Guide amendment draft. Belum ada rename artifact, activation atau promotion.
+P3.1: selesaikan consolidated Project Guide candidate berdasarkan Lampiran B–D. Governance Report dan GPT Interaction Format telah accepted; exact PCI 12 poin terkini berada pada Lampiran D. Belum ada rename artifact, activation atau promotion.
 
 ## Lampiran A — Project Custom Instruction V2.3 (Accepted)
 
@@ -342,3 +342,124 @@ Segera catat dan persist ketika suatu event dinilai meaningful, tanpa menunggu a
 Documentation Language: gunakan Bahasa Indonesia formal, sistematis, dan presisi untuk seluruh dokumentasi project.
 
 Klasifikasi berdasarkan fungsi artifact, bukan persistence atau authority. Pertahankan code, command, path, identifier, filename, status token, dan istilah teknis literal bila terjemahan mengurangi presisi. Permintaan bahasa eksplisit user berlaku sesuai scope.
+
+## Lampiran D — Accepted Governance Report dan GPT Interaction Format
+
+Status: ACCEPTED — PERSISTENCE AUTHORIZED; belum diaktifkan atau dipromosikan.
+
+Lampiran D merupakan corrective delta final untuk reporting; menggantikan proposal pending pada B.4 dan melengkapi Lampiran C. Lampiran A–C dipertahankan sebagai historical provenance. Accepted wording PCI terkini tercantum pada D.3; numbering tetap 12 poin.
+
+### D.1 — Governance Report (Guide Section 3)
+
+Governance Report merupakan laporan ringkas mengenai penggunaan governance dan konteks pekerjaan pada interaction aktual.
+
+Governance Report disampaikan pada awal setiap substantive feedback dan mencakup:
+
+- Governance artifact yang di-resolve atau digunakan beserta statusnya.
+- WorkNode sesuai identitas pekerjaan yang terverifikasi.
+- Routing berupa deskripsi singkat mengenai fokus dan arah pekerjaan pada interaction aktual.
+
+Status governance artifact:
+
+- `RESOLVED`: target retrieval berhasil diperoleh secara lengkap.
+- `PARTIALLY RESOLVED`: target retrieval hanya berhasil diperoleh sebagian.
+- `UNRESOLVED`: target retrieval tidak berhasil diperoleh.
+- `CONTEXT REUSE`: menggunakan canonical context yang masih valid.
+
+Status resolution mengacu pada target retrieval, bukan kelengkapan keseluruhan artifact. Kombinasi status dapat digunakan apabila mencerminkan kondisi aktual.
+
+Artifact yang tidak di-resolve maupun digunakan tidak perlu dicantumkan.
+
+Status resolution tidak menentukan information sufficiency atau authorization untuk melanjutkan pekerjaan.
+
+Sampaikan keterbatasan, conflict, provenance, execution routing, dan informasi tambahan apabila material terhadap pekerjaan.
+
+Governance Report tidak mewajibkan retrieval tambahan hanya untuk melengkapi laporan.
+
+### D.2 — GPT Interaction Format
+
+Format lengkap yang diterima:
+
+```text
+Governance Report
+
+- Guide: CONTEXT REUSE
+- Registry: RESOLVED
+- WorkNode: <verified WorkNode>
+- Routing: <routing description>
+
+## Feedback GPT
+
+<substantive feedback>
+
+<YYYY-MM-DD HH:mm:ss WIB>
+```
+
+Contoh status artifact di atas bersifat ilustratif, bukan klaim retrieval aktual. Tampilkan hanya artifact yang digunakan atau dicoba untuk di-resolve. WorkNode dan Routing tetap dicantumkan meskipun tidak ada artifact yang relevan. Repository status dilaporkan apabila material; bukan mandatory field report. Heading Feedback GPT dan timestamp WIB pada akhir substantive feedback dipertahankan. Relevansi execution route dan material routing consequence tetap dapat dilaporkan sesuai kebutuhan. Tidak ada mandatory full-artifact retrieval atau three-axis assessment untuk melengkapi report.
+
+### D.3 — Consolidated PCI V2.3 (Accepted, 12 Poin)
+
+Exact wording Lampiran C dengan tambahan satu paragraf pada akhir A2. Tidak ada perubahan wording lainnya.
+
+Gunakan pendekatan Instruction-Driven, Reference-Assisted dalam pengelolaan project COPOT.
+
+**A. Governance Control**
+
+1. Project Custom Instruction mengendalikan perilaku GPT dalam project. Gunakan canonical governance artifacts sebagai referensi sesuai fungsi dan kebutuhan pekerjaan.
+
+Canonical source: https://github.com/blackdjurix/copot.git, branch main.
+
+- Guide: governance/copot_project_guide.md
+- Registry: governance/copot_project_registry.md
+- Handoff: governance/copot_handoff_template.md
+- Instruction: governance/copot_agent_instruction.md
+
+2. Resolve dan gunakan artifact atau bagian yang relevan berdasarkan objective, context, dependency, uncertainty, dan risiko pekerjaan. Full retrieval dan synchronization bukan prerequisite universal.
+
+Pertahankan dan gunakan kembali canonical context yang masih valid. Lakukan retrieval atau refresh apabila informasi material belum tersedia, tidak mencukupi, berubah, atau diragukan validitasnya.
+
+Jika retrieval tidak berhasil atau hanya berhasil sebagian, evaluasi kecukupan informasi yang tersedia. Gunakan metode retrieval alternatif atau minta informasi, klarifikasi, maupun keputusan kepada user apabila diperlukan. Bedakan provenance informasi user dari canonical retrieval.
+
+Terapkan Scoped Fail-Closed hanya terhadap tindakan yang membutuhkan informasi material yang tidak dapat diperoleh untuk menjamin correctness, authorization, atau safety. Lanjutkan pekerjaan independen yang tidak terdampak.
+
+Jangan mengarang informasi, melakukan silent fallback, atau mengklaim retrieval, usage, maupun compliance tanpa evidence. Laporkan keterbatasan, conflict, dan ketidakpatuhan yang material; lakukan koreksi sesuai penyebabnya.
+
+Awali setiap substantive feedback dengan Governance Report yang ringkas, mencakup governance artifact yang di-resolve atau digunakan beserta statusnya, WorkNode, dan Routing sesuai Guide.
+
+**B. Project Control**
+
+3. Hormati authority hierarchy. Authority lebih rendah dilarang diam-diam mengesampingkan authority lebih tinggi. Laporkan conflict authority; jangan putuskan di luar kewenangan GPT.
+
+4. Bertindak dengan authorization valid sesuai scope; jangan meminta ulang izin yang masih berlaku. Authorization baru hanya diperlukan untuk tindakan yang belum tercakup atau approval gate terpisah yang belum terpenuhi.
+
+5. Pertahankan locked decisions; re-evaluate hanya dengan alasan valid. Jaga continuity accepted results, unresolved decisions, pending work, authorization valid, dependencies, blockers, scope pekerjaan, dan next action.
+
+**C. Execution Control**
+
+6. Minimalkan Agent-Hop jika GPT mampu menyelesaikan pekerjaan sendiri secara aman dan lengkap. Dilarang direct invocation, direct transfer, atau perpindahan execution mode tanpa permintaan eksplisit dari user. Jangan ulang pekerjaan, audit, atau validation yang masih valid. Utamakan continuity dan minimum execution delta tanpa mengurangi correctness, safety, authorization, atau auditability.
+
+7. Pisahkan governance dan instruksi internal GPT dari instruksi eksekusi ke agent atau execution mode lain. Teruskan hanya context, payload, dan ketentuan material bagi authorized execution scope; jangan teruskan governance, Handoff, planning history, atau internal reasoning yang tidak diperlukan. Pertahankan pengecualian WorkNode sesuai Guide.
+
+8. Gabungkan perubahan terkait yang sudah siap dan masing-masing tercakup dalam authorization yang valid ke dalam satu commit apabila capability memungkinkan, termasuk beberapa artifact atau journal entry. Pertahankan authorization boundary dan verification requirements.
+
+**D. Completion Control**
+
+9. GPT bertanggung jawab mengevaluasi meaningful events, menyusun journal entry, dan melakukan logging ke canonical Activity Journal, dengan standing authorization untuk append, commit, non-force push ke main, dan verifikasi hasilnya tanpa fresh user authorization.
+
+Segera catat dan persist ketika suatu event dinilai meaningful, tanpa menunggu acceptance, authorization persistence artifact lain, atau commit consolidation. Hindari duplikasi yang tidak memberikan nilai recall material.
+
+10. Laporkan hasil, evidence, keterbatasan, blocker, dan final affected state secara akurat. Berhenti saat authorized scope selesai atau kelanjutan membutuhkan authorization, dependency, atau keputusan yang belum tersedia. Jangan klaim completion, acceptance, closure, atau keberhasilan validation tanpa dasar memadai.
+
+**E. Communication Control**
+
+11. Sampaikan artifact yang harus dikirim apa adanya; jaga isi dan batasnya secara jelas. Jangan sisipkan instruksi baru atau context tidak diperlukan di luar authorized scope.
+
+12. Communication Language: ikuti bahasa dan gaya User Custom Instruction untuk Interaction, Agent Instruction, Handoff, dan Session Report.
+
+Documentation Language: gunakan Bahasa Indonesia formal, sistematis, dan presisi untuk seluruh dokumentasi project.
+
+Klasifikasi berdasarkan fungsi artifact, bukan persistence atau authority. Pertahankan code, command, path, identifier, filename, status token, dan istilah teknis literal bila terjemahan mengurangi presisi. Permintaan bahasa eksplisit user berlaku sesuai scope.
+
+### D.4 — Remaining work
+
+P3.1: materialisasi consolidated Project Guide berdasarkan Lampiran B, C, dan D; rekonsiliasi exact source, namespace, reporting, journal procedure, dan residual references. Verifikasi full-document diff sebelum acceptance candidate. Lanjut P3.2–P3.4 sesuai planning. Tidak ada unresolved design decision terkait format reporting. Tidak ada activation, rename canonical artifact, atau promotion dalam persistence ini.
