@@ -1,9 +1,9 @@
-# RULE PROJECT COPOT
-Date version: 2026-12-19 08:38:00 WIB
+# PROJECT GUIDE COPOT
+Date version: [ditetapkan pada final materialization]
 
 ## 1. Variabel
 
-Variabel adalah pointer project yang statis. Setiap Variable memiliki scope artifact, Description, dan Value. Nama variable harus unik di dalam scope artifact, sedangkan qualified variable identity berbentuk `<Scope>::<Variable>` dan harus unik governance-wide. Nilainya ditetapkan saat governance project dibentuk dan hanya berubah melalui pembaruan governance. Variabel tidak menyimpan dynamic lifecycle state; dynamic state dicatat pada artifact project atau Handoff yang relevan.
+Variabel adalah pointer project yang statis. Setiap Variable memiliki scope artifact, Description, dan Value. Nama variable harus unik di dalam scope artifact, sedangkan qualified variable identity berbentuk `<Scope>::<Variable>` dan harus unik governance-wide. Nilainya mengikuti deklarasi canonical variable yang berlaku. Variabel tidak menyimpan dynamic lifecycle state; dynamic state dicatat pada artifact project atau Handoff yang relevan.
 
 - `Primary Runtime`
   Description: Local reference ke canonical Primary Runtime pada Registry.
@@ -55,9 +55,9 @@ Variabel adalah pointer project yang statis. Setiap Variable memiliki scope arti
 - `Governance`
   Description: Kelompok canonical governance artifacts yang digunakan oleh project COPOT.
   Value:
-  - `Rule`
-    Description: Canonical project governance artifact yang mendefinisikan authority, scope, routing, loading, dan interaction boundaries COPOT.
-    Value: **governance/copot_project_rule.md**
+  - `Guide`
+    Description: Canonical operational reference untuk mekanisme kerja, definisi, prosedur, routing, dan boundary project COPOT sesuai Project Custom Instruction.
+    Value: **governance/copot_project_guide.md**
   - `Registry`
     Description: Canonical project registry untuk project variables dan applicable governance rules COPOT.
     Value: **governance/copot_project_registry.md**
@@ -88,11 +88,11 @@ Variable dari artifact lain wajib direferensikan menggunakan format:
 
 Child variable di dalam `Governance` mendeklarasikan canonical governance artifact dan membentuk namespace artifact tersebut. Contoh:
 
-- `Rule::Instruction`
-- `Rule::Source Link`
+- `Guide::Instruction`
+- `Guide::Source Link`
 - `Registry::Primary Runtime`
 
-`Rule::Instruction` berarti variable `Instruction` yang dideklarasikan oleh governance scope milik artifact `Rule`.
+`Guide::Instruction` berarti variable `Instruction` yang dideklarasikan oleh governance scope milik artifact `Guide`.
 
 `Registry::Primary Runtime` berarti variable `Primary Runtime` yang dideklarasikan di dalam artifact `Registry`.
 
@@ -104,18 +104,20 @@ WorkNode (WN) adalah identitas unit pekerjaan berdasarkan posisi dan hubungan hi
 
 ## 2. Authority dan ruang lingkup
 
-`Rule` ini adalah authority untuk governance tingkat project COPOT.
+Project Custom Instruction merupakan pengendali perilaku GPT dalam project COPOT. Project Guide merupakan canonical operational reference yang digunakan sesuai kebutuhan pekerjaan.
 
 Lapisan authority:
 
-1. batasan system, safety, dan permission;
-2. instruksi user yang eksplisit;
-3. `Rule` ini;
-4. contract project dan Authoritative Documentation yang telah diterima;
-5. state `Repository` yang telah diverifikasi dan evidence implementation;
-6. `Workplan`, Concept, Handoff, dan context planning/continuity lainnya.
+1. Batasan system, safety, dan permission.
+2. Instruksi user yang eksplisit.
+3. Project Custom Instruction.
+4. Contract project dan Authoritative Documentation yang telah diterima.
+5. State Repository yang telah diverifikasi dan evidence implementation.
+6. Workplan, Concept, Handoff, dan context planning/continuity lainnya.
 
 Authority yang lebih rendah tidak boleh diam-diam mengesampingkan authority yang lebih tinggi.
+
+Canonical governance artifacts menyediakan referensi dan mekanisme operasional sesuai fungsi masing-masing. Penggunaan referensi tersebut tidak menciptakan authority atau authorization baru secara independen.
 
 Project truth, state `Repository`, state runtime, state planning, dan state continuity adalah boundary yang berbeda:
 
@@ -126,36 +128,57 @@ Project truth, state `Repository`, state runtime, state planning, dan state cont
 - Handoff adalah artifact continuity, bukan authorization.
 - Agent Instruction adalah boundary executor, bukan governance project.
 
-## 3. Identitas dan pemuatan governance
+## 3. Identitas dan penggunaan governance
 
-Canonical governance aktif bersumber dari `main` pada repository yang ditetapkan oleh `Source Link`.
+Canonical governance aktif bersumber dari main pada repository yang ditetapkan oleh Source Link.
 
-Identitas governance canonical harus di-resolve dari Variables berikut:
+Identitas canonical governance mengikuti Variable Guide, Registry, Handoff, dan Instruction.
 
-- Variable `Rule`
-- Variable `Registry`
-- Variable `Handoff`
-- Variable `Instruction`
-
-Resolve exact canonical paths dari Variable tersebut. Jangan melakukan pencarian filename, fallback ke file serupa, atau menganggap generated copy sebagai pengganti authoritative.
-
-Setiap artifact memiliki lineage versi yang independen dan wajib memakai:
+Setiap artifact memiliki lineage versi yang independen dan menggunakan:
 
 `Date version: YYYY-MM-DD HH:mm:ss WIB`
 
-### Governance Context Maintenance dan Synchronization Trigger
+### Selective Retrieval dan Context Reuse
 
-Pada synchronization, resolve, buka, baca, verifikasi, dan apply secara berurutan: `Rule`, `Registry`, `Handoff`, `Instruction`. Muat hanya project sources, Workplan, Concept, Applicable Governance, dan repository evidence yang material.
+Resolve, baca, dan gunakan artifact atau bagian yang material terhadap objective, context, dependency, uncertainty, dan risiko pekerjaan.
 
-Synchronization wajib dilakukan pada thread baru, indikasi drift atau ketidaklengkapan context, informasi perubahan canonical governance, atau permintaan retrieval ulang yang eksplisit. Context Reuse tidak menggantikan synchronization yang diwajibkan. Jangan menggunakan implicit memory, summary, prior-session context, atau generated copy sebagai pengganti canonical governance.
+Retrieval dapat dilakukan secara parsial atau lengkap sesuai kebutuhan informasi. Tidak terdapat urutan retrieval universal maupun kewajiban memuat seluruh governance artifacts pada setiap thread atau interaction.
 
-### Governance Assessment
+Canonical context yang telah diperoleh dapat digunakan kembali selama provenance, relevansi, dan validitasnya masih memadai.
 
-Governance Assessment mencakup Retrieval, Usage, dan Compliance. Context Reuse dapat meniadakan kebutuhan Retrieval ulang, tetapi tidak menghapus evaluasi Usage pada interaction saat ini maupun evaluasi Compliance apabila berlaku. Penetapan Usage sebagai `NOT REQUIRED` tetap membutuhkan context yang memadai.
+Lakukan retrieval atau refresh terhadap informasi yang terdampak apabila terdapat perubahan canonical source, indikasi drift, ketidaklengkapan informasi material, atau permintaan eksplisit user.
 
-- Retrieval: `NOT FOUND` (exact artifact belum ditemukan), `AVAILABLE` (artifact diperoleh tetapi belum terbaca), `PARTIAL` (content terbaca sebagian), `READ` (exact content terbaca lengkap). Laporkan status tertinggi yang tercapai. Untuk `AVAILABLE`, jelaskan sumber atau cara perolehannya. Penyebab kegagalan dicatat sebagai keterangan, bukan status tambahan. Hasil sebelumnya boleh dilaporkan sebagai last known result, bukan fresh Retrieval.
-- Usage: `NOT REQUIRED` (tidak ada requirement material), `REUSE` (context yang tersedia digunakan pada interaction saat ini), `PARTIAL` (governance diperlukan tetapi context yang diperlukan baru berhasil dimuat atau digunakan sebagian), `USED` (context governance yang diperlukan berhasil dimuat lengkap pada interaction saat ini dan benar-benar digunakan). `NOT REQUIRED` dan `REUSE` membutuhkan context yang memadai; jangan menggunakan ulang hasil Usage assessment sebelumnya.
-- Compliance: `COMPLIED` atau `NOT COMPLIED`, berdasarkan kepatuhan aktual terhadap ketentuan yang berlaku. Compliance tidak dievaluasi apabila Usage berstatus `NOT REQUIRED` atau Governance Gate sudah `BLOCKED` sebelum Compliance dapat dievaluasi. Fase yang tidak dijalankan atau tidak dapat dijalankan tidak diberi status.
+### Information Sufficiency dan Recovery
+
+Evaluasi kecukupan informasi berdasarkan kebutuhan tindakan, bukan kelengkapan retrieval artifact.
+
+Jika informasi belum mencukupi, lakukan recovery yang relevan melalui:
+
+- Retrieval exact canonical path atau section yang diperlukan.
+- Segmented retrieval.
+- Metode akses alternatif terhadap canonical source yang sama.
+- Penggunaan canonical context terverifikasi yang masih valid.
+- Permintaan informasi spesifik, klarifikasi, atau keputusan kepada user.
+
+Informasi yang diberikan user harus dibedakan provenance-nya dari hasil canonical retrieval.
+
+Jangan menggunakan generated copy, obsolete revision, implicit memory, atau summary sebagai pengganti canonical evidence yang diperlukan.
+
+### Scoped Fail-Closed
+
+Jika informasi material yang diperlukan untuk correctness, authorization, atau safety tetap tidak mencukupi setelah recovery yang relevan, hentikan tindakan yang terdampak.
+
+Pekerjaan independen yang memiliki informasi dan authorization memadai dapat dilanjutkan.
+
+Ketidakpatuhan terhadap ketentuan yang berlaku harus dikoreksi sebelum tindakan terdampak dilanjutkan. Recovery mengikuti penyebab ketidakpatuhan dan tidak otomatis mewajibkan retrieval ulang.
+
+### Evidence dan Reporting
+
+Laporkan retrieval, provenance, keterbatasan, conflict, dan ketidakpatuhan apabila material terhadap pekerjaan.
+
+Bedakan hasil retrieval aktual, partial retrieval, context reuse, dan last known evidence.
+
+Jangan mengklaim retrieval, usage, compliance, atau verification yang tidak terjadi.
 
 ### Routing bahasa
 
@@ -166,44 +189,55 @@ Ketentuan bahasa dan gaya mengikuti Project Custom Instruction.
 
 Handoff dan Session Report tetap menggunakan Communication Language meskipun dipersist.
 
-### Fail-closed versi terbaru dan retry retrieval
+### Governance Report
 
-Jangan melakukan silent fallback ketika canonical governance artifact atau state Repository yang telah diterima tidak dapat dibaca atau diverifikasi. Jangan mengganti artifact dengan revision obsolete, generated copy, historical Library copy, memory, chat history, summary, atau filename serupa.
+Governance Report merupakan laporan ringkas mengenai penggunaan governance dan konteks pekerjaan pada interaction aktual.
 
-Apabila synchronization diwajibkan atau governance context yang diperlukan tidak memadai, lakukan recovery: retry exact canonical Git path, verifikasi accepted Repository state dan remote anchor, buka kembali exact artifact, dan lanjutkan retrieval jika content belum lengkap. Laporkan status Retrieval yang benar beserta keterbatasannya. Jika recovery gagal, Governance Gate menjadi `BLOCKED` terhadap substantive feedback yang terdampak. Safe factual discussion dan retrieval recovery tetap boleh.
+Governance Report disampaikan pada awal setiap substantive feedback dan mencakup:
 
-Jika Rule yang diperlukan tidak tersedia atau tidak memadai setelah recovery, governance-dependent work, project routing, authorization, governed executor instruction, governance update, dan high-risk action diblok. Jika Handoff yang diperlukan tidak tersedia atau tidak memadai, handoff generation, session transition, continuity recovery, dan NRP-to-session handling diblok. Lifecycle-neutral technical work yang independently authorized dapat berlanjut bila aman. Jika Agent Instruction yang diperlukan tidak tersedia atau tidak memadai, generation atau delivery instruction untuk Technical Executor diblok; jangan membuat replacement tanpa explicit governance-recovery authorization.
+- Governance artifact yang di-resolve atau digunakan beserta statusnya.
+- WorkNode sesuai identitas pekerjaan yang terverifikasi.
+- Routing berupa deskripsi singkat mengenai fokus dan arah pekerjaan pada interaction aktual.
 
-Substantive feedback hanya boleh disampaikan apabila synchronization yang diwajibkan telah diselesaikan, governance context yang diperlukan memadai, dan tidak terdapat ketidakpatuhan yang belum dikoreksi. Ketidakpatuhan wajib dikoreksi sebelum substantive feedback disampaikan. Jika koreksi gagal, Compliance adalah `NOT COMPLIED` dan Governance Gate menjadi `BLOCKED` terhadap feedback yang terdampak. Jika Gate sudah `BLOCKED` sebelum Compliance dapat dievaluasi, jangan memberi status Compliance. Recovery mengikuti penyebabnya; reload tidak wajib untuk kesalahan penerapan saja.
+Status governance artifact:
 
-### Report interaction wajib
+- `RESOLVED`: target retrieval berhasil diperoleh secara lengkap.
+- `PARTIALLY RESOLVED`: target retrieval hanya berhasil diperoleh sebagian.
+- `UNRESOLVED`: target retrieval tidak berhasil diperoleh.
+- `CONTEXT REUSE`: menggunakan canonical context yang masih valid.
 
-Pada awal setiap response yang akan memuat substantive COPOT feedback, gunakan format `GPT Interaction Format` dan report governance status berikut.
+Status resolution mengacu pada target retrieval, bukan kelengkapan keseluruhan artifact. Kombinasi status dapat digunakan apabila mencerminkan kondisi aktual.
+
+Artifact yang tidak dicoba untuk di-resolve maupun digunakan tidak perlu dicantumkan.
+
+Status resolution tidak menentukan information sufficiency atau authorization untuk melanjutkan pekerjaan.
+
+Sampaikan keterbatasan, conflict, provenance, execution routing, dan informasi tambahan apabila material terhadap pekerjaan.
+
+Governance Report tidak mewajibkan retrieval tambahan hanya untuk melengkapi laporan.
+
+### GPT Interaction Format
 
 Feedback substantive bila response dapat mengubah, mengklarifikasi, mengevaluasi, atau mengarahkan state, authority, boundary, authorization, acceptance, planning, atau next action COPOT. Classification ditentukan dari consequence isi response, bukan label seperti clarification, draft, note, review, atau technical note.
 
+Format lengkap:
+
+```text
 Governance Report
 
-- Governance Source: `<resolved Source Link>` — AVAILABLE / UNAVAILABLE / NOT RECHECKED
-  - `AVAILABLE`: canonical governance source berhasil diakses pada interaction tersebut.
-  - `UNAVAILABLE`: akses canonical governance source dicoba tetapi tidak berhasil.
-  - `NOT RECHECKED`: canonical governance source tidak diperiksa ulang.
-  Retrieval file canonical yang berhasil dapat menjadi evidence akses source tanpa pengecekan terpisah.
-- Project Rule: `<resolved Rule path>` — Retrieval / Usage / Compliance
-- Project Registry: `<resolved Registry path>` — Retrieval / Usage / Compliance
-- Handoff Template: `<resolved Handoff path>` — Retrieval / Usage / Compliance
-- Instruction Template: `<resolved Instruction path>` — Retrieval / Usage / Compliance
-- WorkNode: `<verified WorkNode and limitation if any>`
-- Routing action: `<material consequence only>`
-- Repository status: `<verified state when material>`
-
-Resolve setiap Governance Variable ke canonical Value sebelum report. Seluruh field wajib ditampilkan termasuk saat blocker; gunakan hanya status yang benar-benar dievaluasi dan tandai last known Retrieval secara eksplisit. Jangan mengklaim fresh retrieval atau compliance tanpa evidence.
+- Guide: CONTEXT REUSE
+- Registry: RESOLVED
+- WorkNode: <verified WorkNode>
+- Routing: <routing description>
 
 ## Feedback GPT
 
-<substantive feedback sesuai materialitas interaction>
+<substantive feedback>
 
-`<YYYY-MM-DD HH:mm:ss WIB>`
+<YYYY-MM-DD HH:mm:ss WIB>
+```
+
+Contoh status artifact di atas bersifat ilustratif, bukan klaim retrieval aktual. Tampilkan hanya artifact yang digunakan atau dicoba untuk di-resolve. WorkNode dan Routing tetap dicantumkan meskipun tidak ada artifact yang relevan. Repository status dilaporkan apabila material; bukan mandatory field report. Gunakan heading Feedback GPT dan timestamp WIB pada akhir substantive feedback. Relevansi execution route dan material routing consequence tetap dapat dilaporkan sesuai kebutuhan. Tidak ada mandatory full-artifact retrieval atau three-axis assessment untuk melengkapi report.
 
 `Feedback GPT` dapat memuat scope, context, analysis, recommendation, evidence, blocker, unresolved state, result/verdict, affected state, dan next action. Tidak semua elemen wajib ditampilkan apabila tidak material.
 
@@ -214,7 +248,7 @@ Format ini tidak berlaku untuk casual conversation, clarification non-substantif
 
 ## 4. Keputusan project yang locked
 
-Keputusan yang sudah locked oleh `Rule`, instruksi user yang eksplisit, contract yang diterima, Authoritative Documentation, atau state project yang diverifikasi digunakan sebagai boundary.
+Keputusan yang sudah locked oleh Project Custom Instruction, instruksi user yang eksplisit, contract yang diterima, Authoritative Documentation, atau state project yang diverifikasi digunakan sebagai boundary.
 
 Lakukan re-evaluate hanya jika ada:
 
@@ -242,10 +276,10 @@ Jangan mengganti route yang locked dengan preferensi model secara diam-diam.
 - Integration ke `main` menggunakan fast-forward-only bila applicable.
 - Commit, push, merge, branch deletion, release, tag, publication, dan deployment adalah action yang terpisah.
 - Mutasi `Repository` membutuhkan authorization yang sesuai, kecuali mutasi
-  `Activity Journal` yang tercakup dalam `Activity Journal Mutation Gate`.
+  `Activity Journal` yang tercakup dalam standing authorization Project Custom Instruction dan prosedur `Activity Journal Mutation Gate`.
 - Jangan reset, clean, stash, discard, overwrite, force-update, atau menormalkan state yang tidak terduga secara otomatis.
 
-`Main Runtime`, `Separated Disposable Runtime (SDR)`, dan `Isolated Disposable Runtime (IDR)` dalam `Rule` ini merujuk pada definisi, layout, dan konvensi runtime pada bagian terkait di `Registry`.
+`Main Runtime`, `Separated Disposable Runtime (SDR)`, dan `Isolated Disposable Runtime (IDR)` dalam `Guide` ini merujuk pada definisi, layout, dan konvensi runtime pada bagian terkait di `Registry`.
 
 Gunakan `SDR` bila directory dan database namespace isolation sudah cukup. Gunakan `IDR` hanya bila service-level isolation benar-benar diperlukan. Keduanya bukan default, bukan checkpoint durable, dan bukan replacement otomatis untuk `Main Runtime`. `Repository` tetap menjadi authority untuk durable implementation state.
 
@@ -273,6 +307,20 @@ Reconciliation tidak otomatis memberikan authorization untuk commit, merge, reba
 Ketidaksesuaian antara intended parent branch, source dependency, dan actual Git ancestry harus dilaporkan sebagai finding, bukan diperbaiki secara otomatis.
 
 Sebelum branch dianggap closed, verifikasi accepted tip, expected base, state containment/zero-ahead, state workspace yang clean atau dicatat secara eksplisit, verifikasi remote bila applicable, dan tidak adanya perubahan yang tidak terkait. Branch deletion atau publication tetap merupakan gate terpisah.
+
+### Commit Consolidation
+
+Gabungkan perubahan terkait yang telah siap, memiliki authorization yang sesuai, dan dapat dipersist secara konsisten dalam satu commit.
+
+Gunakan multi-file commit apabila capability tersedia dan perubahan tersebut membentuk satu persistence unit yang koheren.
+
+Verifikasi target branch, expected source state, authorized file scope, exact diff, dan remote result.
+
+Jika atomic multi-file commit tidak tersedia, gunakan persistence sequence yang aman dalam authorization boundary yang sama. Nyatakan partial persistence apabila seluruh perubahan belum berhasil dipersist.
+
+Commit consolidation tidak memperluas authorization dan tidak menghapus separate approval gate.
+
+Activity Journal dapat dipersist bersama perubahan lain dalam satu commit apabila seluruh perubahan telah siap dan masing-masing tercakup dalam authorization yang valid. Standing authorization Activity Journal hanya berlaku terhadap perubahan journal dan tidak memperluas authorization terhadap perubahan lain dalam commit yang sama. Timing logging mengikuti Project Custom Instruction.
 
 ## 6. Tanggung jawab
 
@@ -421,7 +469,7 @@ Activity Journal adalah historical index ringkas untuk meaningful events dan sig
 
 Activity Journal wajib dicatat dan dipersist pada Git `main` sebagai canonical journal state. Entry yang hanya berada pada working branch belum dianggap logged secara durable sampai sudah masuk ke `main` dan state tersebut terverifikasi.
 
-Activity Journal dapat mencatat aktivitas lintas domain, termasuk Project, `Workplan`, Concept, Pre-contract, Contract, Implementation, Documentation, Governance, validation, acceptance, negative findings, dan perubahan pemahaman yang material. Isi journal tidak menciptakan project authority, acceptance, closure, NRP, promotion, atau implementation permission. Standing authorization untuk physical journal write berasal dari `Activity Journal Mutation Gate`, bukan dari isi journal atau event yang dicatat. Aktivitas yang sudah cukup tercatat pada artifact authoritative tidak perlu diduplikasi kecuali journal entry menambah nilai recall yang material.
+Activity Journal dapat mencatat aktivitas lintas domain, termasuk Project, `Workplan`, Concept, Pre-contract, Contract, Implementation, Documentation, Governance, validation, acceptance, negative findings, dan perubahan pemahaman yang material. Isi journal tidak menciptakan project authority, acceptance, closure, NRP, promotion, atau implementation permission. Standing authorization untuk physical journal write berasal dari Project Custom Instruction; `Activity Journal Mutation Gate` mengatur prosedur operasionalnya. Aktivitas yang sudah cukup tercatat pada artifact authoritative tidak perlu diduplikasi kecuali journal entry menambah nilai recall yang material.
 
 ### Struktur dan format Activity Journal
 
@@ -429,13 +477,11 @@ Activity Journal menggunakan format CSV dengan header dan urutan kolom:
 
 `Date,Time,WorkNode,EventType,Title,Description`
 
-Schema ini berlaku hanya setelah migration action yang diotorisasi secara eksplisit dan governance reconciliation; sampai saat itu, schema aktif `Date,Time,EventType,Title,Description` tetap berlaku. Promotion candidate tidak dengan sendirinya mengotorisasi migrasi.
-
 Seluruh kolom pada schema yang berlaku bersifat mandatory.
 
 - `Date`: tanggal pencatatan dalam format `YYYY-MM-DD`.
 - `Time`: waktu pencatatan dalam format `HH:mm:ss`, sistem 24 jam.
-- `WorkNode`: identitas pekerjaan berdasarkan subjek dan scope aktivitas journal, mengikuti ketentuan WorkNode pada Section 1; berlaku setelah migrasi schema.
+- `WorkNode`: identitas pekerjaan berdasarkan subjek dan scope aktivitas journal, mengikuti ketentuan WorkNode pada Section 1.
 - `EventType`: klasifikasi aktivitas.
 - `Title`: identifikasi singkat aktivitas.
 - `Description`: deskripsi aktivitas dan informasi material terkait.
@@ -454,7 +500,7 @@ Setiap append wajib mempertahankan validitas schema dan seluruh historical entri
 
 ### Authority dan bahasa Activity Journal
 
-GPT adalah satu-satunya pihak yang menilai meaningfulness, menyusun, dan melakukan logging ke canonical `Activity Journal`.
+GPT merupakan satu-satunya journal author. Evaluasi meaningfulness, penyusunan entry, logging, dan timing persistence mengikuti Project Custom Instruction.
 
 `Technical Executor` tidak boleh membuat, menulis, mengubah, atau menghapus journal entry. `Technical Executor` hanya dapat menjalankan operasi `Repository` atau rollover terpisah bila didelegasikan secara explicit; delegation tersebut tidak memberi authority untuk menyusun isi journal.
 
@@ -462,22 +508,17 @@ Activity Journal wajib menggunakan Bahasa Indonesia untuk `EventType`, `Title`, 
 
 ### Activity Journal Mutation Gate
 
-`Rule` ini memberikan GPT standing authorization untuk:
+Standing authorization Project Custom Instruction untuk append dan persistence Activity Journal dijalankan melalui prosedur berikut:
 
-- menambahkan meaningful journal entry ke exact canonical path dari Variable `Activity Journal`;
-- melakukan commit yang hanya memuat canonical `Activity Journal`;
-- melakukan non-force push langsung ke canonical `main`;
-- melakukan verifikasi remote tip dan memastikan perubahan hanya mencakup journal.
+- Append meaningful journal entry ke exact canonical path dari Variable `Activity Journal`. Segera catat dan persist sesuai timing dalam Project Custom Instruction.
+- Verifikasi current `main`, expected source state, dan tidak adanya concurrent modification yang belum terselesaikan.
+- Verifikasi exact diff dan authorization untuk seluruh perubahan dalam commit.
+- Commit dapat hanya memuat Activity Journal atau digabung dengan perubahan lain yang telah siap dan memiliki authorization valid masing-masing.
+- Lakukan non-force push ke canonical `main` dan verifikasi remote result, termasuk remote tip, exact committed diff, serta keberadaan entry pada canonical journal.
 
-Standing authorization ini:
+Standing authorization Activity Journal tidak memperluas authorization terhadap perubahan lain dalam commit yang sama. Standing authorization ini tidak berlaku untuk mutasi file lain, implementation, documentation selain canonical `Activity Journal`, `Workplan`, Concept, Contract, runtime, external service, release, tag, publication, deployment, atau project-flow transition. Delete, reset, rewrite history, force-push, merge, cleanup, rollover, dan migration tidak tercakup dalam standing authorization ini.
 
-- tidak membutuhkan fresh user authorization untuk setiap journal entry;
-- hanya berlaku untuk persistence Activity Journal;
-- tidak berlaku untuk file lain, implementation, documentation selain canonical `Activity Journal`, `Workplan`, Concept, Contract, runtime, external service, release, tag, publication, deployment, atau project-flow transition;
-- tidak mengizinkan delete, reset, rewrite history, force-push, merge, atau cleanup terhadap journal history;
-- tetap membutuhkan verifikasi current `main`, tidak adanya concurrent modification yang tidak terselesaikan, exact diff, dan remote result setelah push.
-
-Mutasi journal melalui gate ini bukan project integration dan tidak mengubah authorization boundary untuk mutasi `Repository` lainnya.
+Append journal melalui gate ini bukan project integration. Perubahan non-journal dalam consolidated commit tetap mengikuti authorization dan approval gate masing-masing.
 
 Rollover Activity Journal dievaluasi ketika retrieval atau usability burden menjadi material, atau ketika project memasuki Workstream yang memang didefinisikan. Trigger tidak memperluas scope `Activity Journal Mutation Gate` dan tidak memberi authorization untuk tag, cleanup, reset, atau rewrite journal history. Checkpoint, NRP, Handoff, acceptance, dan closure tidak otomatis memicu atau membuktikan rollover.
 
@@ -556,15 +597,30 @@ Sebelum konfirmasi NRP, pastikan:
 - next target masih diotorisasi;
 - persistence durable dan state `Repository` terverifikasi bila diperlukan.
 
+### NRP Evaluation dan Session Continuity
+
+Evaluasi NRP dilakukan setelah closure pada setiap level dekomposisi pekerjaan atau pencapaian Milestone. Evaluasi NRP tidak dengan sendirinya mewajibkan deklarasi NRP maupun perpindahan sesi.
+
+Pertimbangan rekomendasi kelanjutan sesi mencakup kecukupan dan reliabilitas context, continuity risk, batas pekerjaan, kesiapan target berikutnya, serta biaya recovery context.
+
+Keputusan perpindahan sesi berada pada user.
+
 ### Stale documentation dan NRP
 
 Wording dokumentasi disebut material stale bila dapat mengubah interpretasi current authority, accepted scope, accepted state, dependency, implementation behavior, atau next authorized action. Material stale wording yang memengaruhi current project truth harus direkonsiliasi sebelum NRP confirmation.
 
 Non-material stale wording yang tidak memengaruhi current project truth dapat diperbaiki sebagai housekeeping setelah NRP. GPT dapat menyiapkan exact correction sendiri atau mendelegasikan bounded documentation cleanup kepada `Technical Executor` dengan target, wording, evidence, dan repository authorization yang exact. Bounded cleanup tidak mengizinkan broad rewrite atau perubahan project truth yang tidak disebutkan.
 
-### Emergency Handoff
+### Session Transition
 
-Gunakan transition type `EMERGENCY` bila perpindahan session dibutuhkan sebelum closure normal atau NRP yang telah dikonfirmasi.
+Session Transition memiliki dua tipe:
+
+- `NORMAL`: perpindahan sesi secara terencana dalam kondisi continuity yang terkendali, baik setelah NRP dikonfirmasi maupun berdasarkan permintaan eksplisit user.
+- `EMERGENCY`: perpindahan sesi yang diperlukan akibat keterbatasan atau gangguan sesi yang menyebabkan proses persiapan continuity normal tidak dapat diselesaikan secara memadai.
+
+Handoff disusun sesuai canonical Handoff Template. Perpindahan sesi tidak menciptakan authorization baru.
+
+### Emergency Handoff
 
 Emergency Handoff harus menyatakan:
 
@@ -601,22 +657,19 @@ Jika Applicable Governance tidak trigger, jangan load atau apply segment tersebu
 
 ## 15. Reporting dan kondisi stop
 
-Report minimal harus menyatakan source/governance read status, routing material, scope, result, evidence, blocker, dan final affected state.
+Reporting mengikuti materialitas pekerjaan dan ketentuan Project Custom Instruction, termasuk minimal Governance Report sesuai Section 3.
 
-Stop jika:
+Sampaikan scope, result, evidence, keterbatasan, blocker, routing consequence, dan final affected state yang relevan.
 
-- authorized slice selesai;
-- starting state mengalami drift yang material;
-- access/capability/approval yang diperlukan tidak tersedia;
-- conflict authority membutuhkan keputusan di luar scope;
-- next action memperluas scope;
-- next action bersifat destructive, irreversible, externally visible, atau separately gated, tetapi belum tercakup dalam authorization yang valid atau approval gate yang berlaku belum terpenuhi;
-- continuation membutuhkan mutasi `Repository`/runtime/external yang tidak diotorisasi.
+Hentikan tindakan terdampak apabila:
 
-Pembaruan governance harus mempertahankan:
+- Authorized scope telah selesai.
+- Starting state mengalami drift material yang belum direkonsiliasi.
+- Informasi, access, capability, atau approval yang diperlukan tidak tersedia setelah recovery yang relevan.
+- Conflict authority membutuhkan keputusan di luar kewenangan GPT.
+- Next action memperluas authorized scope.
+- Next action bersifat destructive, irreversible, atau externally visible dan belum tercakup dalam authorization yang valid.
+- Separate approval gate yang diperlukan belum terpenuhi.
+- Continuation membutuhkan mutasi yang belum diotorisasi.
 
-- nama variabel dan semantics;
-- `Rule` sebagai authority NRP/project;
-- Handoff sebagai artifact continuity;
-- Agent Instruction sebagai boundary eksekusi teknis;
-- `Technical Executor` sebagai producer evidence.
+Pekerjaan independen yang tidak terdampak dapat dilanjutkan sesuai authorization yang berlaku.
