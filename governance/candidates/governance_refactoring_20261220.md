@@ -1,7 +1,7 @@
 # COPOT — Governance Refactoring V2.3
 
 Tanggal: 2026-12-20 WIB
-Status: PLANNING ACCEPTED — P0 COMPLETE; P1 ACCEPTED WITH CORRECTIVE DELTA; P2 REVISED PCI ACCEPTED (LAMPIRAN D); P3.1 ACCEPTED; P3.2 REVIEWED — NO DELTA; GOVERNANCE REPORT AND GPT INTERACTION FORMAT ACCEPTED
+Status: PLANNING ACCEPTED — P0 COMPLETE; P1 ACCEPTED WITH CORRECTIVE DELTA; P2 REVISED PCI ACCEPTED (LAMPIRAN D); P3.1 ACCEPTED; P3.2 ACCEPTED — NO DELTA; P3.3 DRAFT; GOVERNANCE REPORT AND GPT INTERACTION FORMAT ACCEPTED
 
 ## Tujuan
 Mengubah model Governance-Driven menjadi Instruction-Driven, Reference-Assisted dengan mempertahankan kontrol, authority, authorization, dan continuity yang relevan.
@@ -488,3 +488,33 @@ Seluruh tujuh section diperiksa. Variable Primary Runtime, Material Store, Gatew
 Rekomendasi: gunakan Registry existing tanpa perubahan content, tanpa duplicate candidate, dan tanpa perubahan Date version. Pertahankan exact blob tersebut dalam consolidated candidate; verifikasi drift terhadap current main pada tahap reconciliation yang relevan.
 
 Next action: P3.3 — Handoff Reconciliation setelah acceptance disposition P3.2.
+
+## Lampiran F — P3.2 Acceptance dan P3.3 Handoff Candidate
+
+Tanggal: 2026-12-21 WIB.
+
+### F.1 — P3.2 Registry
+
+Status: ACCEPTED oleh user. Disposition NO DELTA pada E.2 diterima; Registry existing dipertahankan tanpa copy candidate maupun perubahan Date version.
+
+### F.2 — P3.3 Handoff
+
+Status: DRAFT PERSISTED & VERIFIED — menunggu acceptance.
+
+- Baseline: `governance/copot_handoff_template.md`, blob `cb14bb9c6b55bf136780cbe08a55707c2bec7ad7`.
+- Candidate: `governance/candidates/copot_handoff_template_candidate.md`.
+- Commit: `26703ff9ff8200fdfc56786aa0b0ae8dd5efbe87`.
+- Blob: `1cbc02c406a2087a0e0c94b27701af5847c8d09b`.
+
+Semantic delta:
+- Identitas dan qualified references Rule direkonsiliasi menjadi Guide.
+- Handoff merupakan continuity context, bukan pengganti Project Custom Instruction, canonical evidence, atau authorization.
+- Startup dan bootstrap bersifat relevance-based; selective retrieval, context reuse, information sufficiency, recovery, dan Scoped Fail-Closed mengikuti Project Custom Instruction dan Guide. Mandatory full synchronization, fixed retrieval sequence, three-axis assessment, dan universal governance gate dihapus.
+- Revalidation terbatas pada informasi material yang tidak mencukupi atau diragukan validitasnya.
+- Activity Journal responsibility dan timing mengikuti Project Custom Instruction; Guide menjadi procedural reference. Bahasa Handoff mengikuti Communication Language.
+- Startup reporting menjadi bagian substantive feedback sesuai format Governance Report yang diterima; tidak ada mandatory separate startup report atau retrieval tambahan untuk kelengkapan report.
+- Struktur template, continuity fields, unresolved/unsaved payload, dependency, WorkNode, runtime, closure, NRP, dan direct-transfer boundary dipertahankan. Date version final ditetapkan pada final materialization.
+
+Verifikasi content terhadap baseline: seluruh 19 heading section dipertahankan secara struktural; satu heading reporting direvisi. Tidak ditemukan residual active Rule references atau obsolete mandatory governance mechanisms. Remote content identik dengan candidate hasil konsolidasi. Tidak ada perubahan pada canonical main.
+
+Next action: acceptance P3.3, kemudian P3.4 — Agent Instruction Reconciliation.
