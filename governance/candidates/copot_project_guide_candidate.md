@@ -597,15 +597,30 @@ Sebelum konfirmasi NRP, pastikan:
 - next target masih diotorisasi;
 - persistence durable dan state `Repository` terverifikasi bila diperlukan.
 
+### NRP Evaluation dan Session Continuity
+
+Evaluasi NRP dilakukan setelah closure pada setiap level dekomposisi pekerjaan atau pencapaian Milestone. Evaluasi NRP tidak dengan sendirinya mewajibkan deklarasi NRP maupun perpindahan sesi.
+
+Pertimbangan rekomendasi kelanjutan sesi mencakup kecukupan dan reliabilitas context, continuity risk, batas pekerjaan, kesiapan target berikutnya, serta biaya recovery context.
+
+Keputusan perpindahan sesi berada pada user.
+
 ### Stale documentation dan NRP
 
 Wording dokumentasi disebut material stale bila dapat mengubah interpretasi current authority, accepted scope, accepted state, dependency, implementation behavior, atau next authorized action. Material stale wording yang memengaruhi current project truth harus direkonsiliasi sebelum NRP confirmation.
 
 Non-material stale wording yang tidak memengaruhi current project truth dapat diperbaiki sebagai housekeeping setelah NRP. GPT dapat menyiapkan exact correction sendiri atau mendelegasikan bounded documentation cleanup kepada `Technical Executor` dengan target, wording, evidence, dan repository authorization yang exact. Bounded cleanup tidak mengizinkan broad rewrite atau perubahan project truth yang tidak disebutkan.
 
-### Emergency Handoff
+### Session Transition
 
-Gunakan transition type `EMERGENCY` bila perpindahan session dibutuhkan sebelum closure normal atau NRP yang telah dikonfirmasi.
+Session Transition memiliki dua tipe:
+
+- `NORMAL`: perpindahan sesi secara terencana dalam kondisi continuity yang terkendali, baik setelah NRP dikonfirmasi maupun berdasarkan permintaan eksplisit user.
+- `EMERGENCY`: perpindahan sesi yang diperlukan akibat keterbatasan atau gangguan sesi yang menyebabkan proses persiapan continuity normal tidak dapat diselesaikan secara memadai.
+
+Handoff disusun sesuai canonical Handoff Template. Perpindahan sesi tidak menciptakan authorization baru.
+
+### Emergency Handoff
 
 Emergency Handoff harus menyatakan:
 
