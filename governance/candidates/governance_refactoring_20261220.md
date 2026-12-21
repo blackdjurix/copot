@@ -1,7 +1,7 @@
 # COPOT — Governance Refactoring V2.3
 
 Tanggal: 2026-12-20 WIB
-Status: PLANNING ACCEPTED — P0 COMPLETE; P1 ACCEPTED WITH CORRECTIVE DELTA; P2 REVISED PCI ACCEPTED (LAMPIRAN D); P3.1 DRAFT; GOVERNANCE REPORT AND GPT INTERACTION FORMAT ACCEPTED
+Status: PLANNING ACCEPTED — P0 COMPLETE; P1 ACCEPTED WITH CORRECTIVE DELTA; P2 REVISED PCI ACCEPTED (LAMPIRAN D); P3.1 ACCEPTED; P3.2 REVIEWED — NO DELTA; GOVERNANCE REPORT AND GPT INTERACTION FORMAT ACCEPTED
 
 ## Tujuan
 Mengubah model Governance-Driven menjadi Instruction-Driven, Reference-Assisted dengan mempertahankan kontrol, authority, authorization, dan continuity yang relevan.
@@ -463,3 +463,28 @@ Klasifikasi berdasarkan fungsi artifact, bukan persistence atau authority. Perta
 ### D.4 — Remaining work
 
 P3.1: materialisasi consolidated Project Guide berdasarkan Lampiran B, C, dan D; rekonsiliasi exact source, namespace, reporting, journal procedure, dan residual references. Verifikasi full-document diff sebelum acceptance candidate. Lanjut P3.2–P3.4 sesuai planning. Tidak ada unresolved design decision terkait format reporting. Tidak ada activation, rename canonical artifact, atau promotion dalam persistence ini.
+
+## Lampiran E — P3.1 Acceptance dan P3.2 Registry Disposition
+
+Tanggal: 2026-12-21 WIB.
+
+### E.1 — P3.1 Project Guide
+
+Status: ACCEPTED oleh user; candidate telah dipersist dan terverifikasi.
+
+- Candidate: `governance/candidates/copot_project_guide_candidate.md`.
+- Commit: `0173f5baad7361b0ba9347febfcb64f681b78a14`.
+- Blob: `23b006446701093c388bd40e47d83304da518c19`.
+- Acceptance tidak merupakan activation, rename canonical artifact, atau promotion. Date version final ditetapkan pada final materialization.
+
+### E.2 — P3.2 Project Registry
+
+Status: REVIEWED — NO DELTA; disposition menunggu acceptance.
+
+Exact source: `governance/copot_project_registry.md` pada commit `0173f5baad7361b0ba9347febfcb64f681b78a14`, blob `4cbb409c4e08f4933cc24db7eacb07c4d8127fc7`.
+
+Seluruh tujuh section diperiksa. Variable Primary Runtime, Material Store, Gateway, dan Prototyping tetap kompatibel dengan Guide. Tidak terdapat active reference ke Rule, namespace Rule::, atau path copot_project_rule.md. Runtime model, layout Main Runtime/SDR/IDR, approval gate, dan Material Artifact conventions dipertahankan. Istilah synchronization delta pada Main Runtime mengacu pada state runtime, bukan mandatory governance synchronization.
+
+Rekomendasi: gunakan Registry existing tanpa perubahan content, tanpa duplicate candidate, dan tanpa perubahan Date version. Pertahankan exact blob tersebut dalam consolidated candidate; verifikasi drift terhadap current main pada tahap reconciliation yang relevan.
+
+Next action: P3.3 — Handoff Reconciliation setelah acceptance disposition P3.2.
