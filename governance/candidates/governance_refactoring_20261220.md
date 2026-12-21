@@ -1,7 +1,7 @@
 # COPOT — Governance Refactoring V2.3
 
 Tanggal: 2026-12-20 WIB
-Status: PLANNING ACCEPTED — P0 COMPLETE; P1 ACCEPTED WITH CORRECTIVE DELTA; P2 REVISED PCI ACCEPTED (LAMPIRAN D); P3.1 ACCEPTED; P3.2 ACCEPTED — NO DELTA; P3.3 DRAFT; GOVERNANCE REPORT AND GPT INTERACTION FORMAT ACCEPTED
+Status: PLANNING ACCEPTED — P0 COMPLETE; P1 ACCEPTED WITH CORRECTIVE DELTA; P2 REVISED PCI ACCEPTED (LAMPIRAN D); P3.1 ACCEPTED; P3.2 ACCEPTED — NO DELTA; P3.3 CORRECTIVE DELTA ACCEPTED; GOVERNANCE REPORT AND GPT INTERACTION FORMAT ACCEPTED
 
 ## Tujuan
 Mengubah model Governance-Driven menjadi Instruction-Driven, Reference-Assisted dengan mempertahankan kontrol, authority, authorization, dan continuity yang relevan.
@@ -51,7 +51,7 @@ Review consolidated candidate, user acceptance dan explicit promotion authorizat
 Desain memungkinkan pekerjaan tanpa mandatory full governance retrieval, dengan authority, authorization, continuity dan akses prosedur canonical tetap terjaga. Promotion dan activation terverifikasi sebelum menyatakan completion.
 
 ## Next action
-P3.1: selesaikan consolidated Project Guide candidate berdasarkan Lampiran B–D. Governance Report dan GPT Interaction Format telah accepted; exact PCI 12 poin terkini berada pada Lampiran D. Belum ada rename artifact, activation atau promotion.
+P3.4 — Agent Instruction Reconciliation. PCI pada D.3 dilengkapi corrective delta Lampiran G; Guide dan Handoff candidate direkonsiliasi. Belum ada rename artifact, activation atau promotion.
 
 ## Lampiran A — Project Custom Instruction V2.3 (Accepted)
 
@@ -518,3 +518,21 @@ Semantic delta:
 Verifikasi content terhadap baseline: seluruh 19 heading section dipertahankan secara struktural; satu heading reporting direvisi. Tidak ditemukan residual active Rule references atau obsolete mandatory governance mechanisms. Remote content identik dengan candidate hasil konsolidasi. Tidak ada perubahan pada canonical main.
 
 Next action: acceptance P3.3, kemudian P3.4 — Agent Instruction Reconciliation.
+
+## Lampiran G — Corrective Delta NRP dan Session Transition
+
+Tanggal: 2026-12-21 WIB.
+
+Status: ACCEPTED; persistence diotorisasi user. Lampiran ini melengkapi D.3 dan menggantikan ketentuan transition type yang terdampak pada F.2. Numbering PCI tetap 12 poin.
+
+### G.1 — PCI, tambahan pada akhir B.5
+
+Lakukan evaluasi NRP setelah closure pada setiap level dekomposisi pekerjaan atau pencapaian Milestone. Setelah NRP dikonfirmasi, rekomendasikan perpindahan sesi atau kelanjutan pada sesi yang sama beserta pertimbangannya.
+
+Susun Handoff ketika user menyetujui perpindahan sesi atau secara eksplisit meminta Handoff, sesuai Guide dan Handoff Template.
+
+### G.2 — Guide dan Handoff
+
+Guide Section 13 memuat NRP Evaluation dan Session Continuity, serta definisi NORMAL dan EMERGENCY. NORMAL tidak mensyaratkan NRP Confirmed apabila user secara eksplisit meminta perpindahan dan continuity terkendali. EMERGENCY didasarkan pada gangguan persiapan continuity normal. Ketentuan emergency recovery dipertahankan. Handoff hanya mencantumkan NORMAL / EMERGENCY; status NRP dicatat secara independen dan konsisten dengan kondisi aktual.
+
+Next action: P3.4 — Agent Instruction Reconciliation. Tidak ada perubahan main atau devlog.
