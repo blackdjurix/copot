@@ -126,6 +126,18 @@ Section ini hanya mencatat contract authority state dan tidak memberikan authori
 
 Pisahkan state accepted, provisional, rejected, superseded, dan unresolved.
 
+## Target berikutnya
+
+- Next WorkNode: `<verified next WorkNode and limitation if any>`
+- Next target: `<smallest safe next target>`
+- Dependency: `<dependency or None>`
+- Authorization status: `<authorized / approval required / blocked>`
+- Authorization evidence: `<source, scope, actor, action, dan separate approval gate bila berlaku / None>`
+- Required first action: `<bootstrap/check>`
+- Stop condition: `<condition>`
+
+Next target bukan authorization baru. GPT penerima wajib memastikan validity authority, current state, WorkNode, dan Next WorkNode berdasarkan canonical project sources dan evidence yang relevan. Revalidation dilakukan terhadap informasi material yang belum mencukupi atau diragukan validitasnya; canonical context yang masih valid dapat digunakan kembali sesuai `Guide`. WorkNode dan Next WorkNode adalah continuity context, bukan authority atau authorization baru. Perbedaan identitas diperbolehkan bila subjek atau scope pekerjaan berbeda; laporkan mismatch dan keterbatasan verifikasi sesuai `Guide`.
+
 ## Payload unresolved dan unsaved
 
 Perlakukan payload unresolved dan unsaved/unpersisted sebagai satu kelas continuity. Identifikasi resolution, persistence, dan authority secara independen sesuai ketentuan Guide.
@@ -155,17 +167,6 @@ Section ini hanya dimasukkan bila material artifact diperlukan untuk continuity,
 | Artifact Set ID | Logical Path | Set Identity |
 |---|---|---|
 | `<artifact-set-id>` | `<type-group>/<artifact-set-id>/` | `<set identity>` |
-
-## Target berikutnya
-
-- Next WorkNode: `<verified next WorkNode and limitation if any>`
-- Next target: `<smallest safe next target>`
-- Dependency: `<dependency or None>`
-- Authorization status: `<authorized / approval required / blocked>`
-- Required first action: `<bootstrap/check>`
-- Stop condition: `<condition>`
-
-Next target bukan authorization baru. GPT penerima wajib memastikan validity authority, current state, WorkNode, dan Next WorkNode berdasarkan canonical project sources dan evidence yang relevan. Revalidation dilakukan terhadap informasi material yang belum mencukupi atau diragukan validitasnya; canonical context yang masih valid dapat digunakan kembali sesuai `Guide`. WorkNode dan Next WorkNode adalah continuity context, bukan authority atau authorization baru. Perbedaan identitas diperbolehkan bila subjek atau scope pekerjaan berbeda; laporkan mismatch dan keterbatasan verifikasi sesuai `Guide`.
 
 ## Continuity Planning dan Concept
 
@@ -233,7 +234,9 @@ Transition type mengikuti definisi pada Guide. Status NRP dicatat secara indepen
 - Reconciliation documentation/planning: `<status>`
 - Closure work-unit/workstream: `<closed / open / blocked>`
 - Release/publication: `<separate status>`
-- NRP: `<candidate / confirmed / not applicable / blocked>`
+- NRP: `<not evaluated / evaluated — not confirmed / candidate / confirmed / not applicable / blocked>`
+
+Gunakan `not evaluated` bila evaluasi belum dilakukan, `evaluated — not confirmed` bila evaluasi telah dilakukan tetapi NRP belum dikonfirmasi maupun ditetapkan sebagai candidate, dan `candidate` bila NRP telah diusulkan untuk konfirmasi. Jangan menyamakan status tersebut dengan `not applicable` atau `blocked`.
 
 ### Konsistensi documentation untuk NRP candidate
 
