@@ -53,7 +53,7 @@ Authoritative branch: `main`
 Current durable planning state:
 - Package Lifecycle Refinement: INDEPENDENT WORKSTREAM / POST-M3 / DEVELOPMENT ON HOLD / RECONCILIATION IN PROGRESS.
   - Canonical architectural baseline: `concepts/copot_package_lifecycle_refinement_concept.md`, USER ACCEPTED / PERSISTED / VERIFIED.
-  - Concept persistence: `eea3c27ec055058cfb48f318af0a1c6489271bf8`.
+  - Initial Concept persistence (P1): `eea3c27ec055058cfb48f318af0a1c6489271bf8`; P4 accepted revision: `1b86edb13866f64a8edb8ce0531da4c4d96df857`.
   - Development structure, dependencies, dan remaining scope mengikuti canonical Package Lifecycle Refinement entry.
   - Controlled Contract Breach tetap ACTIVE / OPEN.
   - Workstream Contract belum dipromosikan.
@@ -493,7 +493,7 @@ Public V3 operational WU6 acceptance restored (2026-10-12):
 - Disposable MariaDB 10.4.32 tests used isolated datadir/logs/port/credentials, with CREATE USER and quiescence/read_only acquisition-release/restoration PASS. Normal XAMPP MariaDB remained running and its datadir was not modified. Codex identified normal XAMPP `mysql.global_priv` Aria bitmap corruption; this is a separately unresolved LOCAL ENVIRONMENT HEALTH issue and no repair is authorized or performed.
 - Bounded public V3 operational WU6 governance acceptance is RESTORED / ACCEPTED / CLOSED based on reported mandatory direct-entrypoint E2E and verified integrated commit. Preserved limitations: ext-zip-disabled and Windows symlink capability skips; official-package WU7 NOT RUN because artifact absent; IU1 adoption fixture has reported unrelated pre-existing failure. No claim of complete release readiness, production health, or deployment permission.
 
-Accepted and locked sequential Work Units (implementation sequencing; each limited to its accepted contract scope):
+Historical accepted and locked sequential Work Units (implementation sequencing; each limited to its accepted contract scope). Current development decomposition mengikuti Package Lifecycle Refinement; historical acceptance, technical qualifications dan applicable normative obligations tetap dipertahankan:
 1. WU1 — V3 Manifest & Canonical Identity: bounded duplicate-key-aware parser, exact v3 grammar, package evidence identity, target/removal digest and fixture regression; preserve v1/v2.
 2. WU2 — Committed Complete Source Inventory: protected artifact store, committed-state references, root/owner policies, full/partial proof and durability/crash handling; HARD WU1.
 3. WU3 — Source-Relative Planner & Immutable Action Identity: resulting full/partial inventory, retention/removal/rename constraints, operator-facing prepared plan and collision checks; HARD WU1+WU2.
@@ -574,7 +574,7 @@ Status: USER-DIRECTED PLANNING DECISION / DEFERRED UNTIL ALTERNATIVE C CLOSURE /
 
 **Current Planning Disposition:** DEFERRED / DEPENDENCY DISPOSITION PENDING.
 
-Historical dependency terhadap Alternative C closure dipertahankan sebagai provenance. Applicability dan future placement dependency tersebut dievaluasi melalui P3 — Alternative C & Controlled Contract Breach Evaluation.
+Historical dependency terhadap Alternative C closure dipertahankan sebagai provenance. Applicability dan future placement dependency tersebut tetap memerlukan disposition tersendiri; accepted P3 mempertahankan deferred scope.
 
 Tidak terdapat automatic substitution terhadap Package Lifecycle Refinement closure sebagai dependency baru.
 
@@ -1088,7 +1088,7 @@ Package Lifecycle Simplification merupakan architectural direction yang telah di
 
 Adaptive Package Lifecycle merupakan historical lineage dan supporting semantic reference.
 
-Package Lifecycle merupakan satu kapabilitas dengan shared execution architecture. Refinement terhadap V3 menjadi forward execution baseline. V1 dan V2 tidak lagi menjadi arah development aktif.
+Package Lifecycle merupakan satu kapabilitas dengan shared execution architecture dan satu lineage evolusioner Package Lifecycle Engine. Simplification merupakan baseline refinement. Applicable implementation lineage dapat dipertahankan, direfine, atau dikonsolidasikan berdasarkan fungsi dan correctness, bukan generasi historis. Hasil akhir tidak mempertahankan V1/V2/V3 sebagai identitas arsitektur atau jalur eksekusi aktif yang terpisah.
 
 Historical implementation, accepted capabilities, compatibility obligations, dan evidence dipertahankan sesuai applicability dan provenance masing-masing.
 
@@ -1101,7 +1101,7 @@ Historical implementation, accepted capabilities, compatibility obligations, dan
 - Package Lifecycle mengonsumsi supporting capabilities sesuai kebutuhan operasi aktual tanpa mengambil alih ownership.
 - Physical `PUBLIC_ROOT/.htaccess` tetap merupakan deployment-owned resource dengan `ABSOLUTE_IMMUTABILITY` dalam lingkup COPOT.
 - Architectural support terhadap package type tidak dengan sendirinya menetapkan implementation scope atau operational readiness.
-- Alternative C merupakan historical development strategy, bukan WorkNode.
+- Alternative C merupakan strategi aktif yang OPEN, bukan WorkNode atau Workstream tersendiri. Roadmap historisnya tidak menentukan current development decomposition.
 - Existing normative obligations tetap berlaku sampai direkonsiliasi melalui authority yang sah.
 
 #### Dekomposisi Work Unit
@@ -1117,7 +1117,7 @@ Scope:
 - Deterministic source-relative planning.
 - Explicit mutation dan committed-state authority.
 - Operation identity dan evidence binding.
-- Residual legacy execution dependency disposition.
+- Rekonsiliasi dan konsolidasi applicable implementation lineage, shared execution authority, serta obsolete atau redundant execution paths.
 
 Historical File Cycle Preparation yang sebelumnya menggunakan identifier C0 merupakan bagian dari accepted foundation evidence.
 
@@ -1211,6 +1211,7 @@ Scope:
 - Fresh-installation dan existing-install compatibility.
 - Operational observability.
 - Integrated operational hardening.
+- Retirement pemisahan generasi engine, konsolidasi applicable execution paths, dan verifikasi resulting engine compatibility.
 
 Mandatory safety requirements berlaku sejak pertama kali digunakan oleh suatu operation domain dan tidak ditunda sampai WU4.
 
@@ -1225,16 +1226,16 @@ Status: PARTIAL — SCOPE RECONCILIATION REQUIRED.
 Scope:
 
 - Integrated Workstream acceptance.
-- Residual legacy dependency disposition.
+- Verified disposition terhadap applicable implementation lineage, obsolete atau redundant execution paths, residual dependencies, dan historical compatibility obligations.
 - Applicable normative compliance.
 - Repository, runtime, dan evidence reconciliation.
 - Formal Workstream closure.
 
 Historical Alternative C closure planning merupakan supporting material, bukan pengganti Workstream closure.
 
-Controlled Contract Breach disposition dan placement pekerjaan hasil evaluasinya ditentukan melalui Reconciliation Plan, bukan secara otomatis menjadi bagian WU5.
+Controlled Contract Breach disposition dan placement pekerjaan hasil evaluasinya mengikuti accepted P3 disposition dan remaining Reconciliation Plan; tidak otomatis menjadi bagian WU5 atau memperoleh closure.
 
-Exit criteria: accepted Workstream scope terpenuhi, unresolved material requirements memperoleh applicable disposition, dan formal closure memenuhi governance serta normative requirements yang berlaku.
+Exit criteria: accepted Workstream scope terpenuhi, unresolved material requirements memperoleh applicable disposition, dan formal closure memenuhi governance serta normative requirements yang berlaku. Tidak ada V1/V2/V3 sebagai active architectural identity atau jalur eksekusi terpisah; applicable implementation lineage, historical compatibility, obsolete paths, dan residual dependencies memperoleh verified disposition. Historical artifact identity dan identifier skema yang masih applicable tidak termasuk target penghapusan nomenklatur aktif.
 
 Status: PENDING.
 
@@ -1308,9 +1309,9 @@ Development tetap ON HOLD sampai keputusan eksplisit user.
 Rencana ini menetapkan urutan rekonsiliasi sebelum development dibuka kembali. P1–P7 merupakan identifier langkah prosedural, bukan WorkNode atau dekomposisi development. Pembaruan awal entry Workstream untuk mematerialisasi keputusan yang telah diterima dilakukan sebelum P1 dan tidak merupakan penyelesaian P2.
 
 1. **P1 — Concept Consolidation, Acceptance & Persistence.** COMPLETE / ACCEPTED / PERSISTED / VERIFIED. Consolidated architectural baseline berada pada `concepts/copot_package_lifecycle_refinement_concept.md`, dengan verified persistence commit `eea3c27ec055058cfb48f318af0a1c6489271bf8`. Acceptance dan durable persistence exit gate terpenuhi. Concept tetap NON-NORMATIVE dan tidak memberikan implementation authorization atau normative promotion.
-2. **P2 — Workplan Reconciliation, Acceptance & Persistence.** Rekonsiliasi struktur, status, evidence, remaining scope, dependency, deferred scope, dan placement Pre-v0.14.0 terhadap accepted Concept. Exit: Workplan Package Lifecycle Refinement solid, diterima, dan dipersist.
-3. **P3 — Alternative C & Controlled Contract Breach Evaluation.** Evaluasi strategi, breached contracts, dan material deviation terhadap Concept dan Workplan yang telah dipersist. Tentukan kandidat disposition breach (diteruskan, dibatasi, direkonsiliasi, ditutup, atau disposition lain berdasarkan evidence dan keputusan user) secara terpisah dari placement pekerjaan hasil evaluasi (Package Lifecycle Refinement, Workstream lain dalam Pre-v0.14.0, deferred, future development, completed, tidak diperlukan, atau disposition lain). Evaluasi dapat menghasilkan rencana pengerjaan sebelum pembentukan Contract.
-4. **P4 — Planning Consolidation.** Jika hasil evaluasi mengubah planning secara material, rekonsiliasi Concept dan Workplan serta lakukan acceptance dan persistence yang relevan. Evaluasi pending contract material yang relevan sebelum pembentukan Contract. Tidak mengulang pekerjaan yang masih valid.
+2. **P2 — Workplan Reconciliation, Acceptance & Persistence.** COMPLETE / ACCEPTED / PERSISTED / VERIFIED. Rekonsiliasi struktur, status, evidence, remaining scope, dependency, deferred scope, dan placement Pre-v0.14.0 terhadap accepted Concept. Exit: Workplan Package Lifecycle Refinement solid, diterima, dan dipersist.
+3. **P3 — Alternative C & Controlled Contract Breach Evaluation.** ACCEPTED WITH REVISION / PERSISTED / VERIFIED; lihat disposition P3. Evaluasi strategi, breached contracts, dan material deviation terhadap Concept dan Workplan yang telah dipersist. Tentukan kandidat disposition breach (diteruskan, dibatasi, direkonsiliasi, ditutup, atau disposition lain berdasarkan evidence dan keputusan user) secara terpisah dari placement pekerjaan hasil evaluasi (Package Lifecycle Refinement, Workstream lain dalam Pre-v0.14.0, deferred, future development, completed, tidak diperlukan, atau disposition lain). Evaluasi dapat menghasilkan rencana pengerjaan sebelum pembentukan Contract.
+4. **P4 — Planning Consolidation.** USER ACCEPTED / PERSISTENCE AUTHORIZED; lihat disposition P4 dan verifikasi persistence pada Activity Journal. Jika hasil evaluasi mengubah planning secara material, rekonsiliasi Concept dan Workplan serta lakukan acceptance dan persistence yang relevan. Evaluasi pending contract material yang relevan sebelum pembentukan Contract. Tidak mengulang pekerjaan yang masih valid.
 5. **P5 — Workstream Pre-Contract Preparation.** Susun Pre-Contract berdasarkan consolidated Concept, Workplan, dan hasil evaluasi breach.
 6. **P6 — Workstream Contract Review, Acceptance & Promotion.** Lakukan technical review, acceptance, dan promotion sesuai gate yang berlaku.
 7. **P7 — Development Reopening Decision.** Development hanya kembali OPEN berdasarkan keputusan eksplisit user.
@@ -1321,7 +1322,7 @@ Controlled Contract Breach tetap ACTIVE / OPEN sampai disposition yang relevan d
 
 #### P3 — Disposition diterima (2026-12-21)
 
-Status: ACCEPTED WITH REVISION / PLANNING ONLY / P4 CONSOLIDATION PENDING.
+Status: ACCEPTED WITH REVISION / PERSISTED / VERIFIED / PLANNING ONLY. Disposition historis berikut dipertahankan; konsolidasi P4 tercatat terpisah.
 
 - Package Lifecycle Engine merupakan satu kapabilitas dengan lineage evolusioner. Terminologi final adalah Package Lifecycle Engine, tanpa prefiks Unified. Pemisahan generasi V1/V2/V3 dan nomenklatur aktifnya ditargetkan untuk dihapus permanen; implementasi historis yang masih fungsional dapat dipertahankan atau direfine. Tidak ada kewajiban zero dependency terhadap implementasi asal V1/V2. Identitas artefak, bukti historis dan identifier skema yang masih diperlukan dipertahankan sesuai applicability.
 - Alternative C tetap OPEN dengan objective: Establish a fully operational Package Lifecycle Engine and installation-scoped Maintenance Guard through bounded, validated execution. Roadmap C0–C7 menjadi referensi historis; remaining development mengikuti Package Lifecycle Refinement.
@@ -1332,7 +1333,22 @@ Status: ACCEPTED WITH REVISION / PLANNING ONLY / P4 CONSOLIDATION PENDING.
 - Placement: WU1 engine/identity/planning/admission; WU2 Guard/BnR integration; WU3 domain operations; WU4 reliability/compatibility/retirement pemisahan generasi; WU5 integrated acceptance dan residual dependency disposition. Independent capability ownership dan deferred scope tetap berlaku.
 - Kewajiban bukti terbuka: exact historical Contract revisions, BR2-B authorization/evidence, exhaustiveness register, dan remaining clause-level cross-contract reconciliation. Tidak ada klaim closure deviation atau technical qualification baru.
 
-P4 berikutnya mengonsolidasikan Concept dan Workplan berdasarkan disposition ini. Development ON HOLD; Seven-Tab WU6 BLOCKED; tidak ada perubahan normative authority.
+P4 mengonsolidasikan Concept dan Workplan berdasarkan disposition ini. Development ON HOLD; Seven-Tab WU6 BLOCKED; tidak ada perubahan normative authority.
+
+#### P4 — Concept & Workplan Consolidation (2026-12-21)
+
+Status: USER ACCEPTED / PERSISTENCE AUTHORIZED / PLANNING ONLY. P5 merupakan target berikutnya setelah verifikasi persistence P4.
+
+- Canonical Concept dan Workplan menyelaraskan satu Package Lifecycle Engine, disposition applicable implementation lineage, penghapusan pemisahan generasi aktif, serta exit criteria WU1/WU4/WU5. WU2/WU3, Net-zero Retirement, independent capability ownership dan deferred scope tetap berlaku.
+- Alternative C tetap OPEN; roadmap historis superseded. Sequencing normative-first serta target penghentian future breach execution tidak menyelesaikan historical deviations atau mengubah normative authority. BR1–BR6 dan kewajiban evidence terbuka mengikuti accepted P3 disposition; tidak terdapat WorkNode/deviation ID baru.
+- Input CR-1 untuk P5, dengan historical source `f8019b6e1c70846289e420b057e406026eb06f4a`:
+  - `precontracts/copot_webcore_installation_scoped_maintenance_guard_foundation_contract_candidate.md`: independent Maintenance Guard capability, melalui Concept reconciliation terlebih dahulu.
+  - `precontracts/cr1_docs28_package_lifecycle_v3_amendment_candidate.md`: applicable material untuk Package Lifecycle Refinement Pre-Contract.
+  - `precontracts/cr1_docs31_backup_recovery_amendment_candidate.md`: independent coordinated Backup & Recovery amendment, melalui Concept reconciliation terlebih dahulu.
+  - `precontracts/cr1_docs32_deployment_portability_amendment_candidate.md`: bounded coordinated deployment amendment, melalui applicable Concept reconciliation terlebih dahulu.
+  - F-03 shared release evidence dan F-05 package-to-recovery identity bridge merupakan candidate material subject to reconciliation. Applicable affected Contracts di luar CR-1 tetap perlu clause-level reconciliation, termasuk canonical inventory, shared confirmation, docs/29, docs/30 dan applicable legacy injection obligations. Tidak ada automatic promotion atau perluasan scope.
+- Exact historical Contract revisions, BR2-B authorization/execution evidence, exhaustiveness register dan remaining clause-level reconciliation tetap terbuka; tidak ada technical qualification atau closure baru.
+- Development tetap ON HOLD. P5 adalah penyusunan Pre-Contract dalam accepted planning boundary, bukan promotion atau implementation authorization.
 
 #### Provenance
 
@@ -1794,9 +1810,9 @@ Planning action: RETAIN FUTURE ARCHITECTURE CONCEPT / PARTIAL HTACCESS ENFORCEME
 Class: NON-NORMATIVE PLANNING CONTINUITY / ALTERNATIVE C; NOT A NEW WORKSTREAM
 Status: ROADMAP CANDIDATE DURABLY RECORDED / FOUNDATION CONCEPT USER-ACCEPTED DIRECTION / DETAIL C0–C7 NON-NORMATIVE PROPOSAL / C0 ACCEPTED AND CLOSED / C1 SOURCE PUBLISHED / C1 OPERATIONAL TECHNICAL PASS WITH EVIDENCE QUALIFICATIONS / C1 ACCEPTED WITH EVIDENCE QUALIFICATIONS / C1 FORMALLY CLOSED / C2-M1-A SOURCE PUBLISHED / C2-M1-B ACCEPTED WITH EVIDENCE QUALIFICATIONS / C2 ACCEPTED WITH EVIDENCE QUALIFICATIONS / FORMALLY CLOSED (2026-11-14) / C3–C7 PROPOSED, NOT ACCEPTED
 
-**Current Planning Disposition:** HISTORICAL DEVELOPMENT STRATEGY / ACTIVE ROADMAP SUPERSEDED.
+**Current Planning Disposition:** ALTERNATIVE C OPEN / HISTORICAL ROADMAP SUPERSEDED.
 
-Alternative C dan identifier C0–C7 dipertahankan sebagai historical planning, development, dan evidence references.
+Alternative C tetap strategi aktif; identifier C0–C7 dan roadmap berikut dipertahankan sebagai historical planning, development, dan evidence references.
 
 Current development decomposition mengikuti canonical Package Lifecycle Refinement Workstream.
 
@@ -1804,7 +1820,7 @@ Historical mapping, acceptance, technical qualifications, implementation anchors
 
 Historical sequencing yang menempatkan normative reconciliation setelah Alternative C closure tidak lagi merupakan current planning sequence. Current reconciliation mengikuti accepted Package Lifecycle Refinement Reconciliation Plan.
 
-Controlled Contract Breach tetap ACTIVE / OPEN. Disposition strategi, breach, dan remaining development ditentukan melalui P3.
+Controlled Contract Breach tetap ACTIVE / OPEN. Accepted P3 disposition dan P4 consolidation menentukan current planning; historical evidence dan status pada roadmap berikut bukan current execution authority.
 
 Concept index: `concepts/copot_v3_simplification_foundation_concept.md` [FOUNDATION + DETAILED C0–C7; accepted foundation direction, proposed technical stage detail; non-normative; not a substitute for accepted contracts or an implementation authorization].
 Concept source commit (initial): `5e4fb9a6979a8ba573df25374f097e3ac65f9a1d`; C1 V3-native decision revision: `be99a00b4e4f21701081c5a96ffaf1423f5e9d94`.
@@ -1979,13 +1995,13 @@ C2 formal closure decision (2026-11-14 WIB):
 Class: ACCEPTED EXECUTION STRATEGY / NON-NORMATIVE PLANNING CONTINUITY
 Status: ACTIVE / ALTERNATIVE C OPEN / NOT INDEPENDENT WORKSTREAM
 
-**Current Planning Disposition:** CONTROLLED CONTRACT BREACH ACTIVE / OPEN / STRATEGY EVALUATION PENDING / DEVELOPMENT ON HOLD.
+**Current Planning Disposition:** CONTROLLED CONTRACT BREACH ACTIVE / OPEN / NORMATIVE-FIRST RECONCILIATION / DEVELOPMENT ON HOLD.
 
 Original Alternative C objective, authorized deviations, execution boundaries, dan historical decision anchors dipertahankan sebagai provenance.
 
 Historical implementation-first dan post-closure cumulative contract reconciliation sequence telah digantikan sebagai current planning sequence oleh accepted Package Lifecycle Refinement Reconciliation Plan.
 
-Evaluasi Alternative C dan Controlled Contract Breach dilakukan pada P3 setelah consolidated Concept dan reconciled Workplan diterima serta dipersist, sebelum Workstream Contract promotion.
+Evaluasi Alternative C dan Controlled Contract Breach pada P3 telah diterima dan dipersist. Future breach execution ditargetkan berhenti setelah normative coverage dan coordinated promotion tersedia; historical deviations tetap OPEN sampai individual disposition yang sah.
 
 Disposition Controlled Contract Breach ditentukan secara terpisah dari development placement pekerjaan hasil evaluasi.
 
@@ -1993,7 +2009,9 @@ Perubahan planning sequence tidak membatalkan existing normative obligations, me
 
 Development tetap ON HOLD sampai keputusan eksplisit user.
 
-Objective: establish a fully operational canonical V3 Package Lifecycle and installation-scoped Maintenance Guard through bounded, validated execution. Historical legacy bootstrap retirement is a separately evidenced strategy within this objective, not a retrospective change to the original objective or automatic proof of repository-wide zero-legacy dependency.
+Objective: Establish a fully operational Package Lifecycle Engine and installation-scoped Maintenance Guard through bounded, validated execution.
+
+Historical original objective: establish a fully operational canonical V3 Package Lifecycle and installation-scoped Maintenance Guard through bounded, validated execution. Historical legacy bootstrap retirement is a separately evidenced strategy within this objective, not a retrospective change to evidence or automatic proof of repository-wide zero-legacy dependency.
 
 Definition — Controlled Contract Breach:
 A deliberate, explicitly user-authorized, narrowly bounded execution deviation from one or more provisions of currently accepted project contracts to accomplish a defined Alternative C objective. An authorized breach remains a breach until it is reconciled; it does not repeal, silently amend, replace, or promote the affected normative contracts, and it is not blanket authorization for adjacent actions.
@@ -2002,13 +2020,15 @@ Execution and evidence boundaries:
 - Identify the exact deviated provision, affected operation/runtime/resource, purpose, authorization, safety constraints, and historical provenance. Record deviations and their consequences without inventing retroactive evidence or authority.
 - Preserve installation/source/package/operation/attempt/recovery identity, protected resources, committed state, recoverability, and applicable Guard/InstallationMutex/isolation boundaries. Failure to establish the safety prerequisites blocks that specific action, not by default the whole execution strategy.
 - Implementation and operational validation proceed under separately authorized bounded gates. Source acceptance, publication, deployment, operational readiness, user acceptance, and Alternative C closure are distinct.
-- Cumulative reconciliation of intentionally breached contracts and necessary normative amendments occurs after Alternative C closure, per accepted user sequencing. A technical finding that a normative amendment is required does not by itself convert contract promotion into a prerequisite for bounded implementation; any independently applicable safety/authorization gate still applies.
+- Current sequencing: coordinated normative reconciliation, review dan promotion, explicit development reopening, remaining bounded implementation dan operational validation, kemudian applicable historical deviation closure. Historical implementation-first dan post-closure cumulative reconciliation merupakan provenance, bukan current execution sequence. Applicable safety dan authorization gates tetap berlaku.
 - Existing deviation entries, including `CD-V3-HTACCESS-20261026-01`, remain separately traceable; this entry does not close, supersede, or broaden them.
-- Multi-runtime operational testing and residual legacy-dependency classification remain closure considerations. Completion of a bounded correction or initial V3 operation is not automatic Alternative C closure.
+- Multi-runtime operational testing dan verified residual implementation dependency disposition tetap merupakan closure considerations. Alternative C closure memerlukan aggregate objective acceptance, termasuk applicable Package Lifecycle Refinement closure dan independent Maintenance Guard scope; tidak otomatis terjadi karena satu bounded correction, initial operational proof, atau Package Lifecycle Refinement closure saja.
 
 Historical decision anchors: `docs/devlog.md` (2026-10-22 11:50:48 WIB; 2026-10-25 13:55:27, 14:14:06, 16:25:33 WIB; 2026-10-26 19:02:01 and 19:13:57 WIB; 2026-10-29 14:54:06 WIB). This is continuity documentation of accepted user decisions, not a new contract, Concept, technical execution instruction, or authorization.
 
-Planning action: PRESERVE ACCEPTED STRATEGY / TRACK BOUNDED DEVIATIONS / IMPLEMENTATION-FIRST / POST-CLOSURE CUMULATIVE CONTRACT RECONCILIATION / NO IMPLICIT MUTATION AUTHORITY
+Planning action: PRESERVE OBJECTIVE / NORMATIVE-FIRST RECONCILIATION / TRACK HISTORICAL DEVIATIONS / DEVELOPMENT ON HOLD
+
+Historical planning action: PRESERVE ACCEPTED STRATEGY / TRACK BOUNDED DEVIATIONS / IMPLEMENTATION-FIRST / POST-CLOSURE CUMULATIVE CONTRACT RECONCILIATION / NO IMPLICIT MUTATION AUTHORITY
 
 ### Controlled V3 Contract Deviation — `.htaccess` Ownership Transition
 Class: ACTIVE CONTRACT DEVIATION REGISTER / BOUNDED TRANSITION
@@ -2027,19 +2047,24 @@ Authorized direction and affected invariants:
 
 Required reconciliation and closure:
 - Bounded technical contract delta must specify ownership/provisioning, minimum routing compatibility, full/partial behavior, legacy-artifact disposition, source-inventory authority, recovery isolation, and actual SDR acceptance consequences.
-- Implementation-first is explicitly authorized as a controlled, recorded deviation: implement and test the bounded source/manifest/builder/installer/planner/recovery implications before normative contract amendment. Contract reconciliation and promotion follow verified implementation evidence; do not treat implementation as contract authority.
+- Current sequencing sesuai accepted P3: coordinated normative reconciliation, review dan promotion, explicit reopening, remaining implementation dan operational validation, kemudian applicable historical deviation closure. Seluruh safety, verification dan acceptance requirements tetap berlaku.
+- Historical authorization (superseded untuk current sequencing): implementation-first was explicitly authorized as a controlled, recorded deviation; contract reconciliation and promotion followed verified implementation evidence. Implementation tetap bukan contract authority.
 - Build a new independently identified package; verify fresh install, HTTP routing, full/partial integrity, recovery, and source-authority path before E4 eligibility is asserted.
 - Deviation closes only after authoritative contract reconciliation, implementation evidence, and verified acceptance. Until then `R3-A E4` remains BLOCKED and `SourceInventoryReference=null` is preserved; no rollback of old artifact history, no silent integrity bypass.
 
 Deferred boundary: historical `DI-PACKAGE-LIFECYCLE-HTACCESS-01` wording about COPOT-managed `.htaccess` directive edits/merge is superseded by COPOT-scope absolute immutability and must not be interpreted as deferred mutation permission. Independent external deployment administration remains outside COPOT authority. Baseline ownership/routing compatibility verification is not deferred.
 
-Planning action: CONTROLLED DEVIATION OPEN / BOUNDED IMPLEMENTATION NEXT / CONTRACT RECONCILIATION AFTER VALIDATION / NO IMPLICIT E4 ADVANCEMENT
+Planning action: CONTROLLED DEVIATION OPEN / NORMATIVE-FIRST RECONCILIATION / REMAINING VALIDATION REQUIRED / NO IMPLICIT E4 ADVANCEMENT
+
+Historical planning action: CONTROLLED DEVIATION OPEN / BOUNDED IMPLEMENTATION NEXT / CONTRACT RECONCILIATION AFTER VALIDATION / NO IMPLICIT E4 ADVANCEMENT
 
 ### R3-A E4 D1–D2 — Attempt-Aware Recovery Continuation
 Class: ACTIVE BOUNDED EXECUTION CONTINUITY UNIT / ALTERNATIVE C
 Status: IMPLEMENTATION PLAN RECORDED / NEW SESSION HANDOFF PENDING / E4 BLOCKED
 Planning recorded: 2026-10-29 18:55:43 WIB
 Continuity identity: `E4-D1-D2-ATTEMPT-RECOVERY-20261029`
+
+**Current Planning Disposition:** HISTORICAL BOUNDED CONTINUITY / P3 EVIDENCE RECONCILIATION OPEN / NORMATIVE-FIRST / DEVELOPMENT ON HOLD. Applicable attempt identity, settlement, recovery dan operational reliability semantics ditempatkan pada WU1, WU2 dan WU4 sesuai scope masing-masing. Exact E4 authorization/runtime evidence tetap unresolved sesuai P3; tidak ada restart, retrospective compliance atau closure. Catatan berikut merupakan historical execution continuity dan bukan current sequencing.
 
 This is ONE closure-tracked execution group spanning D1 and D2 slices, treated *like* a workstream for session continuity, ordering, evidence, and grouped closure only. It is NOT a new formal project workstream, Work Unit, or accepted canonical contract. Alternative C remains the parent objective. Controlled contract drift is recorded now; formal reconciliation/materialization of docs/28 and docs/31 is deferred until Alternative C completes. Source/test implementation, source publication, runtime disposition, recovery retry, contract amendment, and closure each retain their respective authorization gates.
 
@@ -2625,9 +2650,13 @@ Current planning target: Package Lifecycle Refinement Reconciliation Plan.
 
 P1 — Concept Consolidation, Acceptance & Persistence: COMPLETE / ACCEPTED / PERSISTED / VERIFIED.
 
-P2 — Workplan Reconciliation, Acceptance & Persistence: current reconciliation gate.
+P2 — Workplan Reconciliation, Acceptance & Persistence: COMPLETE / ACCEPTED / PERSISTED / VERIFIED.
 
-Subsequent planning mengikuti accepted P3–P7 sequence setelah applicable exit gate terpenuhi.
+P3 — Alternative C & Controlled Contract Breach Evaluation: ACCEPTED WITH REVISION / PERSISTED / VERIFIED.
+
+P4 — Concept & Workplan Consolidation: USER ACCEPTED / PERSISTENCE AUTHORIZED; verifikasi persistence dicatat pada Activity Journal.
+
+P5 — Workstream Pre-Contract Preparation: target berikutnya setelah verified P4 exit. P6 dan P7 tetap pending sesuai applicable gates.
 
 Seven-Tab Site Settings Completion & Hardening WU5 tetap COMPLETE / ACCEPTED / CLOSED (BOUNDED).
 
