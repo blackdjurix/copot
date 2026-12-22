@@ -381,6 +381,20 @@ Canonical main anchor `13a8366fd433aa6ac50a93e35cb3809be5f514c7`. Keenam full te
 
 Inventory merupakan daftar gap saat checkpoint disusun, bukan bukti bahwa gap lainnya tidak ada. Setiap segment B–E tersedia secara substantif di transcript; checkpoint mempertahankan catatan terstruktur, bukan klaim exact complete transcription. Original writing blocks dan exact canonical baseline tetap dibutuhkan untuk consolidation. Jangan melakukan silent substitution.
 
+### 8.7 Klasifikasi pekerjaan tersisa berdasarkan dependency recovery
+
+Status ini merupakan hasil triase setelah recovery seluruh sepuluh normative surfaces dan applicable historical CR-1 candidates. Seluruh ID inventory tetap dipertahankan; klasifikasi ini tidak menutup gap atau mengubah Workplan, scope, maupun authority.
+
+| Kategori | ID | Disposisi dan next action |
+|---|---|---|
+| Recovery percakapan yang belum tersedia | G01 | Prioritas bantuan pengguna saat akses PC: exact full writing blocks P5.4-A.1 dan A.2, termasuk applicable qualifications. Kedua segmen ini belum tersedia lengkap; jangan merekonstruksi seolah-olah teks asli. |
+| Material percakapan tersedia secara substantif; exactness belum terverifikasi | G02, G03, G04, G05, G06.1–G06.6 | Transkrip yang tersedia memuat draft A.3, B, C, D, dan enam companion amendment E, termasuk format identity disposition. Checkpoint bukan transkripsi verbatim yang telah diverifikasi terhadap original writing blocks. Gunakan material yang tersedia dengan provenance eksplisit, bandingkan exact wording jika original dapat diperoleh, dan inventarisasi hanya perbedaan/omission aktual. Tidak perlu meminta pengguna mencari ulang seluruh segmen secara blanket. |
+| Pekerjaan independen berbasis repository | G07, G09 (remaining applicable provenance) | Source preservation map dan decision record sudah tersedia; verifikasi exact Net-Zero Retirement, unaffected clauses, applicable Workplan/Concept/journal/historical decision evidence serta reconciliation material. Pembedaan record-level provenance dari original conversation tetap berlaku. RENAME tetap verified addition sebelum verified removal berdasarkan authority existing; perbedaan CR-1 belum diselesaikan. |
+| Technical design yang sengaja ditunda | G08 | Keputusan generation-neutral successor format sudah accepted/persisted. Exact grammar, identifier, serialization dan compatibility/replay mechanism menunggu applicable technical design dan normative review; bukan material percakapan hilang dan bukan otorisasi implementasi. |
+| Pekerjaan dan gate berikutnya | G10, G11, G12 | G10: assembly lengkap dan exact clause-preservation verification; G11: P5.5 cross-contract consistency; G12: P5.6 proposal, technical review, acceptance, promotion dan explicit development reopen sebagai gate terpisah. Tidak dapat dinyatakan selesai hanya karena source recovery selesai. |
+
+Prioritas minimum bantuan pengguna: dua drafting segments A.1 dan A.2 (G01), bukan dua belas gap. Permintaan original writing blocks lainnya hanya bila verification menunjukkan ketidaklengkapan atau exactness tidak dapat dibuktikan dari material yang tersedia. Sementara itu, pekerjaan independen berbasis repository dapat dilanjutkan tanpa menunggu pengguna berpindah perangkat. Jumlah inventory tetap 12 ID utama / 17 item granular termasuk enam sub-gap G06; angka tersebut mencakup pekerjaan dan gate, bukan jumlah dokumen hilang. Final Consolidation tetap belum selesai; development ON HOLD.
+
 ## 9. Continuity checkpoint
 
 P5.4-A–E reported drafting material complete with qualifications; completeness exact payload belum tersedia. Package format identity decision ACCEPTED, previous journal persistence reported VERIFIED. P5.4 Final Consolidation IN PROGRESS, source assembly pending. NRP belum dikonfirmasi. Development ON HOLD; Contract promotion NOT AUTHORIZED; no implementation/runtime mutation. Next action: recovery inventory, dimulai exact source P5.4-A dan baseline docs/28, kemudian B/C/D/E. Gunakan checkpoint untuk mengurangi continuity loss tanpa mengganti authoritative source atau menutup unresolved work.
