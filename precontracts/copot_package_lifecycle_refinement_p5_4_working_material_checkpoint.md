@@ -413,6 +413,71 @@ Source-branch Contract snapshots ini bukan bukti bahwa seluruh normative revisio
 
 **G09 disposition: PARTIAL — NORMATIVE DECISION PROVENANCE SUFFICIENT FOR BOUNDED CONSOLIDATION; HISTORICAL EVIDENCE REMAINS OPEN.** P5.3 accepted separation mendukung kelanjutan G07/G10 yang independen dari unresolved historical evidence, tanpa waiver, tanpa closure, dan tanpa mengubah G01. G10 full completion tetap membutuhkan complete verified drafting payload dan exact preservation. Development ON HOLD; E4 BLOCKED; controlled breach/deviations tetap OPEN sesuai applicable authority. Tidak ada keputusan arsitektur baru.
 
+### 8.9 G07 — Exact source preservation packet
+
+Status: PARTIAL — EXACT NET-ZERO SOURCE EXCERPT MATERIALIZED; FINAL SUCCESSOR COMPARISON PENDING.
+
+Canonical source: `docs/28_package_lifecycle_migration_foundation_contract.md`, commit `482f458522a36aea838ef98f7fa3747a5e125d6a`, blob `482470371f28f64164c4cc3cf44fdd7eff06f689`, lines 270–306 inclusive. Exact baseline blob matches previously verified G07 source. The subsection below is copied directly from the canonical source without translation, rewriting, or whitespace normalization. Marker comments are checkpoint delimiters, not Contract content. Placement remains under Apply, maintenance, and commit boundary, immediately before Restored-operation terminal disposition; final successor must retain the subsection verbatim and preserve its eligibility, terminal non-success semantics, provenance, ordering and safety. No new normative authority is established by this copy.
+
+<!-- G07-NET-ZERO-SOURCE-BEGIN -->
+### Net-zero retirement
+
+A lifecycle operation that has crossed the package-owned application boundary
+may be retired through a distinct terminal non-success disposition when its
+applied result is deterministically proven to have produced no effective state
+change. This is **net-zero retirement**. It is not `COMPLETED`, rollback,
+restore, retry, successful package application, migration success, or installed
+state advancement.
+
+Eligibility is fail-closed and requires exact verification of the operation,
+archive, staging, payload, apply-plan, and migration-plan identities; coherent
+persisted progress and authoritative apply ordering; exact reconstruction of
+the applied package-owned prefix; and byte identity between every applied path,
+the retained trusted package target, and the authoritative accepted live
+target. No applied path may be missing, unresolved, or divergent. Core
+migration must not have started or completed, `core_migration_history` must not
+have advanced, target schema or capability provisioning must not have occurred,
+committed installed state must not have advanced, and persistent application,
+operator-owned, and runtime-owned state must remain unchanged.
+
+Net-zero retirement preserves the original operation identity and forensic
+provenance. It must not fabricate recovery identity, manifest, or recovery
+state evidence, and it must not claim successful migration, provisioning,
+reconciliation, or package completion. Durable retirement evidence must be
+persisted before the active lifecycle-operation record is removed from
+maintenance. At minimum, that evidence binds the original operation, package /
+archive, payload, apply-plan, migration-plan, persisted cursor/progress,
+forensic verification identity (or equivalent deterministic evidence identity),
+retirement reason, and retirement timestamp. Clearing the active operation
+before that evidence is durable is not permitted.
+
+After valid net-zero retirement and canonical maintenance clearance, any later
+lifecycle attempt is a new lifecycle operation and must satisfy ordinary
+pre-mutation recovery requirements before its first mutation. This amendment is
+prospective and does not rewrite historical WU1–WU7 completion wording or
+imply that the original implementation already provided this disposition.
+
+<!-- G07-NET-ZERO-SOURCE-END -->
+
+#### Preservation register — unaffected obligations and targeted interfaces
+
+| Source range (docs/28 baseline) | Disposition | Preserved obligation or reconciliation boundary |
+|---|---|---|
+| 3–48, 89–185, 438–683 | Historical preservation | WU1–WU7 accepted scope, historical delivery/validation limits and deferred Server-Empty Bootstrap. Historical manifest-v1/v2 builder/reader observations remain historical and must not be represented as current production format policy. No automatic reopening of WU1–WU7. |
+| 49–88, 101–105, 480–511, 585–619 | Retain / targeted alignment | Distinct release, source-tree, installed-state, migration and format identities; no source-tree identity as installed compatibility key. Exact two-field installed.lock, rich state/marker agreement, blocked ambiguity, committed-state-last, ordinary compatibility and forward-only transition. Existing-runtime adoption must not silently grant update authority. |
+| 114–153, 155–185, 228–242 | Retain applicable safeguards / format refinement | Target metadata/runtime requirements; local private isolated ZIP intake, exclusive regular-file extraction, exact archive/payload identity and integrity, archive/entry/file/ratio/path-depth limits (64 MiB archive, 5,000 entries, 256 MiB extracted, 64 MiB file, 100:1 ratio, 240 relative-path bytes, 32 segments); retain baseline limits absent explicit approved amendment. Preserve historical scope of non-ASCII and legacy grammar restrictions; reconcile applicability against canonical inventory/format Contract, not indiscriminate format expansion. |
+| 186–227, 513–550 | Retain | Shared forward pipeline; downgrade/reverse rejection; REPAIR not rollback; stable immutable migration IDs, permanent monotonic sequence, code-defined registry, checksum-protected descriptors, durable database ledger, exact registry prefix, evolving virtual state, distinct TRANSACTIONAL/NON_TRANSACTIONAL modes, deterministic pre/postconditions and retry, no fresh-install historical replay; block unresolved non-transactional outcome. |
+| 243–269, 551–584 | Retain safeguards / coordinated interface refinement | Complete preflight, containment and ancestor validation, fail-closed atomic activation, streamed checks, durable operation identity and progress, no implicit deletion, no operator/runtime ownership mutation, blocked INDETERMINATE, WU6 commit last. Maintenance derivation to be reconciled explicitly with independent Guard; InstallationMutex exclusion distinct from writer protection and database consistency. |
+| 270–306 | Verbatim preservation | Entire Net-zero retirement subsection above, unmodified; no substitution by PRE_CAPTURE_ABANDONED or RESTORED_NOT_COMMITTED. Applicable shared protection-release/gate requirements must be aligned separately without altering this source subsection or granting bypass. |
+| 307–405 | Retain with targeted amendment | RESTORED_NOT_COMMITTED remains distinct terminal non-success; verified actual restoration, immutable operation/archive/recovery evidence, durable read-back before clearance, fail-closed persistence, idempotent retry without repeated verified restore, no historical evidence rewriting, ordinary admission for subsequent operation. Applicable physical domains, exact attempt binding and independent Guard release must be integrated explicitly; no fabricated restoration or broad weakening. |
+| 406–437, 684–691 | Retain with coordinated interfaces / historical status | Supported explicit operator entrypoint; physical restoration BnR-owned, lifecycle terminal disposition PL-owned; interruption-safe operation independent of mutable application reload. BnR separate capability. Historical IU2 status not a current readiness claim. |
+| 585–619 | Retain | Health/integrity, ledger prefix and migration-state verification, committed source/installed marker consistency, deterministic health gates, committed-state persistence before completion, cleanup-pending path with exact identity reconciliation; verified committed cleanup retry must not repeat apply, migrations, or full health gates. |
+| 621–683, 692–703 | Historical preservation / current exclusions alignment | CLI/shared service boundary, human/JSON output, deterministic status, historical E2E and acceptance limits; no release publication or automatic future scope. Preserve Server-Empty Bootstrap deferred; no implication of remote distribution, automatic update, Self-Update, Continuity Handoff or generic downgrade support from this drafting. |
+| 704–711 | Retain with targeted coordinated refinement | Historical no-stale-deletion wording remains historically true; no implicit deletion, no retrospective expansion of legacy manifest authority. Explicit authorized owned REMOVE/RENAME requires committed source proof, immutable plan, exact removal-set and typed confirmation, verified original-byte recovery before deletion. Verified target addition then verified source removal remains authoritative; CR-1 alternative not silently adopted. |
+| 712–715 | Proposed supersession with semantic preservation | Existing accepted bootstrap amendment remains authoritative until coordinated promotion; preserve admission, collision, source evidence, recovery, protection and finalization applicable semantics. No retrospective execution authority. |
+
+**Boundary of this packet:** register is source-backed preservation mapping, not an exact clause-by-clause successor comparison. G01 missing A.1/A.2 prevents declaring the complete successor assembled. G02–G06 original wording verification and exact diff across all normative surfaces remain required at G10. The excerpt is ready for verbatim assembly; G07 remains open until the actual successor is independently compared. No change to existing normative Contract, Concept, Workplan, development state or runtime.
+
 ## 9. Continuity checkpoint
 
 P5.4-A–E reported drafting material complete with qualifications; completeness exact payload belum tersedia. Package format identity decision ACCEPTED, previous journal persistence reported VERIFIED. P5.4 Final Consolidation IN PROGRESS, source assembly pending. NRP belum dikonfirmasi. Development ON HOLD; Contract promotion NOT AUTHORIZED; no implementation/runtime mutation. Next action: recovery inventory, dimulai exact source P5.4-A dan baseline docs/28, kemudian B/C/D/E. Gunakan checkpoint untuk mengurangi continuity loss tanpa mengganti authoritative source atau menutup unresolved work.
