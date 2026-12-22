@@ -229,8 +229,32 @@ Inventory dikelompokkan menurut bagian drafting yang memiliki gap. ID G01–G12 
 | ID | Material | Status | Tindakan recovery / closure criterion |
 |---|---|---|---|
 | G01 | P5.4-A.1 dan A.2 exact drafting segments | MISSING | Retrieve exact original conversation atau persisted source; jangan mengarang. Bandingkan dengan canonical baseline dan A.3. |
-| G02 | P5.4-A.3 exact complete original segment dan CR-1 source anchor | PARTIAL / UNVERIFIED | Verifikasi transcript-derived clauses terhadap original segment, resolve historical CR-1 candidate dan docs/28 exact path, commits, blobs. |
-| G07 | Net-Zero Retirement dan other unaffected docs/28 clauses | NOT VERIFIED | Preserve exact existing subsection verbatim; verify diff. Confirm installed.lock, migration registry, cleanup retry, RESTORED_NOT_COMMITTED. |
+| G02 | P5.4-A.3 exact complete original segment dan CR-1 source anchor | PARTIAL — SOURCE RESOLVED | Verifikasi transcript-derived clauses terhadap original segment, resolve historical CR-1 candidate dan docs/28 exact path, commits, blobs. |
+| G07 | Net-Zero Retirement dan other unaffected docs/28 clauses | PARTIAL — SOURCE MAP RESOLVED | Preserve exact existing subsection verbatim; verify diff. Confirm installed.lock, migration registry, cleanup retry, RESTORED_NOT_COMMITTED. |
+
+#### Evidence recovery P5.4-A — 2026-12-22 WIB
+
+- Canonical baseline: `docs/28_package_lifecycle_migration_foundation_contract.md` pada main `e0fbf63d5ff43801860dbf9d9a67c4f0b2a01045`, blob `482470371f28f64164c4cc3cf44fdd7eff06f689`; full text 716 lines diperoleh.
+- Historical candidate: `precontracts/cr1_docs28_package_lifecycle_v3_amendment_candidate.md` pada commit `f8019b6e1c70846289e420b057e406026eb06f4a`, blob `4946d07d2f0964bec73cac0f475bea8bb4237a66`; exact tree entry diverifikasi dan full text (116 lines, 17 sections) diperoleh. Candidate tetap NON-NORMATIVE.
+- G01: MISSING; original A.1/A.2 belum diperoleh.
+- G02: PARTIAL — canonical dan CR-1 source provenance RESOLVED; exact original A.3 segment dan comparison masih pending.
+- G07: PARTIAL — source preservation map RESOLVED; comparison terhadap consolidated replacement text masih pending.
+
+**Preservation map terhadap exact baseline docs/28:**
+
+- Lines 3–20, 89–113, 155–185, 438–666: historical WU1–WU7 closure, implementation boundaries dan evidence limitations; preserve original historical interpretation.
+- Lines 49–87: shared forward pipeline, ownership, identity distinctions; preserve semantics.
+- Lines 114–154: manifest and Target Requirements historical format semantics; reconcile active format secara eksplisit, tidak mengubah historical interpretation.
+- Lines 213–242: Core migration dan ZIP intake/staging; preserve ordering, safety limits, path rejection, private staging dan cleanup; hard limits 64 MiB archive, 5,000 entries, 256 MiB total extracted, 64 MiB per file, 100:1 ratio, 240 canonical relative-path bytes, 32 segments. Tidak ada keputusan mengubah limits.
+- Lines 243–269: preflight, safe activation, apply/commit; replace hanya conflicting derived-maintenance semantics dengan coordinated Guard boundary; retain owner separation dan committed-state gate.
+- Lines 270–306: Net-zero retirement; preserve subsection verbatim (exact source available pada anchor di atas).
+- Lines 307–405: RESTORED_NOT_COMMITTED; preserve durable read-back, immutable evidence, idempotency, no repeat restore, new operation identity; refine applicable recovery domains, attempt dan independent Guard release tanpa menghilangkan safeguards.
+- Lines 406–435: operator invocation, interruption-safe restore, BnR ownership; preserve.
+- Lines 495–500, 520–536, 591–615: exact two-field installed.lock, migration registry/ledger, finalization, cleanup retry tanpa apply/migration ulang.
+- Lines 667–703: deferred Server-Empty Bootstrap dan exclusions; preserve historical scope dan reconcile stale current-state wording tanpa perluasan authority.
+- Lines 704–715: prospective explicit owned-file removal dan legacy bootstrap amendment; coordinated supersession only, retain no implicit deletion/ownership/confirmation/recovery safeguards.
+
+**Reconciliation finding (open, not a new accepted decision):** CR-1 §5 allows RENAME implementation with equivalent verified safety/postconditions without prescribing low-level ordering; authoritative docs/28 line 710 and available A.3 drafting material state verified target addition followed by verified source removal. Preserve existing authoritative rule pending exact semantic reconciliation with A.1/A.2 and accepted Concept; no automatic relaxation. CR-1 §15 retains implementation-first promotion prerequisite; transcript records accepted normative-first P4 disposition, verify G09 before replacing wording. CR-1 §§16–17 provide F-05/F-03 source clauses; check all rejection conditions, WU6 linkage and applicable settlement during G02/G11. CR-1 technical format identifiers must be distinguished from locked generation-neutral successor production. No claim of complete exact clause-preservation until a consolidated replacement exists.
 
 ### 8.2 P5.4-B — Installation-Scoped Maintenance Guard
 
