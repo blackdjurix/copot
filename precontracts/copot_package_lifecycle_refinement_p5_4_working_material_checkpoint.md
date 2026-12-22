@@ -222,16 +222,53 @@ Consolidation sequence: (1) canonical baseline assembly dan integration accepted
 
 ## 8. Inventory ketidaklengkapan dan pekerjaan tersisa
 
+Inventory dikelompokkan menurut bagian drafting yang memiliki gap. ID G01–G12 tetap dipertahankan; subbagian G06 memecah cakupan companion Contracts, bukan temuan baru atau WorkNode tambahan.
+
+### 8.1 P5.4-A — Package Lifecycle Foundation
+
 | ID | Material | Status | Tindakan recovery / closure criterion |
 |---|---|---|---|
 | G01 | P5.4-A.1 dan A.2 exact drafting segments | MISSING | Retrieve exact original conversation atau persisted source; jangan mengarang. Bandingkan dengan canonical baseline dan A.3. |
 | G02 | P5.4-A.3 exact complete original segment dan CR-1 source anchor | PARTIAL / UNVERIFIED | Verifikasi transcript-derived clauses terhadap original segment, resolve historical CR-1 candidate dan docs/28 exact path, commits, blobs. |
-| G03 | P5.4-B Guard candidate dan original exact draft | PARTIAL / UNVERIFIED | Retrieve 16-section historical candidate pada reported commit/blob, restore exact drafting wording dari sumber; verify all unaffected clauses. |
-| G04 | P5.4-C BnR baseline, candidate, original exact draft | PARTIAL / UNVERIFIED | Retrieve both exact sources; verify applicability mapping DatabaseQuiescenceCapability, preserved recovery semantics, F-03/F-05. |
-| G05 | P5.4-D Deployment baseline, candidate, original exact draft | PARTIAL / UNVERIFIED | Retrieve both exact sources; verify P4 normative-first provenance dan deviation prerequisites. |
-| G06 | P5.4-E six companion baseline texts dan original exact amendments | PARTIAL / UNVERIFIED | Retrieve each path, compare blob anchors to P5.2 baseline, verify clause mapping; recover exact proposed wording. |
 | G07 | Net-Zero Retirement dan other unaffected docs/28 clauses | NOT VERIFIED | Preserve exact existing subsection verbatim; verify diff. Confirm installed.lock, migration registry, cleanup retry, RESTORED_NOT_COMMITTED. |
+
+### 8.2 P5.4-B — Installation-Scoped Maintenance Guard
+
+| ID | Material | Status | Tindakan recovery / closure criterion |
+|---|---|---|---|
+| G03 | P5.4-B Guard candidate dan original exact draft | PARTIAL / UNVERIFIED | Retrieve 16-section historical candidate pada reported commit/blob, restore exact drafting wording dari sumber; verify all unaffected clauses. |
+
+### 8.3 P5.4-C — Backup & Recovery
+
+| ID | Material | Status | Tindakan recovery / closure criterion |
+|---|---|---|---|
+| G04 | P5.4-C BnR baseline, candidate, original exact draft | PARTIAL / UNVERIFIED | Retrieve both exact sources; verify applicability mapping DatabaseQuiescenceCapability, preserved recovery semantics, F-03/F-05. |
+
+### 8.4 P5.4-D — Deployment & Portability
+
+| ID | Material | Status | Tindakan recovery / closure criterion |
+|---|---|---|---|
+| G05 | P5.4-D Deployment baseline, candidate, original exact draft | PARTIAL / UNVERIFIED | Retrieve both exact sources; verify P4 normative-first provenance dan deviation prerequisites. |
+
+### 8.5 P5.4-E — Companion Contracts dan Package Format Identity
+
+| ID | Material | Status | Tindakan recovery / closure criterion |
+|---|---|---|---|
+| G06 | P5.4-E six companion baseline texts dan original exact amendments | PARTIAL / UNVERIFIED | Retrieve each path, compare blob anchors to P5.2 baseline, verify clause mapping; recover exact proposed wording. |
 | G08 | Active package successor grammar, serialization, prefix/hash domain, compatibility/replay mechanisms | DEFERRED TECHNICAL DESIGN | No guessed identifiers or schema. Review design before implementation. |
+
+Rincian cakupan G06 per companion Contract (seluruhnya PARTIAL / UNVERIFIED; exact baseline dan original amendment wording harus diperoleh):
+- G06.1 — Module Package Lifecycle (docs/29): verifikasi shared Engine/Handler boundaries, preservation Module-specific requirements, batas REMOVE/RENAME.
+- G06.2 — Existing-Runtime Adoption (docs/30): verifikasi exact-match versus mutation-bearing reconciliation, applicability DatabaseQuiescenceCapability, dan Runtime Handoff distinction.
+- G06.3 — Canonical Target Inventory & Fingerprint: verifikasi original serialization, historical identity, protected-resource exclusion, source authority, dan successor-format transition.
+- G06.4 — Legacy-to-V3 Architecture Injection: verifikasi seluruh applicable clauses dan exact replacement provisions, provenance serta proposed supersession; replacement enum belum ditetapkan.
+- G06.5 — Shared Destructive Plan Confirmation: verifikasi existing v1 schema, attempt binding, cross-attempt replay prevention, dan interface qualification.
+- G06.6 — Seven-Tab Site Settings (docs/58): verifikasi WU5 bounded acceptance dan WU6 hard dependency terhadap closure PLR, tanpa perubahan product scope.
+
+### 8.6 Lintas bagian — provenance, Final Consolidation, dan tahapan berikutnya
+
+| ID | Material | Status | Tindakan recovery / closure criterion |
+|---|---|---|---|
 | G09 | P5.2–P5.3 dispositions, P4 accepted sequencing, journal entry provenance | PARTIAL / UNVERIFIED | Verify exact references from Workplan, Concept, journal and relevant decision records. Anchor main observed; content verification separate. |
 | G10 | Exact clause-preservation verification and physical consolidation | PENDING | Assemble exact complete replacement/amendment texts plus supersession mapping; reconcile omissions/conflicts; no authoritative mutation. |
 | G11 | P5.5 cross-contract consistency | PENDING | Verify F-03, F-05, negative proof/first lock/READY, settlements, protected resources, scope/freshness, identity compatibility and companion dependencies. |
