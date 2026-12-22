@@ -316,7 +316,28 @@ Inventory dikelompokkan menurut bagian drafting yang memiliki gap. ID G01–G12 
 
 | ID | Material | Status | Tindakan recovery / closure criterion |
 |---|---|---|---|
-| G05 | P5.4-D Deployment baseline, candidate, original exact draft | PARTIAL / UNVERIFIED | Retrieve both exact sources; verify P4 normative-first provenance dan deviation prerequisites. |
+| G05 | P5.4-D Deployment baseline, candidate, original exact draft | PARTIAL — SOURCE RESOLVED | Retrieve both exact sources; verify P4 normative-first provenance dan deviation prerequisites. |
+
+#### Evidence recovery P5.4-D — 2026-12-22 WIB
+
+- Canonical baseline: `docs/32_webcore_deployment_portability_foundation_contract.md` pada main `842fe8f20d4a9d645c7cdf445e5b0d687d0903e0`, blob `1ab8bfc62237424c60bb817df7d7596377de1ad8`; full text 424 lines diperoleh.
+- Historical CR-1 candidate: `precontracts/cr1_docs32_deployment_portability_amendment_candidate.md` pada commit `f8019b6e1c70846289e420b057e406026eb06f4a`, blob `bbdcf3367880d9e044574c00e3137ac70fc6410a`; exact historical tree entry dan full text (75 lines, 10 sections) verified. Status REFINED CANDIDATE / NON-NORMATIVE / NOT PROMOTED.
+- G05: PARTIAL — SOURCE RESOLVED. Baseline/candidate dan normative-first provenance diperoleh; exact original P5.4-D wording dan final comparison masih pending.
+
+**Preservation map berdasarkan docs/32:**
+- Lines 3–78: historical WU1–WU6 adopted/closed, M2.4 closed, hosting-panel agnosticism, separation of private application/public filesystem roots; no release/tag/publication authority.
+- Lines 79–138: preserve canonical APP_ROOT/PUBLIC_ROOT/BASE_PATH distinctions, private resources not directly served, only explicitly public assets, subdirectory-safe routes/redirects/URLs/forms/CSRF/assets. Hosting path names not fixed.
+- Lines 139–166: preserve Class A configurable document root and Class B fixed public root with readable private area. Class C public-only remains unsupported unless separately proven secure; no reliance on .htaccess alone for private protection.
+- Lines 167–190: generic XAMPP representative acceptance remains historical evidence; no required COPOT-specific hosts entry/VirtualHost/global DocumentRoot change or special DB privileges; actual provider behavior verification delta does not reopen all portability acceptance.
+- Lines 191–284: preserve independent PL/BnR/adoption ownership; M2.4 and Module WU7 closed; Multi-Installation SOFT dependency and distinct cross-install authority, no competing root/base-path implementation; System Health independent; Server-Empty Bootstrap deferred.
+- Lines 285–350: preserve WU1 audit surfaces and six-unit historical acceptance; WU2 authoritative deployment context, WU3 base-path-aware URLs without prefixing logical route definitions, WU4 public tree, WU5 consumer integration, WU6 generic XAMPP/shared-host-like acceptance. WU4 listing of .htaccess as public-root resource establishes placement, not new COPOT mutation authority. Reconcile only conflicting ownership assumptions.
+- Lines 351–423: preserve acceptance criteria and non-goals, unsupported environments fail closed, no unrelated portability, hosting-panel automation, System Health or Multi-Installation scope expansion.
+
+**CR-1 preservation/refinement:** §§1–2 physical PUBLIC_ROOT/.htaccess deployment-owned, absolute COPOT mutation immutability, allowed read-only verification, provider-specific path resolution, independently reconstructible existing/target-installation scope; §3 actual deployed-provider route behavior, read-only probes, expected redirect/login without mutation, HTTP 200 insufficient, freshness/configuration binding and TOCTOU rejection/reverify; §§4–5 independently verified pre-mutation fresh/existing admission, separate from package/DB/recovery/Guard authority; §§6–7 historical scope/provenance retained, no normalization, unrelated routing failure does not automatically block CLEANED, relevant unresolved protected mutation cannot be treated as completed; §§8–9 normative requirements and delta implementation validation separate, no universal configuration engine; §10 reconcile historical implementation-first prerequisite to accepted normative-first disposition.
+
+**Verified sequencing provenance — G09 partial recovery:** current `workplan.md` blob `b890c19336c9a91da17f693dc03c32773219a170` lines 1323–1351 explicitly records P3 user acceptance and P4 planning consolidation; line 1332 sets normative-first sequencing. Lines 2033–2059 specifically preserve deviation ID CD-V3-HTACCESS-20261026-01, mark historical implementation-first sequencing superseded, require coordinated normative reconciliation/review/promotion then explicit reopen and remaining implementation/operational validation, and retain individual historical deviation closure conditions. The current `docs/devlog.csv` entries dated 2026-12-21 at 07:17:28 and 11:21:58 WIB corroborate accepted P3/P4 persistence; P5.2-D entry 23:17:16 records bounded deployment amendment disposition. Thus sequencing provenance is resolved for G05/G09, without closing G09 other provenance requirements. Deviation remains OPEN; E4 remains BLOCKED and SourceInventoryReference=null preserved per Workplan. No waiver of safety/verification/SDR/acceptance, no promotion, no implementation authority. Historical DI-PACKAGE-LIFECYCLE-HTACCESS-01 edit/merge wording is superseded for current scope and is not deferred mutation permission.
+
+**Reconciliation note:** Actual provider routing proof prior to fresh mutation must remain read-only and bind verified installation intent rather than require an already committed identity. Existing root/layout acceptance is reusable only for original verified scope; new routing-readiness implementation remains pending. Preserve Class C fail-closed boundary and separate cross-install isolation authority. No new architecture decision.
 
 ### 8.5 P5.4-E — Companion Contracts dan Package Format Identity
 
@@ -337,7 +358,7 @@ Rincian cakupan G06 per companion Contract (seluruhnya PARTIAL / UNVERIFIED; exa
 
 | ID | Material | Status | Tindakan recovery / closure criterion |
 |---|---|---|---|
-| G09 | P5.2–P5.3 dispositions, P4 accepted sequencing, journal entry provenance | PARTIAL / UNVERIFIED | Verify exact references from Workplan, Concept, journal and relevant decision records. Anchor main observed; content verification separate. |
+| G09 | P5.2–P5.3 dispositions, P4 accepted sequencing, journal entry provenance | PARTIAL — NORMATIVE-FIRST PROVENANCE RESOLVED | Verify exact references from Workplan, Concept, journal and relevant decision records. Anchor main observed; content verification separate. |
 | G10 | Exact clause-preservation verification and physical consolidation | PENDING | Assemble exact complete replacement/amendment texts plus supersession mapping; reconcile omissions/conflicts; no authoritative mutation. |
 | G11 | P5.5 cross-contract consistency | PENDING | Verify F-03, F-05, negative proof/first lock/READY, settlements, protected resources, scope/freshness, identity compatibility and companion dependencies. |
 | G12 | P5.6 proposal, technical review, acceptance, promotion, development reopen | PENDING / SEPARATE GATES | Only after complete verified payload; separate approval and role boundaries remain. |
