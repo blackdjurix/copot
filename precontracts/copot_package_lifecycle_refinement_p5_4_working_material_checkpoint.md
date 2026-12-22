@@ -1,0 +1,244 @@
+# COPOT — Package Lifecycle Refinement — P5.4 Working Material Checkpoint
+
+Status: NON-NORMATIVE / INCOMPLETE — WORKING MATERIAL ONLY
+WorkNode: Post-M3 / Package Lifecycle Refinement
+Scope: P5.4-A–E, Final Consolidation preparation
+Tanggal: 2026-12-22 WIB
+Source anchor saat persiapan persistence: main 2054f19c72e985f100bab883267b839835b9f1af.
+Authorization: user mengotorisasi persistence working material dan secara eksplisit menginstruksikan agar material yang belum lengkap dimasukkan dalam inventory.
+
+## 1. Provenance dan batas penggunaan
+
+Checkpoint ini mempertahankan material drafting yang tersedia dari transcript continuity yang disediakan user. Ini bukan complete replacement text, bukan hasil exact retrieval seluruh canonical baseline, bukan Contract Candidate, bukan acceptance, dan bukan authority implementasi. Bagian 2–6 merupakan catatan substantif terstruktur dari draft yang tersedia; kesesuaian verbatim dengan seluruh sesi sumber belum diverifikasi. Bagian yang tidak tersedia atau belum terverifikasi dicatat di inventory. Jangan mengisi kekosongan dengan inferensi atau memperlakukan checkpoint sebagai canonical normative evidence. Existing authoritative Contracts tetap berlaku sampai coordinated promotion.
+
+Historical source identifiers di bawah berasal dari laporan sebelumnya dalam transcript, kecuali anchor main yang telah diverifikasi kembali pada persiapan persistence. Identity dan applicability masing-masing baseline harus diverifikasi saat Final Consolidation.
+
+Accepted sequencing: P5.4-A → B → C → D → E → Final Consolidation → P5.5 Cross-Contract Consistency Assessment → P5.6 Consolidated Pre-Contract Proposal. Final Consolidation bukan WorkNode baru. Development ON HOLD; promotion NOT AUTHORIZED; technical review dan implementation acceptance belum selesai.
+
+## 2. P5.4-A — Package Lifecycle Foundation
+
+Disposition: consolidated successor terhadap docs/28; historical CR-1 Package Lifecycle candidate sebagai sumber refinement. Draft material complete with qualifications menurut laporan sebelumnya, tetapi checkpoint belum memuat exact wording segment A.1 dan A.2. A.3 tersedia melalui transcript.
+
+### 2.1 Preservation dan disposisi
+
+- Net-Zero Retirement: pertahankan seluruh existing subsection verbatim dari docs/28, tanpa perubahan status, eligibility, atau placement.
+- RESTORED_NOT_COMMITTED: pertahankan existing subsection dengan targeted amendment terhadap applicable recovery domains, attempt binding, dan Maintenance Guard release; durable terminal evidence, read-back, idempotency, dan larangan mengulang verified restore tetap berlaku.
+- Installed-state persistence: existing two-field storage/installed.lock tetap dipertahankan. Rich committed lifecycle state tidak valid apabila bertentangan dengan applicable installed-state marker.
+- Migration registry: immutable migration identity, permanent ordering, checksum-protected descriptors, durable ledger, registry-prefix verification, TRANSACTIONAL dan NON_TRANSACTIONAL execution semantics tetap berlaku.
+- Cleanup retry: committed operation tidak mengulang apply atau migration hanya karena cleanup belum selesai.
+- Historical WU1–WU7 tetap accepted historical baseline, bukan new decomposition.
+- Existing-runtime adoption: retain with coordinated amendments. Ketiadaan committed source authority tidak otomatis membuat instalasi invalid maupun memberi ordinary update authority.
+- Legacy-to-V3 Bootstrap: proposed supersession dengan semantic preservation terhadap existing-runtime admission, provisional inventory, collision handling, ownership verification, recovery, dan source-authority establishment.
+- Explicit REMOVE dan RENAME membutuhkan committed source ownership, immutable plan, removal-set digest, typed operator authorization, verified original-byte recovery. Rename berupa verified target addition kemudian verified source removal. Implicit stale-file deletion dilarang. Historical format tidak memperoleh removal authority secara otomatis.
+- Exact physical PUBLIC_ROOT/.htaccess keluar dari package-owned inventory dan fingerprint untuk package baru melalui verified canonical path mapping. Historical identities tetap immutable.
+- Exclusions: Self-Update, Continuity Handoff, Server-Empty Bootstrap, remote distribution, automatic updates, generalized ownership refactoring, dan deferred capabilities lainnya tidak otomatis masuk scope.
+
+### 2.2 A.3 — CR-1 integration (draft clauses tersedia dalam transcript)
+
+#### Package-to-Recovery Identity Binding — F-05
+Package Lifecycle Engine wajib membentuk atau memverifikasi immutable deterministic identity bridge antara canonical package evidence identity dan targetPackageIdentity yang digunakan oleh Backup & Recovery sebelum recovery capture atau mutasi yang bergantung pada identitas tersebut.
+Identity bridge harus:
+- Menggunakan canonical source inputs yang dapat diverifikasi.
+- Menjelaskan transformation dan identity-domain distinction, atau menyediakan immutable cross-reference artifact yang ekuivalen.
+- Mengikat originating operation, execution attempt, applicable archive, payload, execution plan, dan installation scope.
+- Menggunakan hanya identitas yang telah tersedia sebelum recovery capture.
+- Dipersist secara durable dan diverifikasi melalui independent read-back sebelum digunakan.
+Setelah recovery identity dan manifest terbentuk, keterkaitannya dengan pre-capture identity bridge harus dipublikasikan melalui immutable verified extension.
+Extension tidak boleh mengubah atau menggantikan immutable pre-capture evidence.
+Identity bridge dan applicable extension harus diverifikasi pada capture completion, READY continuation, committed-state finalization, serta applicable terminal settlement.
+Kesamaan nilai antara package evidence identity dan recovery target identity tidak diwajibkan. Hubungan keduanya harus dapat dibuktikan secara independen.
+Circular identity formation, opaque unverifiable transformation, silent identity substitution, dan cross-attempt evidence borrowing tidak diperbolehkan.
+Historical records mempertahankan identitas aslinya dan hanya dapat digunakan melalui bounded verified compatibility.
+
+#### Lifecycle obligation registration dan settlement — F-03
+Package Lifecycle Engine wajib menyediakan authoritative lifecycle obligation information sesuai operation, execution attempt, protection session, dan installation scope yang berlaku.
+Applicable obligations harus diregistrasikan secara lengkap dan durable sesuai coordinated Maintenance Guard Contract sebelum protection-dependent mutation diizinkan.
+Perubahan terhadap applicable obligation set harus mengikuti mekanisme yang sah, dapat diverifikasi, dan tidak menghilangkan unresolved obligations.
+Untuk setiap terminal disposition, Package Lifecycle Engine wajib menyediakan domain-owned settlement result yang memuat atau mengikat:
+- Canonical installation scope dan applicable database scope.
+- Protection session identity.
+- Originating operation dan execution attempt identity.
+- Package evidence dan execution plan identity.
+- Actual terminal disposition.
+- Discharged dan outstanding lifecycle obligations.
+- Applicable migration, committed-state, staging, dan cleanup obligations.
+- Evidence integrity, provenance, dan freshness.
+Successful committed operation harus memiliki applicable health, integrity, committed-state, dan committed source authority evidence.
+Valid pre-mutation terminal disposition harus menggunakan authoritative terminal evidence yang sesuai tanpa fabricated successful finalization.
+Applicable Recovery-owned settlement harus direferensikan tanpa mengalihkan recovery authority kepada Package Lifecycle Engine.
+Ketiadaan obligation record tidak membuktikan tidak adanya obligation.
+No-obligation disposition harus memiliki authoritative classification dan evidence yang sesuai.
+Maintenance Guard menentukan protection-release eligibility secara independen berdasarkan seluruh applicable consumer obligations dan reconciled writer leases.
+
+#### Recovery-owned negative proof
+Eligibility PRE_CAPTURE_ABANDONED harus membuktikan persisted PREPARING state, cursor zero, tidak adanya effective mutation atau migration outcome, serta kesesuaian applicable operation, attempt, package, plan, dan installation identities.
+Exclusive installation ownership harus dipertahankan selama eligibility verification dan terminalization.
+Package Lifecycle Engine wajib mengonsumsi authoritative negative-proof result dari Backup & Recovery yang mencakup complete applicable recovery boundary.
+Recovery evidence harus diklasifikasikan oleh Backup & Recovery sebagai evidence atau obligation yang terikat pada originating operation, evidence asing yang secara independen terbukti tidak relevan, atau evidence ambigu yang belum dapat direkonsiliasi.
+Relevant unresolved recovery evidence menghalangi PRE_CAPTURE_ABANDONED.
+Package Lifecycle Engine tidak boleh mengambil alih recovery-store inspection authority untuk menghasilkan negative proof sendiri.
+Terminal evidence harus dipersist dan diverifikasi sebelum active-operation clearance.
+Apabila effective mutation tidak dapat disangkal secara deterministik, PRE_CAPTURE_ABANDONED tidak tersedia.
+
+#### Installation exclusion dan first capture
+First-capture coordination harus mempertahankan satu InstallationLock yang telah diperoleh dan diadopsi secara eksplisit sepanjang applicable preflight, protection, dan recovery capture boundary.
+Competing nested mutex tidak diperbolehkan.
+Originating operation, execution attempt, package, plan, dan applicable installation/database scope harus dipersist dan diverifikasi sebelum first capture.
+Installation-scoped write protection tidak menggantikan independent database identity, namespace, owned-tableset, dan consistency verification.
+Recovery evidence harus berhasil dipublikasikan dan diverifikasi sebelum mutation authorization dapat digunakan.
+
+#### READY continuation dan finalization
+Recovery READY membuktikan capture readiness, bukan mutation permission maupun successful committed state.
+Continuation harus memverifikasi ulang seluruh applicable identity binding, protection ownership, installation exclusion, database consistency, operator confirmation, mutation permit, dan execution eligibility.
+Recovery identity dan manifest yang telah terbentuk tidak boleh diganti untuk mengatasi evidence mismatch.
+Successful finalization tetap menjadi kewenangan Package Lifecycle Engine.
+Committed SourceInventoryReference hanya boleh dipublikasikan setelah applicable target fingerprint, migration settlement, health, integrity, installed-state, dan identity-binding requirements terpenuhi.
+Recovery linkage diwajibkan apabila recovery evidence berlaku terhadap operation tersebut.
+Synthetic recovery proof dan READY-to-commit shortcut tidak diperbolehkan.
+
+#### Deployment readiness consumption
+Package Lifecycle Engine wajib mengonsumsi scope-bound deployment routing-readiness result yang ditetapkan oleh Deployment & Portability Contract sebelum applicable mutation-bearing operation.
+Readiness result harus sesuai dengan target installation atau verified installation intent, applicable roots, entrypoint, base path, routing, dan observed deployment behavior.
+Missing, stale, ambiguous, foreign, atau incompatible readiness evidence menghalangi applicable mutation admission.
+Package Lifecycle Engine tidak memiliki kewenangan untuk memperbaiki server configuration atau memodifikasi physical PUBLIC_ROOT/.htaccess.
+Deployment-readiness failure tidak secara otomatis merupakan package corruption maupun recovery failure.
+
+### 2.3 Proposed document organization
+Foundation dan capability boundaries; package contract, identity, compatibility, intake; admission, installed-state inspection, planning; resource ownership dan domain-aware execution; protection, recovery, deployment dependencies; operation identity, attempt, interruption, settlement; health, integrity, committed state, cleanup; operator invocation dan authorization; historical compatibility, supersession, exclusions; implementation acceptance boundaries.
+
+## 3. P5.4-B — Installation-Scoped Maintenance Guard
+
+Historical CR-1 candidate: commit f8019b6e1c70846289e420b057e406026eb06f4a; blob 293b83800a5ff95c2eaec1f2d868a2d; NON-NORMATIVE / PROMOTION PENDING; 16 sections menurut laporan terdahulu.
+
+Disposition: targeted refinement, bukan wholesale rewrite. Sections 1–8 retain dengan refinement; Section 9 refine material applicability; Sections 10–11 retain historical implementation evidence tanpa current readiness claim; Sections 12–15 refine generational terminology, exclusions, acceptance, normative-first promotion; Section 16 retain dengan F-03 interface alignment. MGF-R01 (writer coverage), MGF-R02 (crash-safe drain), MGF-R03 (safe release) tetap mandatory implementation acceptance obligations.
+
+### Draft material
+
+1. Capability ownership: satu kapabilitas Webcore independen untuk conflicting COPOT-controlled writes selama authorized operation. Package Lifecycle, BnR, existing-runtime reconciliation, dan consumer eksplisit lain menggunakan shared protection boundary. Guard tidak memberikan package application, DB mutation, restoration, finalization, destructive-operation atau release-publication authority; competing Guard dilarang.
+2. Protection session terikat verified installation, originating operation, operation type, applicable immutable attempt, durable protection evidence; DB operation mengikat database identity, namespace, verified owned physical tableset. Independent scope verification; historical attempt tidak disintesis; shared DB/server bukan shared authority.
+3. Guard bertanggung jawab writer admission, drain, exclusion, release eligibility; InstallationMutex atas execution exclusion; database consistency mechanisms atas independent consistency. Tidak saling menggantikan. Global database quiescence, server-wide read-only enforcement dan server-wide locking dilarang sebagai fallback Package Lifecycle. External/privileged writers di luar enforcement Guard, tanpa waiver consistency. Independent BnR di luar PL tetap mengikuti appropriate profile, authorization, isolation, blast radius. Missing protection/consistency evidence blocks mutation.
+4. Complete applicable obligation set didapat lewat durable scope-bound registration dan verifiable transitions. Registrasi mengidentifikasi obligation, authoritative owner, operation, attempt, protection session, installation scope; sebelum protection-dependent mutation. Perubahan set berprovenance dan tidak menghilangkan unresolved obligations. Authoritative no-obligation classification diperlukan bila relevan; absence of record bukan bukti. Missing/stale/contradictory/foreign/unregistered evidence blocks release.
+5. F-03: independently verifiable release-evidence envelope memuat atau mengikat installation dan DB scope, protection session, operation, attempt, consumer identity, obligation class, owner-authenticated terminal disposition dan settlement identity, reconciled durable writer leases, applicable recovery-settlement identity, provenance, integrity, freshness, decision time. Linked immutable records diperbolehkan, universal storage schema tidak wajib. Semua applicable obligations settled atau authoritative no-obligation, semua leases reconciled dan ambiguity resolved sebelum safe release. Guard tidak mengambil alih settlement authority.
+6. Package Lifecycle memiliki apply, migration, health, integrity, committed-state, staging, cleanup settlement. BnR memiliki capture, restoration, verification, recovery cleanup settlement. Valid pre-mutation disposition tidak memerlukan fabricated successful finalization/restoration. READY/RESTORED/CLEANED atau lifecycle terminal state sendiri tidak membuktikan release; exit, manual unlock, counter normalization, ketiadaan active operation bukan pengganti evidence.
+7. MGF-R01–03 memerlukan positive/negative, interruption, restart, identity-binding, cross-installation validation; obligation completeness, no-obligation classification, settlement verification, rejection missing/stale/contradictory/foreign evidence. Historical acceptance tetap bounded. Promotion tidak membuktikan operational readiness.
+8. Standalone normative authority, coordinated adoption dengan PL, BnR, adoption. Review, acceptance, promotion, development reopen, implementation validation, historical deviation closure merupakan tahap terpisah. Guard tidak memiliki F-05 bridge authority.
+Exclusions: full Maintenance Management UI, generalized job engine, scheduler, competing recovery coordinator.
+
+## 4. P5.4-C — Backup & Recovery
+
+Target: docs/31_backup_recovery_foundation_contract.md; reported blob 01d3a358a6b8ce73f6c7906edb587c7d185868a8. Historical CR-1 BnR candidate reported blob eae55d4fc2bdb47040c61116d1f064bcf54b66e9.
+Disposition: targeted coordinated amendment; retain independent recovery authority, immutable artifacts, recovery state machine, Net-Zero Retirement ownership. Operation classification tidak menentukan recovery scope sendiri. DatabaseQuiescenceCapability applicability dibatasi, bukan global removal.
+
+### Draft material
+
+1. BnR memiliki recovery capture, identity, immutable manifest, artifact integrity, physical restoration, verification, cleanup. PL menentukan applicable execution/recovery requirements dan mengonsumsi results; Guard memiliki protection dan release. Consumer coordination bukan recovery authority.
+2. Recovery domains berdasarkan seluruh actual physical dan persistent-state mutations: filesystem, database, migration ledger, committed lifecycle state, resource dalam authorized boundary. Tidak perlu capture domain yang tidak berubah, tetapi committed-state changes masuk scope. Pengurangan scope harus membuktikan tidak kehilangan recovery obligations.
+3. Exact physical PUBLIC_ROOT/.htaccess deployment-owned/absolute immutable. Read-only inspection, fingerprinting, verification diperbolehkan. Creation, replacement, deletion, move, restoration, cleanup mutation dilarang dan harus ditolak sebelum side effects. Historical evidence tidak diubah dan bukan current mutation authority. Prohibited work tidak boleh diam-diam dilewati atau diklaim sukses.
+4. Canonical scope mengikat recovery identity, immutable manifest, artifacts, mutable lifecycle, action journal, settlement; verified installation, operation, attempt, recovery identity, DB identity, namespace, owned physical tableset, scope fingerprint. Linked independently reconstructible evidence diperbolehkan. Opaque identity tidak cukup. Shared DB/server tidak memberikan foreign-resource authority.
+5. Exact operation/attempt isolation. Tidak boleh mengganti evidence antar-attempt tanpa explicit verified compatibility dan authority. Missing/stale/duplicate/contradictory/foreign/ambiguous evidence blocks dependent action. Historical nullable attempt tetap asli; synthetic identity, silent reassignment, rewriting dilarang.
+6. Guard, InstallationMutex, independent DB consistency terpisah. DB verification mencakup identity, namespace, physical tableset, schema stability, data integrity, migration-ledger integrity, external-writer boundary. Global quiescence/server-wide read-only/locking bukan fallback PL. Independent BnR di luar PL tetap tunduk applicable profile, authorization, isolation, ownership, blast radius. Missing consistency blocks applicable capture/mutation.
+7. BnR-owned PRE_CAPTURE_ABANDONED negative proof dalam installation exclusion mencakup seluruh recovery-set namespaces, immutable manifests, artifacts/metadata, mutable lifecycle records, action journals, operation/attempt cross-references, orphan/manifestless/unreadable/stale/ambiguous residue. Buktikan completeness inspected boundary dan absence conflicting recovery obligation untuk originating operation/attempt. Klasifikasi target-bound, independently verified foreign/irrelevant, unresolved ambiguous. Foreign verified tidak otomatis menghalangi; relevant ambiguity menghalangi. Scope/operation/attempt/boundary/classification/provenance/integrity/creation time terikat; durable read-back sebelum terminalization. PL tidak menggantikan proof melalui inspeksi sendiri.
+8. First capture: persisted operation, attempt, immutable plan, canonical scope, satu InstallationLock yang diadopsi, no competing mutex. DB consistency sebelum dan sesudah applicable evidence composition. Manifest/artifacts dipublikasikan durable dan verified sebelum mutation prerequisite. First capture tidak menggantikan irreconcilable evidence.
+9. READY hanya verified capture readiness, bukan mutation permission, restoration, commit atau release. Continuation verifikasi recovery identity, manifest, artifacts, operation, attempt, plan, scope, current protection, exclusion, DB consistency, confirmation/permit. Jangan membentuk ulang evidence untuk mengatasi mismatch/uncertainty.
+10. F-05: targetPackageIdentity dipertahankan. Current attempt-aware operation wajib memiliki immutable deterministic cross-reference ke canonical package evidence identity PL. Bridge verified pre-capture, separate immutable verified extension setelah recovery identity/manifests terbentuk, tidak mengubah pre-capture evidence. Equality tidak wajib; circular/missing/foreign/contradictory/cross-attempt linkage blocks dependent action. Historical no-bridge evidence hanya bounded compatibility.
+11. F-03 recovery settlement mengikat installation/DB scope, protection session, originating operation/attempt, recovery identity/manifest bila ada, actual disposition, discharged/outstanding obligations, provenance/integrity/freshness. No-recovery-obligation berbeda dari settled capture dan bukan RESTORED/CLEANED. Captured but no effective mutation memerlukan verified canonical pre-mutation disposition tanpa unresolved recovery obligation. Actual restoration verified bila diperlukan. Guard mengonsumsi settlement, bukan mengambil authority.
+12. Restore ordering, original-byte guarantees, integrity, interruption-safe continuation tetap berlaku pada permitted domains. RESTORED hanya setelah verified actual restoration; RESTORE_REQUIRED/RESTORE_INDETERMINATE terlihat dan block dependent action. CLEANUP_PENDING/CLEANED mempertahankan semantics; cleanup tidak menghapus provenance/evidence untuk unresolved obligations. Cleanup bukan lifecycle terminalization atau release proof.
+13. Historical manifests, original bytes, artifacts, identity contracts dan accepted results immutable. Current use memerlukan verified scope/compatibility/integrity/authority; historical evidence yang tidak applicable tetap sah secara historis, tetapi tidak memberi current authority.
+14. Coordinated adoption dengan PL, Guard, Deployment dan companion provisions; normative compatibility sebelum promotion. Acceptance mencakup domain completeness, scope, attempt isolation, protected resource, DB consistency, negative proof, first capture, READY continuation, settlement, interruption, historical compatibility. Promotion bukan readiness atau deviation closure. Net-Zero Retirement tidak diubah.
+
+Consistency findings: no recovery obligation ≠ settled recovery obligation; recovery identity bukan universal operation identity; successful restoration ≠ successful lifecycle completion, RESTORED_NOT_COMMITTED tetap dibedakan.
+
+## 5. P5.4-D — Deployment & Portability
+
+Target: docs/32_webcore_deployment_portability_foundation_contract.md; reported blob 1ab8bfc62237424c60bb817df7d7596377de1ad8. Historical CR-1 candidate reported blob bbdcf3367880d9e044574c00e3137ac70fc6410a.
+Disposition: targeted amendment; preserve WU1–WU6 historical acceptance; replace implementation-first promotion prerequisite dengan accepted normative-first sequencing (P4); CD-V3-HTACCESS-20261026-01 tetap OPEN.
+
+### Draft material
+
+1. Webcore mendeklarasikan dan memverifikasi deployment requirements. Environment memiliki physical provisioning/correction dan server configuration authority. Consumer hanya memakai readiness result, bukan universal server configuration engine.
+2. Exact physical PUBLIC_ROOT/.htaccess absolute immutability atas seluruh COPOT-controlled paths, termasuk builder/installer/lifecycle/recovery/cleanup/finalization. Read-only inspection, fingerprint, verification, reporting diperbolehkan. Generation/creation/replacement/modification/rename/removal/restoration/rollback/cleanup mutation dilarang. Missing/unreadable/incompatible/changed adalah readiness evidence/blocker, bukan autocorrection authority. Package baru: exclude dari owned inventory/target fingerprint; deployment-specific fingerprint tetap bisa mencakup.
+3. Canonical scope independently verifiable: existing installation atau verified target-installation binding, APP_ROOT, PUBLIC_ROOT, bootstrap entrypoint, BASE_PATH, operation/attempt, observed provider/server routing. Fresh intent binding konsisten dengan eventual committed installation. Opaque identity tidak cukup.
+4. APP_ROOT private application/config/storage/DB/recovery/lifecycle boundaries, PUBLIC_ROOT directly served boundary. Same-root/split-root absolute roots, containment, non-exposure. BASE_PATH consistent pada routes, redirects, URLs, installer/Admin, forms, CSRF targets, static assets. Gunakan canonical deployment resolution; no competing resolver.
+5. Applicable mutation-bearing installation/PL memerlukan authoritative provider-neutral routing-readiness evidence sebelum admission: public bootstrap reachability, actual route/base path resolution, expected redirect/status, Admin/login, public assets, private-resource non-exposure, responding deployment identity. HTTP 200 atau in-process route dispatch tidak cukup. Expected login redirect dapat menjadi bukti tanpa authentication. Read-only probes/provider-supplied proof/equivalent mechanism; tidak boleh form submit, mutation endpoint, installation write, state changes. Tidak mewajibkan Apache-specific directive/class/storage.
+6. Evidence scope, provenance, observed behavior, validity basis, freshness boundary, configuration identity; timestamp saja tidak cukup. Material configuration/root/base path/responding scope change membatalkan eligibility; reject atau safe reverify sebelum execution. Missing/stale/contradictory/foreign/ambiguous blocks mutation. Tidak mewajibkan watcher/monitoring.
+7. Fresh installation: sebelum FS/DB mutation verifikasi intent, roots, containment, routing, compatibility; berbeda dari package integrity, manifest, DB namespace, recovery readiness dan eventual identity; failure block, no autocorrection.
+8. Existing-runtime mutation memerlukan current scope-bound readiness, terpisah dari package validation/inventory, plan eligibility, Guard, recovery. Successful root/logical dispatch tidak membuktikan provider behavior. Routing failure bukan package corruption/selection change; read-only diagnosis tetap dapat dilakukan sesuai authority.
+9. BnR tetap memiliki recovery authority. Pre-mutation deployment failure bukan otomatis recovery failure. Routing issue saat recovery/cleanup dievaluasi menurut relevance. Unrelated routing failure tidak otomatis block CLEANED. Unresolved prohibited protected resource mutation tidak boleh diabaikan atau dilaporkan sukses. Tiap consumer menetapkan terminal sesuai authority sendiri.
+10. Historical deployment acceptance, layouts, package identity, routing provenance tetap immutable. Historical installation tidak invalid otomatis karena tidak memiliki current representation; current admission memerlukan fresh compatible atau independently verified bounded-equivalent proof. Historical inventory protected-resource tidak dihitung ulang; reference bukan mutation authority.
+11. Coordinated review/promotion dengan PL, BnR, Guard, companions; normative-first sebelum explicit reopen dan remaining implementation/operational validation. Deviation CD-V3-HTACCESS-20261026-01 tetap terbuka sampai applicable reconciliation, implementation, verification, acceptance terpenuhi.
+12. Acceptance: scope, provider-neutral routing, containment, base path, freshness, stale/foreign rejection, protected-resource preservation pada installation/lifecycle/recovery/interruption/cleanup; same-root/split-root/subdirectory/hosting classes. Historical acceptance reusable bila applicable, bukan current verifier readiness.
+13. Exclusions: universal configuration, automatic .htaccess correction, hosting-panel automation, full portability, Server-Empty Bootstrap, generalized deployment migration, competing lifecycle/recovery.
+
+## 6. P5.4-E — Companion Contracts
+
+### Module Package Lifecycle — docs/29_module_package_lifecycle_contract.md
+Retain with targeted amendments. Module Handler memiliki identity, ownership, dependencies, conflict, compatibility, target-specific requirements. Shared Engine memiliki execution eligibility, planning, mutation coordination, verification, terminalization. Pertahankan module migration, provisioning, permission reconciliation, marker/state (enabled/disabled), activation requirements; registration bukan installation. No cross-module mutation, implicit stale deletion, unauthorized permission change. REMOVE/RENAME hanya setelah module-specific ownership, confirmation, recovery, acceptance ditetapkan; existing coordinator tetap hingga replacement/integration qualified, wholesale replacement deferred.
+
+### Existing-Runtime Webcore Lifecycle Adoption — docs/30_existing_runtime_webcore_lifecycle_adoption_contract.md
+Retain with coordinated amendments. Exact-match non-mutating adoption berbeda dari mutation-bearing reconciliation. Ketiadaan committed source tidak memberi ownership melalui inspection saja. Mutation-bearing reconciliation via shared Engine, immutable plan, operator confirmation, Guard, independent consistency, recovery readiness; no global quiescence fallback. Target-relative compatibility dan migration/health/integrity/committed-state/interruption tetap berlaku. No generational engine. Runtime Handoff berbeda dari deferred Package Lifecycle Continuity Handoff. Reconcile DatabaseQuiescenceCapability by applicability, bukan global replace.
+
+### Canonical Target Inventory & Fingerprint — docs/canonical_target_inventory_fingerprint_contract.md
+Retain with coordinated amendments. Canonical resulting owned resources; full package menyediakan seluruh resulting bytes; partial wajib verified committed source, source compatibility, retained ownership dan actual retained integrity. Exclude physical PUBLIC_ROOT/.htaccess dari inventory/fingerprint package baru, deployment verification tetap boleh. Existing inventory fingerprint serialization v1 dan removal-set serialization v1 dipertahankan kecuali separately approved replacement. Historical manifest bytes, identities, digests sesuai original interpretation. Format-identity change via explicit transition, no historical rehash/rewrite. Format identifier bukan generational engine. Committed source authority binds immutable verified SourceInventoryReference/inventory; RecoveryArtifactStore bukan source authority. Explicit REMOVE/RENAME membutuhkan ownership, actual integrity, immutable plan, exact removal-set digest, operator confirmation, verified original bytes; absent target entry bukan deletion authority.
+
+### Legacy-to-V3 Architecture Injection — docs/legacy_to_v3_architecture_injection_contract.md
+Proposed supersession with semantic preservation; existing contract remains authority until coordinated promotion. Existing installation tanpa committed source authority membutuhkan explicitly admitted reconciliation distinct from ordinary update; durable inspectable operation identity/classification. Provisional inventory bounded operation-specific, bukan committed authority atau ownership tak terbukti. Candidate verified payload, inventory, compatibility; full coverage seluruh resulting owned resources. Partial/removal/retained ownership memerlukan committed source. Collision classification: authorized addition, preservation, replacement, blocked, unresolved. Unknown ownership, ambiguous collision, unverifiable original state blocks mutation. Original-byte recovery, exclusion, scoped protection, independent DB consistency, operator authorization, finalization. Committed authority hanya setelah health, integrity, ownership, target-state, committed-state satisfied. Historical LEGACY_TO_V3_BOOTSTRAP immutable; no retrospective authorization. Replacement enum belum ditentukan.
+
+### Shared Destructive Plan Confirmation — docs/shared_destructive_plan_confirmation_operator_input_contract.md
+Retain with bounded interface refinement. Existing DestructivePlanConfirmation v1 fields: operation_identity, plan_identity, removal_set_digest, actor_authorization_evidence, confirmation_version. Shared application-service authority; exact operation/plan/digest/actor; execution-attempt binding verified before mutation. Cross-attempt use prohibited bila identity/auth/source/plan/removal set/eligibility tidak sesuai. Immutable cross-reference boleh bila memenuhi verification; schema change hanya via explicit format amendment bila representation tidak cukup. Historical confirmation_version/evidence tidak diubah. CLI/System Manager transport, bukan independent authorization. Replay-prevention implementation dan exact interface pending technical review; field keenam tidak otomatis diperlukan.
+
+### Seven-Tab Site Settings — docs/58_seven_tab_site_settings_completion_hardening_contract.md
+Retain product scope / dependency reconciliation. WU5 accepted bounded closure sesuai evidence. WU6 Cross-Capability Acceptance & Closure belum closed; hard dependency closure PLR selain WU1–WU5 acceptance. Promotion/partial PL implementation/historical bounded acceptance tidak cukup. Product/security/capability requirements tetap berlaku; no reopen accepted implementation tanpa material reason.
+
+### Accepted package format identity disposition
+
+Accepted oleh user; laporan terdahulu menyatakan persisted dan verified dalam docs/devlog.csv, commit 2054f19c72e985f100bab883267b839835b9f1af. Main anchor diverifikasi kembali saat checkpoint preparation; exact journal read-back dalam sesi ini belum dilakukan.
+
+- Satu Package Lifecycle Engine tanpa generational distinction.
+- Technical package/manifest/identity scheme versioning tetap diperlukan dan independen dari Engine.
+- Active official production beralih ke generation-neutral successor identity scheme.
+- Historical evidence immutable, bounded compatibility sesuai kebutuhan aktual.
+
+Draft disposition:
+Package Lifecycle Engine merupakan satu kapabilitas yang berkembang secara berkelanjutan tanpa pemisahan generasi execution architecture.
+Package format version, manifest grammar version, dan evidence identity scheme merupakan technical interpretation boundaries yang independen dari Engine identity.
+Official package production harus menggunakan current authoritative package format dan evidence identity scheme yang telah ditetapkan.
+Active package format dan evidence identity scheme tidak menggunakan nomenklatur generasi Package Lifecycle Engine.
+Historical package formats, manifests, fingerprints, dan evidence identities harus dipertahankan sesuai original interpretation contract.
+Historical compatibility dapat disediakan melalui bounded format reader, verifier, atau compatibility adapter tanpa membentuk parallel lifecycle execution engine.
+Keberhasilan interpretasi historical package tidak dengan sendirinya memberikan current execution eligibility atau mutation authority.
+Transition menuju successor package format dan evidence identity scheme harus memenuhi deterministic identity derivation, explicit format identification, historical compatibility, canonical inventory integrity, committed source authority, serta applicable package-to-recovery identity binding.
+Historical evidence tidak boleh dihitung ulang, ditimpa, atau diberi identitas pengganti untuk memenuhi successor scheme.
+Exact successor grammar, serialization, identifier, dan compatibility implementation harus ditetapkan melalui technical design dan normative review sebelum implementation execution.
+
+Single Engine, Multiple Evidence Formats: satu current writer; reader mengenali explicitly supported formats; verifier memakai original applicable scheme; eligible packages memakai shared pipeline. Historical v3-sha256: dan COPOT-V3-PACKAGE tetap original technical identifiers. Contoh package-sha256: dan COPOT-PACKAGE-EVIDENCE hanya proposal, bukan locked identifier. Scheme version identification wajib ditetapkan dalam technical design. WU1 package contract/identity/reader/builder/admission; WU2 F-05; WU3 shared pipeline; WU4 historical compatibility dan obsolete paths retirement; WU5 integrated acceptance/residual dependencies. Mapping dicatat dari transcript, bukan perubahan Workplan.
+
+## 7. Consolidation manifest dan invariants
+
+Sepuluh proposed normative surfaces: PL consolidated successor; Guard standalone refinement; BnR coordinated amendment; Deployment coordinated amendment; Module targeted amendment; Existing-Runtime Adoption coordinated amendment; Canonical Target Inventory & Fingerprint coordinated amendment; Legacy-to-V3 Injection proposed supersession; Shared Destructive Confirmation bounded interface; Seven-Tab dependency reconciliation. Artifact organization bukan sepuluh WU.
+
+Invariants: generation-neutral single engine; immutable historic evidence; independent capability authorities; F-03 dan F-05; exact protected-resource immutability; Net-Zero Retirement verbatim; no global DB quiescence fallback PL; normative-first; historical acceptance dan exclusions preserved. PL owns execution and commit; Guard conflicting writers/release; BnR recovery and settlement; Deployment routing-readiness; tidak ada universal authority.
+
+Consolidation sequence: (1) canonical baseline assembly dan integration accepted draft; (2) exact clause-preservation verification, accidental omission, unauthorized semantic change, conflicts; (3) complete Pre-Contract texts, amendment artifacts, supersession mapping. Baru P5.5 kemudian P5.6. Tidak ada physical replacement Contract pada checkpoint ini.
+
+## 8. Inventory ketidaklengkapan dan pekerjaan tersisa
+
+| ID | Material | Status | Tindakan recovery / closure criterion |
+|---|---|---|---|
+| G01 | P5.4-A.1 dan A.2 exact drafting segments | MISSING | Retrieve exact original conversation atau persisted source; jangan mengarang. Bandingkan dengan canonical baseline dan A.3. |
+| G02 | P5.4-A.3 exact complete original segment dan CR-1 source anchor | PARTIAL / UNVERIFIED | Verifikasi transcript-derived clauses terhadap original segment, resolve historical CR-1 candidate dan docs/28 exact path, commits, blobs. |
+| G03 | P5.4-B Guard candidate dan original exact draft | PARTIAL / UNVERIFIED | Retrieve 16-section historical candidate pada reported commit/blob, restore exact drafting wording dari sumber; verify all unaffected clauses. |
+| G04 | P5.4-C BnR baseline, candidate, original exact draft | PARTIAL / UNVERIFIED | Retrieve both exact sources; verify applicability mapping DatabaseQuiescenceCapability, preserved recovery semantics, F-03/F-05. |
+| G05 | P5.4-D Deployment baseline, candidate, original exact draft | PARTIAL / UNVERIFIED | Retrieve both exact sources; verify P4 normative-first provenance dan deviation prerequisites. |
+| G06 | P5.4-E six companion baseline texts dan original exact amendments | PARTIAL / UNVERIFIED | Retrieve each path, compare blob anchors to P5.2 baseline, verify clause mapping; recover exact proposed wording. |
+| G07 | Net-Zero Retirement dan other unaffected docs/28 clauses | NOT VERIFIED | Preserve exact existing subsection verbatim; verify diff. Confirm installed.lock, migration registry, cleanup retry, RESTORED_NOT_COMMITTED. |
+| G08 | Active package successor grammar, serialization, prefix/hash domain, compatibility/replay mechanisms | DEFERRED TECHNICAL DESIGN | No guessed identifiers or schema. Review design before implementation. |
+| G09 | P5.2–P5.3 dispositions, P4 accepted sequencing, journal entry provenance | PARTIAL / UNVERIFIED | Verify exact references from Workplan, Concept, journal and relevant decision records. Anchor main observed; content verification separate. |
+| G10 | Exact clause-preservation verification and physical consolidation | PENDING | Assemble exact complete replacement/amendment texts plus supersession mapping; reconcile omissions/conflicts; no authoritative mutation. |
+| G11 | P5.5 cross-contract consistency | PENDING | Verify F-03, F-05, negative proof/first lock/READY, settlements, protected resources, scope/freshness, identity compatibility and companion dependencies. |
+| G12 | P5.6 proposal, technical review, acceptance, promotion, development reopen | PENDING / SEPARATE GATES | Only after complete verified payload; separate approval and role boundaries remain. |
+
+Inventory merupakan daftar gap saat checkpoint disusun, bukan bukti bahwa gap lainnya tidak ada. Setiap segment B–E tersedia secara substantif di transcript; checkpoint mempertahankan catatan terstruktur, bukan klaim exact complete transcription. Original writing blocks dan exact canonical baseline tetap dibutuhkan untuk consolidation. Jangan melakukan silent substitution.
+
+## 9. Continuity checkpoint
+
+P5.4-A–E reported drafting material complete with qualifications; completeness exact payload belum tersedia. Package format identity decision ACCEPTED, previous journal persistence reported VERIFIED. P5.4 Final Consolidation IN PROGRESS, source assembly pending. NRP belum dikonfirmasi. Development ON HOLD; Contract promotion NOT AUTHORIZED; no implementation/runtime mutation. Next action: recovery inventory, dimulai exact source P5.4-A dan baseline docs/28, kemudian B/C/D/E. Gunakan checkpoint untuk mengurangi continuity loss tanpa mengganti authoritative source atau menutup unresolved work.
