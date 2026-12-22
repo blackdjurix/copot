@@ -17,7 +17,7 @@ Accepted sequencing: P5.4-A → B → C → D → E → Final Consolidation → 
 
 ## 2. P5.4-A — Package Lifecycle Foundation
 
-Disposition: consolidated successor terhadap docs/28; historical CR-1 Package Lifecycle candidate sebagai sumber refinement. Draft material complete with qualifications menurut laporan sebelumnya, tetapi checkpoint belum memuat exact wording segment A.1 dan A.2. A.3 tersedia melalui transcript.
+Disposition: consolidated successor terhadap docs/28; historical CR-1 Package Lifecycle candidate sebagai sumber refinement. Draft material complete with qualifications menurut laporan sebelumnya. Payload A.1 dan A.2 telah disediakan langsung oleh user dan dipertahankan dalam §8.12; A.3 tersedia melalui transcript. Exact retrieval dari thread sumber belum berhasil; preservation comparison terhadap canonical baseline tetap pending.
 
 ### 2.1 Preservation dan disposisi
 
@@ -228,7 +228,7 @@ Inventory dikelompokkan menurut bagian drafting yang memiliki gap. ID G01–G12 
 
 | ID | Material | Status | Tindakan recovery / closure criterion |
 |---|---|---|---|
-| G01 | P5.4-A.1 dan A.2 exact drafting segments | MISSING | Retrieve exact original conversation atau persisted source; jangan mengarang. Bandingkan dengan canonical baseline dan A.3. |
+| G01 | P5.4-A.1 dan A.2 exact drafting segments | RECOVERED FROM USER — §8.12 | Payload yang disediakan user dipertahankan tanpa perubahan wording; direct retrieval thread tidak terverifikasi. Bandingkan dengan canonical baseline dan A.3 pada G10. |
 | G02 | P5.4-A.3 exact complete original segment dan CR-1 source anchor | PARTIAL — SOURCE RESOLVED | Verifikasi transcript-derived clauses terhadap original segment, resolve historical CR-1 candidate dan docs/28 exact path, commits, blobs. |
 | G07 | Net-Zero Retirement dan other unaffected docs/28 clauses | PARTIAL — SOURCE MAP RESOLVED | Preserve exact existing subsection verbatim; verify diff. Confirm installed.lock, migration registry, cleanup retry, RESTORED_NOT_COMMITTED. |
 
@@ -236,7 +236,7 @@ Inventory dikelompokkan menurut bagian drafting yang memiliki gap. ID G01–G12 
 
 - Canonical baseline: `docs/28_package_lifecycle_migration_foundation_contract.md` pada main `e0fbf63d5ff43801860dbf9d9a67c4f0b2a01045`, blob `482470371f28f64164c4cc3cf44fdd7eff06f689`; full text 716 lines diperoleh.
 - Historical candidate: `precontracts/cr1_docs28_package_lifecycle_v3_amendment_candidate.md` pada commit `f8019b6e1c70846289e420b057e406026eb06f4a`, blob `4946d07d2f0964bec73cac0f475bea8bb4237a66`; exact tree entry diverifikasi dan full text (116 lines, 17 sections) diperoleh. Candidate tetap NON-NORMATIVE.
-- G01: MISSING; original A.1/A.2 belum diperoleh.
+- G01: RECOVERED FROM USER; payload A.1/A.2 tersedia pada §8.12. Source recovery tidak merupakan acceptance atau clause preservation verification.
 - G02: PARTIAL — canonical dan CR-1 source provenance RESOLVED; exact original A.3 segment dan comparison masih pending.
 - G07: PARTIAL — source preservation map RESOLVED; comparison terhadap consolidated replacement text masih pending.
 
@@ -387,13 +387,13 @@ Status ini merupakan hasil triase setelah recovery seluruh sepuluh normative sur
 
 | Kategori | ID | Disposisi dan next action |
 |---|---|---|
-| Recovery percakapan yang belum tersedia | G01 | Prioritas bantuan pengguna saat akses PC: exact full writing blocks P5.4-A.1 dan A.2, termasuk applicable qualifications. Kedua segmen ini belum tersedia lengkap; jangan merekonstruksi seolah-olah teks asli. |
+| Recovery percakapan | G01 | User telah menyuplai kedua payload A.1/A.2; §8.12 mempertahankan keduanya. Direct source thread belum berhasil diverifikasi. |
 | Material percakapan tersedia secara substantif; exactness belum terverifikasi | G02, G03, G04, G05, G06.1–G06.6 | Transkrip yang tersedia memuat draft A.3, B, C, D, dan enam companion amendment E, termasuk format identity disposition. Checkpoint bukan transkripsi verbatim yang telah diverifikasi terhadap original writing blocks. Gunakan material yang tersedia dengan provenance eksplisit, bandingkan exact wording jika original dapat diperoleh, dan inventarisasi hanya perbedaan/omission aktual. Tidak perlu meminta pengguna mencari ulang seluruh segmen secara blanket. |
 | Pekerjaan independen berbasis repository | G07, G09 (remaining applicable provenance) | Source preservation map dan decision record sudah tersedia; verifikasi exact Net-Zero Retirement, unaffected clauses, applicable Workplan/Concept/journal/historical decision evidence serta reconciliation material. Pembedaan record-level provenance dari original conversation tetap berlaku. RENAME tetap verified addition sebelum verified removal berdasarkan authority existing; perbedaan CR-1 belum diselesaikan. |
 | Technical design yang sengaja ditunda | G08 | Keputusan generation-neutral successor format sudah accepted/persisted. Exact grammar, identifier, serialization dan compatibility/replay mechanism menunggu applicable technical design dan normative review; bukan material percakapan hilang dan bukan otorisasi implementasi. |
 | Pekerjaan dan gate berikutnya | G10, G11, G12 | G10: assembly lengkap dan exact clause-preservation verification; G11: P5.5 cross-contract consistency; G12: P5.6 proposal, technical review, acceptance, promotion dan explicit development reopen sebagai gate terpisah. Tidak dapat dinyatakan selesai hanya karena source recovery selesai. |
 
-Prioritas minimum bantuan pengguna: dua drafting segments A.1 dan A.2 (G01), bukan dua belas gap. Permintaan original writing blocks lainnya hanya bila verification menunjukkan ketidaklengkapan atau exactness tidak dapat dibuktikan dari material yang tersedia. Sementara itu, pekerjaan independen berbasis repository dapat dilanjutkan tanpa menunggu pengguna berpindah perangkat. Jumlah inventory tetap 12 ID utama / 17 item granular termasuk enam sub-gap G06; angka tersebut mencakup pekerjaan dan gate, bukan jumlah dokumen hilang. Final Consolidation tetap belum selesai; development ON HOLD.
+Prioritas minimum bantuan pengguna sebelumnya adalah dua drafting segments A.1 dan A.2 (G01), bukan dua belas gap; kedua payload kini tersedia pada §8.12. Permintaan original writing blocks lainnya hanya bila verification menunjukkan ketidaklengkapan atau exactness tidak dapat dibuktikan dari material yang tersedia. Sementara itu, pekerjaan independen berbasis repository dapat dilanjutkan tanpa menunggu pengguna berpindah perangkat. Jumlah inventory tetap 12 ID utama / 17 item granular termasuk enam sub-gap G06; angka tersebut mencakup pekerjaan dan gate, bukan jumlah dokumen hilang. Final Consolidation tetap belum selesai; development ON HOLD.
 
 ### 8.8 G09 — Rekonsiliasi provenance historis lanjutan
 
@@ -476,7 +476,7 @@ imply that the original implementation already provided this disposition.
 | 704–711 | Retain with targeted coordinated refinement | Historical no-stale-deletion wording remains historically true; no implicit deletion, no retrospective expansion of legacy manifest authority. Explicit authorized owned REMOVE/RENAME requires committed source proof, immutable plan, exact removal-set and typed confirmation, verified original-byte recovery before deletion. Verified target addition then verified source removal remains authoritative; CR-1 alternative not silently adopted. |
 | 712–715 | Proposed supersession with semantic preservation | Existing accepted bootstrap amendment remains authoritative until coordinated promotion; preserve admission, collision, source evidence, recovery, protection and finalization applicable semantics. No retrospective execution authority. |
 
-**Boundary of this packet:** register is source-backed preservation mapping, not an exact clause-by-clause successor comparison. G01 missing A.1/A.2 prevents declaring the complete successor assembled. G02–G06 original wording verification and exact diff across all normative surfaces remain required at G10. The excerpt is ready for verbatim assembly; G07 remains open until the actual successor is independently compared. No change to existing normative Contract, Concept, Workplan, development state or runtime.
+**Boundary of this packet:** register is source-backed preservation mapping, not an exact clause-by-clause successor comparison. G01 was missing A.1/A.2 at the time this packet was prepared; see §8.12 for subsequent user-supplied recovery. Complete successor assembly remains pending. G02–G06 original wording verification and exact diff across all normative surfaces remain required at G10. The excerpt is ready for verbatim assembly; G07 remains open until the actual successor is independently compared. No change to existing normative Contract, Concept, Workplan, development state or runtime.
 
 ### 8.10 G10 — P5.4-B bounded physical assembly (Maintenance Guard)
 
@@ -681,6 +681,368 @@ End of bounded working amendment.
 ```
 <!-- G10-C-ASSEMBLY-END -->
 
+### 8.12 G01 — P5.4-A.1 dan A.2 source recovery
+
+Status: RECOVERED FROM USER / NON-NORMATIVE / SUCCESSOR PRESERVATION COMPARISON PENDING.
+
+Provenance: user mengidentifikasi dua pesan pada thread Retrieval Project Rule, tanggal 21 Desember 2026, A.1 pukul 23.33 WIB dan A.2 pukul 23.35 WIB, kemudian menyalin kedua payload ke interaction ini setelah direct retrieval terhambat autentikasi. URL sumber yang diberikan user:
+- A.1: https://chatgpt.com/c/6b266e61-0ed8-83ec-bc61-5fda6b905a80?messageId=14f81550-51d9-4478-870c-f016c9de4b36
+- A.2: https://chatgpt.com/c/6b266e61-0ed8-83ec-bc61-5fda6b905a80?messageId=0ea27795-0acb-4670-9036-6161862e7e0d
+
+Payload di bawah dipertahankan sesuai teks yang disuplai user, bukan hasil regenerasi atau direct read-back terhadap thread sumber. Delimiter dan code fence hanya untuk pemisahan source payload. Tidak menyatakan acceptance, closure P5.4-A, normative promotion, atau implementasi. G01 source availability terpenuhi; comparison terhadap docs/28, A.3, Net-Zero Retirement source packet dan seluruh applicable preservation requirements tetap dalam G07/G10.
+
+<!-- G01-A1-BEGIN -->
+```markdown
+# Package Lifecycle Foundation Contract
+
+**Status: PRE-CONTRACT — NON-NORMATIVE**
+
+## 1. Tujuan dan ruang lingkup
+
+Package Lifecycle menyediakan mekanisme bersama untuk instalasi, perbaikan, pembaruan, dan peningkatan versi package pada instalasi COPOT.
+
+Package Lifecycle Engine merupakan satu kapabilitas yang berkembang secara berkelanjutan. Arsitektur, pemilihan jalur eksekusi, dan pengoperasiannya tidak dibedakan berdasarkan generasi implementasi.
+
+Ruang lingkup mencakup Webcore, Component, Module, serta jenis package lain yang secara eksplisit didukung melalui mekanisme admission yang berlaku.
+
+Dukungan terhadap jenis package baru tidak secara otomatis memberikan otorisasi untuk mengimplementasikan jenis package tersebut.
+
+## 2. Pembagian tanggung jawab
+
+Package Lifecycle Engine bertanggung jawab atas perencanaan, evaluasi kelayakan, koordinasi eksekusi, verifikasi hasil, dan penyelesaian lifecycle operation.
+
+Package Handler bertanggung jawab atas admission sesuai jenis package, identitas target, batas kepemilikan, dependensi, kompatibilitas, dan persyaratan khusus yang berlaku.
+
+Deklarasi package maupun hasil admission Package Handler tidak menggantikan evaluasi kelayakan aktual oleh Package Lifecycle Engine.
+
+Maintenance Guard, Backup & Recovery, serta Deployment & Portability mempertahankan tanggung jawab dan kewenangan masing-masing berdasarkan Contract yang berlaku.
+
+Package Lifecycle Engine tidak mengambil alih kewenangan kapabilitas tersebut.
+
+## 3. Identitas dan integritas package
+
+Package harus memiliki identitas, deklarasi kompatibilitas, payload, persyaratan eksekusi, dan representasi target yang dapat diverifikasi.
+
+Package identity, release identity, target installation identity, dan committed installed-state identity merupakan identitas dengan fungsi yang berbeda.
+
+Integritas package tidak dengan sendirinya membuktikan autentisitas penerbit maupun otorisasi eksekusi.
+
+Representasi package historis hanya dapat digunakan melalui mekanisme kompatibilitas yang eksplisit dan dapat diverifikasi.
+
+Perbedaan versi format, skema, atau serialisasi tidak membentuk generasi Package Lifecycle Engine yang terpisah.
+
+## 4. Admission dan perencanaan
+
+Setiap lifecycle operation harus memiliki target installation yang teridentifikasi secara tepat.
+
+Perencanaan harus mempertimbangkan kondisi aktual instalasi, committed source authority, deklarasi package, kepemilikan resource, kompatibilitas, dependensi, serta persyaratan perlindungan dan pemulihan.
+
+Full package dan partial package merupakan klasifikasi cakupan package, bukan klasifikasi generasi engine.
+
+Partial package yang mempertahankan resource dari instalasi sebelumnya harus memiliki committed source authority yang dapat diverifikasi sesuai Contract terkait.
+
+Execution plan harus mengidentifikasi perubahan yang diperlukan, resource yang dipertahankan, persyaratan eksekusi, serta kondisi hasil yang harus dipenuhi.
+
+Perubahan material terhadap package, target, source authority, atau execution plan membatalkan kelayakan eksekusi yang bergantung pada kondisi sebelumnya.
+
+## 5. Eksekusi berbasis kapabilitas
+
+Persyaratan eksekusi ditentukan berdasarkan domain perubahan aktual dan kondisi yang diperlukan untuk menghasilkan state akhir yang sah.
+
+Lifecycle operation dapat melibatkan filesystem, component, database, atau kombinasi domain tersebut.
+
+Operation yang tidak memerlukan perubahan database tidak secara otomatis diwajibkan menjalankan migration, database capture, maupun perubahan migration ledger.
+
+Pemeriksaan kompatibilitas database yang relevan tetap dapat diwajibkan tanpa memberikan otorisasi perubahan database.
+
+Setiap domain perubahan harus memenuhi persyaratan keselamatan, integritas, konsistensi, pemulihan, dan verifikasi yang berlaku.
+
+Keberhasilan pada satu domain tidak membuktikan keberhasilan domain lainnya.
+
+## 6. Kepemilikan dan perubahan resource
+
+Perubahan resource hanya dapat dilakukan terhadap resource yang berada dalam batas kepemilikan dan kewenangan operation.
+
+ADD, REPLACE, REMOVE, dan RENAME harus direpresentasikan secara eksplisit sesuai kebutuhan execution plan.
+
+Perbedaan inventory tidak dengan sendirinya memberikan otorisasi penghapusan atau pemindahan resource.
+
+Perubahan destruktif harus memenuhi persyaratan source authority, konfirmasi operator, preservation, dan recovery yang berlaku.
+
+Physical PUBLIC_ROOT/.htaccess merupakan deployment-owned resource dengan ketentuan absolute immutability terhadap Package Lifecycle.
+
+Resource tersebut tidak boleh dibuat, diganti, dihapus, dipindahkan, dipulihkan, atau diubah melalui Package Lifecycle operation maupun recovery yang terkait dengannya.
+
+Pemeriksaan dan verifikasi deployment compatibility secara read-only tetap diperbolehkan.
+
+## 7. Perlindungan operasional
+
+Package Lifecycle Engine harus memperoleh perlindungan installation-scoped yang diperlukan sebelum melaksanakan perubahan.
+
+Maintenance Guard bertanggung jawab atas admission, drain, exclusion, dan release sesuai Contract-nya.
+
+Package Lifecycle Engine tidak boleh menggunakan mekanisme global database quiescence sebagai fallback terhadap ketidaktersediaan installation-scoped protection.
+
+Maintenance Guard tidak menggantikan pembuktian konsistensi database maupun pengendalian external writer.
+
+Apabila perlindungan atau konsistensi yang diperlukan tidak dapat dibuktikan, execution admission harus ditolak.
+
+## 8. Recovery dependency
+
+Persyaratan recovery ditentukan berdasarkan domain perubahan aktual, termasuk perubahan committed state yang menjadi bagian operation.
+
+Backup & Recovery bertanggung jawab atas recovery identity, capture, manifest, penyimpanan evidence, restore, dan verifikasi recovery.
+
+Package Lifecycle Engine harus menggunakan recovery evidence yang terikat pada operation dan attempt yang sesuai.
+
+Recovery READY tidak dengan sendirinya memberikan otorisasi mutasi.
+
+Recovery capture tidak boleh diulang untuk menggantikan evidence yang ambigu, tidak lengkap, atau tidak sesuai dengan identity binding.
+
+Tidak ada asumsi atomicity lintas filesystem, database, dan recovery storage tanpa mekanisme yang secara eksplisit membuktikannya.
+
+## 9. Operation dan execution attempt
+
+Operation identity, execution attempt identity, execution plan identity, package evidence identity, dan target installation identity harus memiliki hubungan yang dapat diverifikasi.
+
+Execution attempt identity dibentuk pada execution boundary dan dipertahankan secara immutable.
+
+Recovery identity dan protection session identity, apabila berlaku, harus terikat pada operation dan attempt yang sesuai.
+
+Identity binding harus deterministik, immutable, dapat diverifikasi secara independen, dan tidak bergantung pada hubungan sirkular.
+
+Evidence historis tidak boleh dimodifikasi untuk membentuk identitas yang sebelumnya tidak tersedia.
+
+Penggunaan kembali evidence lintas attempt hanya diperbolehkan apabila secara eksplisit memenuhi persyaratan kompatibilitas dan kewenangan yang berlaku.
+
+## 10. Interruption dan settlement
+
+Operation yang terinterupsi harus direkonsiliasi berdasarkan durable evidence dan kondisi aktual yang dapat diverifikasi.
+
+Ketidakpastian mengenai mutasi, capture, protection, atau committed state tidak boleh diperlakukan sebagai keberhasilan maupun sebagai bukti tidak adanya perubahan.
+
+Pre-capture abandonment, first capture continuation, recovery READY continuation, captured pre-mutation settlement, post-mutation recovery, dan successful finalization harus memiliki eligibility dan settlement requirements yang sesuai.
+
+PRE_CAPTURE_ABANDONED hanya dapat ditetapkan melalui pembuktian yang sah atas kondisi pre-capture dan tidak adanya recovery obligation yang belum terselesaikan.
+
+Ketentuan Net-Zero Retirement yang berlaku dipertahankan tanpa perubahan status maupun penempatan normatif pada tahap rekonsiliasi ini.
+
+## 11. Verifikasi dan committed state
+
+Keberhasilan lifecycle operation harus dibuktikan melalui verifikasi seluruh applicable target conditions.
+
+Committed state hanya boleh dipublikasikan setelah seluruh persyaratan verifikasi dan finalisasi yang berlaku terpenuhi.
+
+Committed source authority harus memiliki referensi yang sah terhadap immutable source inventory evidence.
+
+Keberhasilan penyalinan payload, migration, recovery, maupun HTTP response secara individual tidak cukup untuk membuktikan keberhasilan lifecycle operation secara keseluruhan.
+
+## 12. Obligation settlement dan protection release
+
+Package Lifecycle Engine bertanggung jawab atas lifecycle-specific settlement evidence.
+
+Backup & Recovery bertanggung jawab atas recovery-specific settlement evidence.
+
+Maintenance Guard menentukan protection-release eligibility berdasarkan applicable obligation settlement yang dapat diverifikasi.
+
+Ketiadaan obligation record tidak dengan sendirinya membuktikan bahwa tidak terdapat kewajiban yang harus diselesaikan.
+
+No-obligation disposition harus memiliki dasar yang sah dan tidak boleh direpresentasikan sebagai keberhasilan restore atau cleanup yang tidak pernah dilakukan.
+
+## 13. Kompatibilitas dan evidence historis
+
+Implementasi dan evidence historis dievaluasi berdasarkan fungsi, relevansi, integritas, kompatibilitas, serta batas penerimaan yang berlaku.
+
+Penghapusan klasifikasi generasi tidak membatalkan evidence historis yang sah.
+
+Historical execution exception tidak secara otomatis menjadi mekanisme eksekusi yang diperbolehkan secara permanen.
+
+Promosi Contract ini tidak memberikan legitimasi retrospektif terhadap tindakan historis yang otorisasi atau kepatuhannya belum dapat dibuktikan.
+```
+<!-- G01-A1-END -->
+
+<!-- G01-A2-BEGIN -->
+```markdown
+# Package Lifecycle Foundation Contract — Detailed Normative Provisions
+
+**Status: PRE-CONTRACT — NON-NORMATIVE**
+
+## A. Lifecycle classification
+
+INSTALL, PATCH, UPDATE, UPGRADE, dan REPAIR merupakan klasifikasi operation dalam satu shared lifecycle pipeline.
+
+PATCH merupakan klasifikasi atau tingkat kebijakan forward transition, bukan mekanisme eksekusi yang independen.
+
+REPAIR merupakan rekonsiliasi terhadap target release yang sama atau kelanjutan forward operation yang memenuhi persyaratan retry.
+
+REPAIR tidak memberikan kewenangan untuk melakukan reset, rollback, destructive cleanup, atau reverse migration.
+
+Downgrade dan reverse migration tidak termasuk operation yang didukung oleh Contract ini.
+
+## B. Package representation dan compatibility
+
+Package representation harus memiliki format dan versi interpretasi yang dapat diidentifikasi secara deterministik.
+
+Manifest reader harus menerapkan grammar, integrity verification, ownership validation, dan compatibility rules sesuai format yang secara eksplisit didukung.
+
+Unsupported format, malformed declaration, duplicate declaration, ambiguous interpretation, dan integrity mismatch harus ditolak.
+
+Package format version tidak digunakan sebagai dasar pemisahan Package Lifecycle Engine menjadi beberapa generasi.
+
+Target requirements harus dibedakan dari hasil evaluasi aktual terhadap target installation. Mandatory requirements yang tidak terpenuhi harus menghalangi admission.
+
+Ketentuan active package format dan historical compatibility mengikuti coordinated normative disposition yang berlaku.
+
+## C. Archive intake dan isolated staging
+
+ZIP merupakan archive format yang wajib didukung dalam ruang lingkup foundation.
+
+Archive harus diperiksa melalui private isolated staging sebelum payload digunakan untuk perubahan terhadap live installation.
+
+Archive intake harus menolak path traversal, absolute path, escaping path, device name, control character, duplicate entry, case collision, type conflict, symbolic link, special file, ownership violation, serta manifest dan payload mismatch.
+
+Path normalization dan containment harus diverifikasi tanpa memberikan kewenangan kepemilikan berdasarkan keberadaan resource semata.
+
+Batas keselamatan intake yang berlaku adalah:
+
+- Archive bytes: maksimum 64 MiB.
+- Archive entries: maksimum 5.000.
+- Total extracted bytes: maksimum 256 MiB.
+- Individual regular file: maksimum 64 MiB.
+- Individual dan aggregate compression ratio: maksimum 100:1.
+- Canonical relative path: maksimum 240 bytes.
+- Path depth: maksimum 32 segments.
+
+Pengujian dapat menggunakan batas yang lebih rendah untuk fixture deterministik.
+
+Archive identity dan staged regular-file identity harus diverifikasi melalui byte counting dan SHA-256.
+
+Staging harus memiliki identitas tersendiri, terisolasi dari live installation, dan dipertahankan selama masih diperlukan untuk execution, recovery, atau interruption reconciliation.
+
+Cleanup tidak boleh menghapus staging maupun evidence yang masih memiliki unresolved obligation.
+
+## D. Installed-state inspection dan transition planning
+
+Package Lifecycle Engine harus membedakan kondisi fresh installation, existing installation tanpa committed authority yang memadai, committed installation, inconsistent installation, dan invalid installation.
+
+Ketiadaan committed source authority tidak memberikan kewenangan untuk membentuk ownership melalui pemindaian filesystem semata.
+
+Existing-runtime reconciliation harus mengikuti persyaratan admission, ownership, compatibility, dan evidence yang berlaku.
+
+Transition planning harus membedakan installed release, target release, package evidence identity, source-tree provenance, schema state, migration state, serta capability state.
+
+Source-tree provenance tidak dengan sendirinya merupakan installed-state compatibility key.
+
+Committed installed state tidak boleh dimajukan hanya berdasarkan perubahan source version atau keberadaan payload target.
+
+## E. Migration semantics
+
+Core migration merupakan tanggung jawab Webcore.
+
+Setiap migration harus memiliki identitas stabil, ordering, source applicability, target outcome, ownership, preconditions, postconditions, dan retry semantics yang dapat diverifikasi.
+
+Migration harus bersifat forward-only dan memiliki durable applied-state evidence.
+
+Fresh installation menggunakan canonical current schema dan tidak melakukan replay existing-install migration path.
+
+Package Lifecycle Engine hanya mengoordinasikan migration apabila diperlukan oleh operation dan domain perubahan aktual.
+
+Operation yang tidak membutuhkan migration tidak boleh memajukan migration ledger atau mengklaim migration success yang tidak terjadi.
+
+Indeterminate migration outcome harus menghalangi successful finalization sampai kondisi aktual direkonsiliasi secara sah.
+
+## F. Apply boundary
+
+Sebelum live mutation, Package Lifecycle Engine harus memperoleh installation exclusion, memverifikasi execution eligibility, serta memenuhi applicable protection, recovery, dan operator authorization requirements.
+
+Seluruh applicable staged payload harus melalui preflight sebelum perubahan pertama dilakukan.
+
+Resource yang akan digunakan dalam perubahan harus diverifikasi ulang terhadap trusted size dan integrity identity pada execution boundary yang relevan.
+
+Filesystem mutation harus memenuhi containment, ancestor validation, ownership, dan platform-specific safe activation requirements.
+
+Atomic replacement pada satu resource tidak membuktikan atomicity seluruh operation.
+
+Kegagalan setelah effective mutation boundary harus menghasilkan durable interruption atau recovery disposition yang sesuai.
+
+Committed state tidak boleh dimajukan selama applicable verification atau settlement requirements belum terpenuhi.
+
+## G. Pre-capture abandonment
+
+Pre-capture abandonment hanya berlaku terhadap operation yang memenuhi persyaratan pre-capture eligibility.
+
+Package Lifecycle Engine harus memverifikasi originating operation, attempt apabila tersedia, execution progress, committed state, protection state, dan kondisi aktual terkait.
+
+Backup & Recovery harus menyediakan authoritative negative proof terhadap recovery obligation yang relevan.
+
+Ketiadaan recovery reference pada lifecycle-operation record tidak dengan sendirinya membuktikan bahwa recovery artifact atau obligation tidak tersedia.
+
+Evidence historis tanpa attempt identity harus dipertahankan dalam bentuk aslinya. Synthetic historical attempt identity tidak diperbolehkan.
+
+Immutable abandonment evidence harus dipublikasikan secara durable dan diverifikasi sebelum terminal disposition dan active-operation clearance diselesaikan.
+
+Interruption dalam terminalization harus dapat direkonsiliasi tanpa membentuk operation atau evidence pengganti yang tidak sah.
+
+## H. First capture dan recovery continuation
+
+First capture terhadap persisted operation harus menggunakan originating operation dan execution attempt yang sama.
+
+Eligibility harus membuktikan bahwa recovery capture belum dilakukan dan tidak terdapat recovery evidence yang ambigu atau belum terselesaikan.
+
+First capture tidak boleh digunakan sebagai mekanisme recapture.
+
+Operation dengan recovery READY harus menggunakan recovery identity, manifest, dan applicable immutable evidence yang telah terbentuk.
+
+Continuation harus memverifikasi kembali identity binding, execution eligibility, protection, consistency, dan kondisi aktual sebelum perubahan dilanjutkan.
+
+Recovery evidence yang tidak sesuai, parsial, atau ambigu harus direkonsiliasi melalui recovery authority yang berlaku.
+
+## I. Captured pre-mutation settlement
+
+Operation yang telah memiliki recovery capture tetapi belum melaksanakan effective mutation harus memiliki mekanisme settlement yang membedakan kondisi tersebut dari post-mutation recovery.
+
+Settlement harus membuktikan originating operation, attempt, recovery identity, applicable mutation boundary, serta kondisi aktual resource dan committed state.
+
+Tidak adanya effective mutation tidak boleh disimpulkan hanya dari cursor, phase, atau deklarasi operation.
+
+Historical authorization uncertainty harus dipertahankan sebagai bagian provenance dan tidak boleh dihilangkan melalui settlement.
+
+Settlement tidak boleh mengklaim physical restoration yang tidak terjadi atau successful package completion yang tidak terbukti.
+
+Ketentuan ini tidak menggantikan Net-Zero Retirement.
+
+## J. Restored-operation terminalization
+
+RESTORED_NOT_COMMITTED tetap merupakan terminal non-success disposition untuk operation yang telah mengalami effective mutation dan kemudian menjalani verified canonical restoration tanpa berhasil melakukan committed target advancement.
+
+Eligibility harus didasarkan pada exact originating operation dan attempt, immutable recovery-set identity, verified restoration terhadap seluruh applicable recovery domains, serta tidak adanya unresolved recovery atau installed-state inconsistency.
+
+Terminal evidence harus mempertahankan originating package, execution plan, recovery identity, verified recovery result, relevant pre-operation state, mutation progress, disposition reason, dan disposition timestamp.
+
+Terminal evidence harus immutable, durable, dan dapat diverifikasi melalui read-back sebelum active-operation clearance.
+
+Retry terminalization harus menggunakan kembali matching durable evidence dan tidak mengulang physical restoration yang telah berhasil diverifikasi.
+
+Maintenance Guard release tetap mengikuti applicable obligation settlement dan independent protection-release eligibility.
+
+## K. Operator invocation
+
+Operator surface tidak memiliki lifecycle semantics yang independen.
+
+CLI, System Manager, dan operator surface lain yang didukung harus menggunakan application service dan authorization boundary yang berlaku.
+
+Destructive operation harus menggunakan shared confirmation mechanism yang mengikat originating operation, immutable plan, removal-set identity, dan actor authorization evidence.
+
+Perubahan terhadap kondisi yang menjadi dasar confirmation membatalkan confirmation tersebut.
+
+Normal restore harus diakses melalui supported explicit invocation yang mengikat originating lifecycle operation dengan recovery evidence yang sesuai.
+
+Physical restoration didelegasikan kepada Backup & Recovery. Lifecycle terminalization tetap menjadi tanggung jawab Package Lifecycle Engine.
+
+Contract ini tidak memberikan kewenangan untuk melakukan generic destructive rollback, arbitrary offline source advancement, atau automatic recovery terhadap kondisi yang tidak dapat diverifikasi.
+```
+<!-- G01-A2-END -->
+
 ## 9. Continuity checkpoint
 
-P5.4-A–E reported drafting material complete with qualifications; completeness exact payload belum tersedia. Package format identity decision ACCEPTED, previous journal persistence reported VERIFIED. P5.4 Final Consolidation IN PROGRESS, source assembly pending. NRP belum dikonfirmasi. Development ON HOLD; Contract promotion NOT AUTHORIZED; no implementation/runtime mutation. Next action: recovery inventory, dimulai exact source P5.4-A dan baseline docs/28, kemudian B/C/D/E. Gunakan checkpoint untuk mengurangi continuity loss tanpa mengganti authoritative source atau menutup unresolved work.
+P5.4-A–E reported drafting material complete with qualifications; completeness exact payload belum tersedia. Package format identity decision ACCEPTED, previous journal persistence reported VERIFIED. P5.4 Final Consolidation IN PROGRESS, source assembly pending. NRP belum dikonfirmasi. Development ON HOLD; Contract promotion NOT AUTHORIZED; no implementation/runtime mutation. Next action: P5.4-A successor assembly dan clause preservation comparison berdasarkan §8.12, A.3 dan baseline docs/28; lanjutkan bounded assembly D/E serta verifikasi remaining gaps. B/C working assemblies tersedia pada §8.10–8.11. Gunakan checkpoint untuk mengurangi continuity loss tanpa mengganti authoritative source atau menutup unresolved work.
