@@ -108,7 +108,7 @@ Foundation dan capability boundaries; package contract, identity, compatibility,
 
 ## 3. P5.4-B — Installation-Scoped Maintenance Guard
 
-Historical CR-1 candidate: commit f8019b6e1c70846289e420b057e406026eb06f4a; blob 293b83800a5ff95c2eaec1f2d868a2d; NON-NORMATIVE / PROMOTION PENDING; 16 sections menurut laporan terdahulu.
+Historical CR-1 candidate: commit f8019b6e1c70846289e420b057e406026eb06f4a; blob 293b83800a5ff95c2eaec1f2d868a2b4772d4a2d; NON-NORMATIVE / PROMOTION PENDING; 16 sections menurut laporan terdahulu.
 
 Disposition: targeted refinement, bukan wholesale rewrite. Sections 1–8 retain dengan refinement; Section 9 refine material applicability; Sections 10–11 retain historical implementation evidence tanpa current readiness claim; Sections 12–15 refine generational terminology, exclusions, acceptance, normative-first promotion; Section 16 retain dengan F-03 interface alignment. MGF-R01 (writer coverage), MGF-R02 (crash-safe drain), MGF-R03 (safe release) tetap mandatory implementation acceptance obligations.
 
@@ -260,7 +260,26 @@ Inventory dikelompokkan menurut bagian drafting yang memiliki gap. ID G01–G12 
 
 | ID | Material | Status | Tindakan recovery / closure criterion |
 |---|---|---|---|
-| G03 | P5.4-B Guard candidate dan original exact draft | PARTIAL / UNVERIFIED | Retrieve 16-section historical candidate pada reported commit/blob, restore exact drafting wording dari sumber; verify all unaffected clauses. |
+| G03 | P5.4-B Guard candidate dan original exact draft | PARTIAL — SOURCE RESOLVED | Retrieve 16-section historical candidate pada reported commit/blob, restore exact drafting wording dari sumber; verify all unaffected clauses. |
+
+#### Evidence recovery P5.4-B — 2026-12-22 WIB
+
+- Historical Guard candidate: `precontracts/copot_webcore_installation_scoped_maintenance_guard_foundation_contract_candidate.md` pada commit `f8019b6e1c70846289e420b057e406026eb06f4a`, exact blob `293b83800a5ff95c2eaec1f2d868a2b4772d4a2d`. Historical Git tree dan full file (78 lines, 16 sections) diperoleh; status REFINED REVIEWED CANDIDATE / NON-NORMATIVE / PROMOTION PENDING. Koreksi provenance: SHA dalam Section 3 checkpoint sebelumnya terpotong; nilai lengkap diperoleh dari tree, bukan hasil inferensi.
+- Existing authority: `docs/31_backup_recovery_foundation_contract.md` pada main `14a95318d7f2e5e2ab1716d4af0507150a4f3206`, blob `01d3a358a6b8ce73f6c7906edb587c7d185868a8`, khususnya lines 551–632. Existing scope/progressive policy dan Guard authority clarification tetap berlaku sampai coordinated promotion.
+- G03: PARTIAL — SOURCE RESOLVED; exact original P5.4-B drafting wording dan clause-preservation comparison belum selesai.
+
+**Preservation map berdasarkan historical candidate:**
+
+- §§1–2: independent shared Webcore ownership; canonical installation/DB scope, operation/type/attempt/session, reconstructible identity, cross-installation isolation dan admission/resume/settlement/release revalidation.
+- §3: backend writer admission coverage HTTP/Admin/API/installer/CLI/scheduled/background/worker; auditable coverage proof, implemented versus absent/deferred paths, fail closed unknown/unregistered/bypassed conflicting paths. UI disablement atau method existence bukan coverage.
+- §§4–5: distinguishable semantic states NORMAL, REQUESTED, DRAINING, READY, ACTIVE, RECOVERY_REQUIRED (bukan mandatory storage enum); queued/executing/in-flight accounting, durable independently reconcilable identity-bound replay-safe leases, no counter normalization without independent safe terminal no-write proof. MGF-R01 dan MGF-R02 tetap mandatory acceptance obligations.
+- §§6–8: scoped executor exceptions with independent authorization/bindings, no bypass invariants; durable interruption/resumption, lock ownership/adoption, no supersession of ambiguous protections; consumer-neutral safe release, MGF-R03, owner-authenticated domain settlement dan lease reconciliation. Tidak menuntut settlement dari unrelated consumer.
+- §9: Guard, InstallationMutex dan database consistency berbeda. Refine transitional server-level mechanism applicability: tidak boleh menjadi fallback Package Lifecycle; independent BnR di luar PL tetap tunduk valid profile, authorization, isolation, blast-radius dan consistency. Existing authority docs/31 belum diubah.
+- §§10–11: read-only observation bukan mutation authority; E4 source observations hanya historical non-normative evidence, tidak membuktikan implementation readiness.
+- §§12–15: preserve acceptance obligations, exclusions, separate approval, standalone authority, coordinated integration dengan consumer Contracts, no retroactive invalidation of acceptance. Refine generational terminology dan normative-first sequencing hanya sesuai verified disposition.
+- §16: F-03 independently reconstructible, replay-safe release envelope; complete obligation registration, owner, authoritative no-obligation classification, exact outstanding set, all applicable settlement/leases, freshness dan scope cross-reference; missing consumer record bukan no obligation; tidak menuntut fabricated WU6/restore. Guard tidak memiliki domain settlement authority.
+
+**Finding/pending reconciliation:** Existing docs/31 lines 559–575 dan 590–627 masih mengakui explicitly authorized transitional server/database quiescence profile, dan historical Guard §9 mengizinkan transitional mechanisms dengan separate blast-radius validation. Refined PL prohibition merupakan pembatasan applicability, bukan penghapusan global DatabaseQuiescenceCapability untuk independent BnR. Pertahankan existing authority sampai coordinated amendment; mapping exact terhadap consumer paths merupakan pekerjaan P5.4-C/P5.5. MGF-R01–03 tetap OPEN sebagai implementation acceptance obligations; candidate atau source observation tidak menutupnya. Tidak ada new architecture decision.
 
 ### 8.3 P5.4-C — Backup & Recovery
 
