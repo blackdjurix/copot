@@ -14,6 +14,8 @@ Ruang lingkup mencakup Webcore, Component, Module, serta jenis package lain yang
 
 Dukungan terhadap jenis package baru tidak secara otomatis memberikan otorisasi untuk mengimplementasikan jenis package tersebut.
 
+Remote discovery/distribution, signing/trust, channels, marketplaces, automatic update, downgrade/reverse migration, Self-Update, Continuity Handoff dan Server-Empty Bootstrap tidak termasuk scope ini. Tidak ada implementation authorization dari Pre-Contract. Historical WU1–WU7 acceptance, limitations dan deferred items tidak dibuka kembali atau diperluas secara otomatis.
+
 ## 2. Pembagian tanggung jawab
 
 Package Lifecycle Engine bertanggung jawab atas perencanaan, evaluasi kelayakan, koordinasi eksekusi, verifikasi hasil, dan penyelesaian lifecycle operation.
@@ -82,6 +84,10 @@ Resource tersebut tidak boleh dibuat, diganti, dihapus, dipindahkan, dipulihkan,
 
 Pemeriksaan dan verifikasi deployment compatibility secara read-only tetap diperbolehkan.
 
+REMOVE/RENAME hanya dapat dilaksanakan berdasarkan explicit declaration, committed source ownership, verified actual size/hash dan root containment, immutable plan, canonical removal-set digest, typed operator confirmation dan durable verified original-byte recovery sebelum deletion. Missing target inventory entry tidak memberikan deletion authority. Rename menggunakan verified target addition sebelum verified source removal. Operation, plan, action ordinal dan recovery journal harus terikat secara immutable. Changed source/plan atau unmatched evidence gagal tertutup. Post-mutation inconsistency adalah INDETERMINATE dan recovery-required. Complete target fingerprint serta applicable migration/health gates wajib sebelum release advancement.
+
+Historical manifest-v3 authority tetap terbatas pada scope aslinya; historical v1/v2 stale-file deletion tetap dilarang. Successor format tidak memperoleh authority sebelum coordinated promotion. Physical PUBLIC_ROOT/.htaccess tetap immutable.
+
 ## 7. Perlindungan operasional
 
 Package Lifecycle Engine harus memperoleh perlindungan installation-scoped yang diperlukan sebelum melaksanakan perubahan.
@@ -144,6 +150,10 @@ Committed source authority harus memiliki referensi yang sah terhadap immutable 
 
 Keberhasilan penyalinan payload, migration, recovery, maupun HTTP response secara individual tidak cukup untuk membuktikan keberhasilan lifecycle operation secara keseluruhan.
 
+Exact two-field storage/installed.lock dipertahankan. COMMITTED hanya dapat ditetapkan apabila rich committed state dan marker konsisten. Applicable target inventory, database/schema, migration ledger prefix, migration-state identity, runtime/bootstrap, module/theme, public dan Admin health/integrity harus diverifikasi sebelum commit. Kegagalan pre-commit mempertahankan prior committed state. Extra paths tidak membuktikan ownership.
+
+Committed-state persistence mendahului operation completion. Cleanup-pending retry harus memverifikasi exact committed/package/operation/apply-plan/migration-plan/ledger identities yang berlaku tanpa mengulang apply, migration atau full health gates. Active-operation clearance dan Guard release mengikuti durable terminal evidence serta independent applicable settlement.
+
 ## 12. Obligation settlement dan protection release
 
 Package Lifecycle Engine bertanggung jawab atas lifecycle-specific settlement evidence.
@@ -165,6 +175,8 @@ Penghapusan klasifikasi generasi tidak membatalkan evidence historis yang sah.
 Historical execution exception tidak secara otomatis menjadi mekanisme eksekusi yang diperbolehkan secara permanen.
 
 Promosi Contract ini tidak memberikan legitimasi retrospektif terhadap tindakan historis yang otorisasi atau kepatuhannya belum dapat dibuktikan.
+
+Existing-runtime adoption dan accepted legacy bootstrap amendment tetap authoritative sesuai scope sampai coordinated supersession. Tidak ada retrospective execution authorization.
 
 ## 14. Ketentuan terperinci
 
@@ -194,6 +206,12 @@ Target requirements harus dibedakan dari hasil evaluasi aktual terhadap target i
 
 Ketentuan active package format dan historical compatibility mengikuti coordinated normative disposition yang berlaku.
 
+Versi release harus memenuhi SemVer 2.0.0 secara ketat, termasuk aturan leading zero, precedence prerelease, dan pengecualian build metadata dari precedence. Source-tree identity merupakan provenance opsional dan bukan installed compatibility key. Version::CURRENT bukan representasi lengkap committed installed state.
+
+Package harus mendeklarasikan jenis package, versi format, identitas package dan target release, kompatibilitas source, runtime requirements, applicable migration metadata, inventory, ukuran dan integrity identity setiap file, serta ownership dan exclusion rules. Mandatory target requirements harus dievaluasi terhadap kondisi aktual, termasuk database minimum version, schema exact identity dan capability presence apabila berlaku. Metadata manifest bukan bagian live payload.
+
+Setelah coordinated promotion, satu writer aktif menggunakan format successor netral generasi. Reader dan verifier harus mendukung hanya format historis yang secara eksplisit diterima dan menggunakan grammar serta identity scheme asli masing-masing. Exact successor grammar, prefix dan hash domain menunggu technical design. Tidak ada perubahan identitas historis atau perluasan authority berdasarkan readability.
+
 ### C. Archive intake dan isolated staging
 
 ZIP merupakan archive format yang wajib didukung dalam ruang lingkup foundation.
@@ -221,6 +239,10 @@ Archive identity dan staged regular-file identity harus diverifikasi melalui byt
 Staging harus memiliki identitas tersendiri, terisolasi dari live installation, dan dipertahankan selama masih diperlukan untuk execution, recovery, atau interruption reconciliation.
 
 Cleanup tidak boleh menghapus staging maupun evidence yang masih memiliki unresolved obligation.
+
+Archive sumber harus disalin ke private immutable staging namespace dan diperiksa sebelum ekstraksi. Validasi portable paths, external attributes, contradictory directory metadata, symbolic links dan special files wajib fail-closed. Pembuatan parent directory dilakukan component-wise; regular-file writes harus eksklusif. Archive dan file diverifikasi melalui streamed byte counting dan SHA-256. Staged regular-file set harus sesuai declared inventory; directory dan metadata package bukan inventory file payload.
+
+Batas pada §14 C tetap berlaku. Staging harus quota-aware sejauh tersedia, dengan immediate failure cleanup dan bounded stale-staging reconciliation hanya apabila tidak terdapat unresolved obligation. Historical non-ASCII restriction tetap berlaku pada profil historis terkait; perubahan grammar memerlukan explicit format specification.
 
 ### D. Installed-state inspection dan transition planning
 
@@ -252,6 +274,10 @@ Operation yang tidak membutuhkan migration tidak boleh memajukan migration ledge
 
 Indeterminate migration outcome harus menghalangi successful finalization sampai kondisi aktual direkonsiliasi secara sah.
 
+Core migration menggunakan immutable IDs, permanent monotonic sequence, explicit code-defined registry, checksum-protected descriptor dan executable identity, durable database-backed applied ledger, exact registry-prefix validation, dan deterministic migration-state identity. Filename discovery bukan registry atau ordering authority. Existing database/upgrades files hanya migration inputs.
+
+Planning harus mengevaluasi evolving virtual Webcore/schema/migration state untuk unapplied suffix. TRANSACTIONAL dan NON_TRANSACTIONAL execution modes harus dibedakan, dengan deterministic preconditions, postconditions dan bounded retry. Legacy installation tanpa approved migration baseline diblokir. Ambiguous non-transactional outcome tidak boleh diselesaikan dengan fabricated ledger atau successful finalization. Fresh installation menggunakan canonical current schema dan ledger baseline tanpa historical replay.
+
 ### F. Apply boundary
 
 Sebelum live mutation, Package Lifecycle Engine harus memperoleh installation exclusion, memverifikasi execution eligibility, serta memenuhi applicable protection, recovery, dan operator authorization requirements.
@@ -267,6 +293,10 @@ Atomic replacement pada satu resource tidak membuktikan atomicity seluruh operat
 Kegagalan setelah effective mutation boundary harus menghasilkan durable interruption atau recovery disposition yang sesuai.
 
 Committed state tidak boleh dimajukan selama applicable verification atau settlement requirements belum terpenuhi.
+
+Package payload tidak boleh menimpa operator/runtime-owned .env, storage/, logs, caches, uploaded assets, media, backups atau resource lain di luar ownership. Lifecycle-owned committed-state mutation hanya melalui kewenangan dan applicable recovery boundary yang sah. Safe activation harus fail-closed apabila atomic replacement semantics tidak dapat dibuktikan. Complete staged-payload preflight, component-wise containment dan streamed revalidation wajib sebelum applicable mutation.
+
+Durable operation record harus mengikat operation, applicable attempt, package, staging, apply-plan, migration-plan dan deterministic progress sebelum mutation. Installation exclusion, Maintenance Guard dan independent database consistency merupakan boundary berbeda. INDETERMINATE menghalangi successful finalization.
 
 ### G. Pre-capture abandonment
 
@@ -341,6 +371,8 @@ Normal restore harus diakses melalui supported explicit invocation yang mengikat
 Physical restoration didelegasikan kepada Backup & Recovery. Lifecycle terminalization tetap menjadi tanggung jawab Package Lifecycle Engine.
 
 Contract ini tidak memberikan kewenangan untuk melakukan generic destructive rollback, arbitrary offline source advancement, atau automatic recovery terhadap kondisi yang tidak dapat diverifikasi.
+
+Restore dan terminalization tidak boleh bergantung pada reload mutable application source yang menginvalidasi recovery berjalan. Shared service memiliki lifecycle semantics; CLI dan supported operator surfaces mempertahankan human/JSON output dan deterministic exit-code boundary sesuai scope. Backup & Recovery merupakan independent capability, bukan Package Lifecycle Work Unit.
 
 ## 15. Integrasi lintas kapabilitas
 
@@ -549,52 +581,6 @@ not be rewritten to match any subsequent corrected package.
 The `RESTORED_NOT_COMMITTED` disposition does not itself establish
 compatibility for a new package, authorize bootstrap of unsupported manifest
 formats, or advance the installed Webcore version.
-
-## 16. Ketentuan baseline yang tetap berlaku
-
-### 16.1 Identitas, representasi dan kompatibilitas
-
-Versi release harus memenuhi SemVer 2.0.0 secara ketat, termasuk aturan leading zero, precedence prerelease, dan pengecualian build metadata dari precedence. Source-tree identity merupakan provenance opsional dan bukan installed compatibility key. Version::CURRENT bukan representasi lengkap committed installed state.
-
-Package harus mendeklarasikan jenis package, versi format, identitas package dan target release, kompatibilitas source, runtime requirements, applicable migration metadata, inventory, ukuran dan integrity identity setiap file, serta ownership dan exclusion rules. Mandatory target requirements harus dievaluasi terhadap kondisi aktual, termasuk database minimum version, schema exact identity dan capability presence apabila berlaku. Metadata manifest bukan bagian live payload.
-
-Setelah coordinated promotion, satu writer aktif menggunakan format successor netral generasi. Reader dan verifier harus mendukung hanya format historis yang secara eksplisit diterima dan menggunakan grammar serta identity scheme asli masing-masing. Exact successor grammar, prefix dan hash domain menunggu technical design. Tidak ada perubahan identitas historis atau perluasan authority berdasarkan readability.
-
-### 16.2 Archive safety
-
-Archive sumber harus disalin ke private immutable staging namespace dan diperiksa sebelum ekstraksi. Validasi portable paths, external attributes, contradictory directory metadata, symbolic links dan special files wajib fail-closed. Pembuatan parent directory dilakukan component-wise; regular-file writes harus eksklusif. Archive dan file diverifikasi melalui streamed byte counting dan SHA-256. Staged regular-file set harus sesuai declared inventory; directory dan metadata package bukan inventory file payload.
-
-Batas pada §14 C tetap berlaku. Staging harus quota-aware sejauh tersedia, dengan immediate failure cleanup dan bounded stale-staging reconciliation hanya apabila tidak terdapat unresolved obligation. Historical non-ASCII restriction tetap berlaku pada profil historis terkait; perubahan grammar memerlukan explicit format specification.
-
-### 16.3 Migration integrity
-
-Core migration menggunakan immutable IDs, permanent monotonic sequence, explicit code-defined registry, checksum-protected descriptor dan executable identity, durable database-backed applied ledger, exact registry-prefix validation, dan deterministic migration-state identity. Filename discovery bukan registry atau ordering authority. Existing database/upgrades files hanya migration inputs.
-
-Planning harus mengevaluasi evolving virtual Webcore/schema/migration state untuk unapplied suffix. TRANSACTIONAL dan NON_TRANSACTIONAL execution modes harus dibedakan, dengan deterministic preconditions, postconditions dan bounded retry. Legacy installation tanpa approved migration baseline diblokir. Ambiguous non-transactional outcome tidak boleh diselesaikan dengan fabricated ledger atau successful finalization. Fresh installation menggunakan canonical current schema dan ledger baseline tanpa historical replay.
-
-### 16.4 Apply, committed state dan cleanup
-
-Package payload tidak boleh menimpa operator/runtime-owned .env, storage/, logs, caches, uploaded assets, media, backups atau resource lain di luar ownership. Lifecycle-owned committed-state mutation hanya melalui kewenangan dan applicable recovery boundary yang sah. Safe activation harus fail-closed apabila atomic replacement semantics tidak dapat dibuktikan. Complete staged-payload preflight, component-wise containment dan streamed revalidation wajib sebelum applicable mutation.
-
-Durable operation record harus mengikat operation, applicable attempt, package, staging, apply-plan, migration-plan dan deterministic progress sebelum mutation. Installation exclusion, Maintenance Guard dan independent database consistency merupakan boundary berbeda. INDETERMINATE menghalangi successful finalization.
-
-Exact two-field storage/installed.lock dipertahankan. COMMITTED hanya dapat ditetapkan apabila rich committed state dan marker konsisten. Applicable target inventory, database/schema, migration ledger prefix, migration-state identity, runtime/bootstrap, module/theme, public dan Admin health/integrity harus diverifikasi sebelum commit. Kegagalan pre-commit mempertahankan prior committed state. Extra paths tidak membuktikan ownership.
-
-Committed-state persistence mendahului operation completion. Cleanup-pending retry harus memverifikasi exact committed/package/operation/apply-plan/migration-plan/ledger identities yang berlaku tanpa mengulang apply, migration atau full health gates. Active-operation clearance dan Guard release mengikuti durable terminal evidence serta independent applicable settlement.
-
-### 16.5 Explicit destructive mutation
-
-REMOVE/RENAME hanya dapat dilaksanakan berdasarkan explicit declaration, committed source ownership, verified actual size/hash dan root containment, immutable plan, canonical removal-set digest, typed operator confirmation dan durable verified original-byte recovery sebelum deletion. Missing target inventory entry tidak memberikan deletion authority. Rename menggunakan verified target addition sebelum verified source removal. Operation, plan, action ordinal dan recovery journal harus terikat secara immutable. Changed source/plan atau unmatched evidence gagal tertutup. Post-mutation inconsistency adalah INDETERMINATE dan recovery-required. Complete target fingerprint serta applicable migration/health gates wajib sebelum release advancement.
-
-Historical manifest-v3 authority tetap terbatas pada scope aslinya; historical v1/v2 stale-file deletion tetap dilarang. Successor format tidak memperoleh authority sebelum coordinated promotion. Physical PUBLIC_ROOT/.htaccess tetap immutable.
-
-### 16.6 Operator, dependencies dan exclusions
-
-Restore dan terminalization tidak boleh bergantung pada reload mutable application source yang menginvalidasi recovery berjalan. Shared service memiliki lifecycle semantics; CLI dan supported operator surfaces mempertahankan human/JSON output dan deterministic exit-code boundary sesuai scope. Backup & Recovery merupakan independent capability, bukan Package Lifecycle Work Unit.
-
-Existing-runtime adoption dan accepted legacy bootstrap amendment tetap authoritative sesuai scope sampai coordinated supersession. Tidak ada retrospective execution authorization.
-
-Remote discovery/distribution, signing/trust, channels, marketplaces, automatic update, downgrade/reverse migration, Self-Update, Continuity Handoff dan Server-Empty Bootstrap tidak termasuk scope ini. Tidak ada implementation authorization dari Pre-Contract. Historical WU1–WU7 acceptance, limitations dan deferred items tidak dibuka kembali atau diperluas secara otomatis.
 
 ## 17. Evidence historis
 
