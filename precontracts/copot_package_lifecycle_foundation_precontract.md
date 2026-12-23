@@ -88,6 +88,8 @@ REMOVE/RENAME hanya dapat dilaksanakan berdasarkan explicit declaration, committ
 
 Historical manifest-v3 authority tetap terbatas pada scope aslinya; historical v1/v2 stale-file deletion tetap dilarang. Successor format tidak memperoleh authority sebelum coordinated promotion. Physical PUBLIC_ROOT/.htaccess tetap immutable.
 
+Authority manifest-v3 tersebut hanya berlaku secara terkoordinasi dengan `docs/canonical_target_inventory_fingerprint_contract.md`, `docs/shared_destructive_plan_confirmation_operator_input_contract.md`, dan addendum terkait pada `docs/31_backup_recovery_foundation_contract.md`. Referensi ini mempertahankan authority baseline, bukan mempromosikan Pre-Contract atau memperluas otorisasi implementasi. Package evidence identity harus mempertahankan scheme version yang berlaku; tidak ada jaminan atomic restoration lintas domain.
+
 ## 7. Perlindungan operasional
 
 Package Lifecycle Engine harus memperoleh perlindungan installation-scoped yang diperlukan sebelum melaksanakan perubahan.
@@ -177,6 +179,8 @@ Historical execution exception tidak secara otomatis menjadi mekanisme eksekusi 
 Promosi Contract ini tidak memberikan legitimasi retrospektif terhadap tindakan historis yang otorisasi atau kepatuhannya belum dapat dibuktikan.
 
 Existing-runtime adoption dan accepted legacy bootstrap amendment tetap authoritative sesuai scope sampai coordinated supersession. Tidak ada retrospective execution authorization.
+
+Existing-runtime adoption merujuk `docs/30_existing_runtime_webcore_lifecycle_adoption_contract.md`; bounded legacy-to-v3 bootstrap merujuk `docs/legacy_to_v3_architecture_injection_contract.md`. Amendment bootstrap tidak menggantikan semantics v1/v2 atau companion authority manifest-v3, tidak membuktikan candidate readiness, dan tidak memberikan otorisasi destructive runtime injection.
 
 ## 14. Ketentuan terperinci
 
