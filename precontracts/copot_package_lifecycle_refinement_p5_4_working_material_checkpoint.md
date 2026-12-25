@@ -1716,3 +1716,7 @@ Sumber immutable: checkpoint pada commit 9f3f01334f8a08fe3658d5a7367775299bec737
 - E: `precontracts/copot_package_lifecycle_companion_contract_amendments.md`
 
 A tetap pada `precontracts/copot_package_lifecycle_foundation_precontract.md`. Semua artifact NON-NORMATIVE. Exact original drafting B–E belum terverifikasi; qualification G03–G06 tetap berlaku. Physical consolidation selesai setelah exact remote read-back; G10 closure belum dinyatakan. G11/P5.5 belum dimulai; development ON HOLD. Tidak ada perubahan Contract authoritative atau implementasi.
+
+## 13. Formal closure G10 — 2026-12-26 00:08:10 WIB
+
+G10 CLOSED WITH QUALIFICATIONS — ACCEPTED oleh user secara eksplisit. Physical consolidation A–E dan exact remote read-back 6/6 PASS pada ce43cabbfda9481565d4ec550079c27a781ba423; baseline preservation dan discrepancy reconciliation selesai dengan kualifikasi. Exact original drafting fidelity B–E tetap PARTIAL (G03–G06), tidak waived dan tidak diklaim terverifikasi. G07 CLOSED; G08 deferred technical design; G09 historical reconciliation OPEN. P5.5/G11 READY WITH QUALIFICATIONS, belum dimulai. Acceptance perpindahan sesi NORMAL telah diberikan terpisah oleh user; Handoff sebelumnya premature dan digantikan setelah verifikasi persistence closure ini. Development ON HOLD; Contract promotion dan implementation tidak diotorisasi. Disposisi ini memperbarui status G10 pada bagian terdahulu tanpa mengubah historical evidence.
