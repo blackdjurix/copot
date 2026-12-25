@@ -448,7 +448,7 @@ Missing, stale, ambiguous, foreign, atau incompatible readiness evidence menghal
 Package Lifecycle Engine tidak memiliki kewenangan untuk memperbaiki server configuration atau memodifikasi physical PUBLIC_ROOT/.htaccess.
 Deployment-readiness failure tidak secara otomatis merupakan package corruption maupun recovery failure.
 
-## Apply, maintenance, and commit boundary
+## 16. Apply, maintenance, and commit boundary
 
 Ketentuan admission, apply, recovery, settlement dan committed-state verification di atas berlaku secara terkoordinasi. Net-zero tidak menghapus kewajiban settlement atau independent Maintenance Guard release.
 
