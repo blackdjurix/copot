@@ -1705,3 +1705,14 @@ G07 semantic preservation verification: PASS berdasarkan comparison bertahap bas
 ## 11. Continuity update — 2026-12-25 WIB — G10
 
 Baseline comparison A–E selesai dengan kualifikasi. G07 CLOSED; NRP dikonfirmasi untuk kelanjutan sesi yang sama. Koreksi editorial Section 16 Pre-Contract A tidak mengubah substansi. Section 13 assembly B diselaraskan dengan applicability Section 9: larangan global DB locking sebagai fallback Package Lifecycle tidak mencabut profil consistency independent Backup & Recovery yang memiliki authorization tersendiri. C mempertahankan empat physical recovery domains; temuan omission B dan defect recovery domain C sebelumnya ditarik setelah pemeriksaan assembly aktual. D dan enam companion amendments telah diperiksa terhadap baseline dan historical candidate yang berlaku; proposed supersession E.4 tetap bersyarat. Exact original drafting B–E belum terverifikasi; G03–G06 tetap PARTIAL untuk fidelity tersebut. G10 tetap PARTIAL sampai consolidated artifact readiness dan disposition fidelity dievaluasi. G08 deferred; G09 historical reconciliation OPEN. P5.5 formal cross-contract assessment belum dimulai. Development ON HOLD; tidak ada normative promotion atau implementation authorization.
+
+## 12. Materialisasi artifact mandiri G10 — 2026-12-26 WIB
+
+Sumber immutable: checkpoint pada commit 9f3f01334f8a08fe3658d5a7367775299bec7371, blob d7655e6fbd65701b0f7169959a13c1925baf5dbf. Payload B–E diekstrak dari delimiter G10 masing-masing tanpa perubahan semantik; hanya wrapper Markdown dan whitespace pemisah luar dilepas. Artifact mandiri:
+
+- B: `precontracts/copot_maintenance_guard_foundation_precontract.md`
+- C: `precontracts/copot_backup_recovery_foundation_precontract_amendment.md`
+- D: `precontracts/copot_deployment_portability_foundation_precontract_amendment.md`
+- E: `precontracts/copot_package_lifecycle_companion_contract_amendments.md`
+
+A tetap pada `precontracts/copot_package_lifecycle_foundation_precontract.md`. Semua artifact NON-NORMATIVE. Exact original drafting B–E belum terverifikasi; qualification G03–G06 tetap berlaku. Physical consolidation selesai setelah exact remote read-back; G10 closure belum dinyatakan. G11/P5.5 belum dimulai; development ON HOLD. Tidak ada perubahan Contract authoritative atau implementasi.
